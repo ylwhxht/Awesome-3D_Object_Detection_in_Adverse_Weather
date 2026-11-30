@@ -113,6 +113,10 @@ Computers and Electrical Engineering 2026
 IEEE IV 2026<br>
 [[paper](https://doi.org/10.1109/IV66570.2026.11624098)]
 
+* **AI-Driven Automotive Lidar Perception in Fog: A Systematic Review from Optical Degradation to Robust Object Detection**<br>
+ICCSC 2026<br>
+[[paper](https://doi.org/10.1109/ICCSC71566.2026.11650404)]
+
 ----
 ## <a id="dataset"> Datasets <a href="#table-of-contents">🔝</a> 
 
@@ -210,7 +214,7 @@ ICME 2025<br>
 
 * **Adver-City: Open-Source Multi-Modal Dataset for Collaborative Perception Under Adverse Weather Conditions**<br>
 ITSC 2025<br>
-[[paper](https://arxiv.org/abs/2410.06380)] [[code & data](https://github.com/QUARRG/Adver-City)] [[project](https://labs.cs.queensu.ca/quarrg/datasets/adver-city/)]
+[[paper](https://doi.org/10.1109/ITSC60802.2025.11423805)] [[arXiv](https://arxiv.org/abs/2410.06380)] [[code & data](https://github.com/QUARRG/Adver-City)] [[project](https://labs.cs.queensu.ca/quarrg/datasets/adver-city/)]
 
 * **[RoboBEV]: Benchmarking and Improving Bird's Eye View Perception Robustness in Autonomous Driving**<br>
 IEEE TPAMI 2025<br>
@@ -273,6 +277,10 @@ IEEE Open Journal of Intelligent Transportation Systems 2026<br>
 * **Towards Roadside Multi-modal Fusion under Challenging Weather: A Large-scale Real-World Dataset and Robust Cooperative Perception Method**<br>
 Scientific Data 2026<br>
 [[paper](https://doi.org/10.1038/s41597-026-08810-y)]
+
+* **[REHEARSE-3D]: REHEARSE-3D: A Multi-Modal Emulated Rain Dataset for 3D Point Cloud De-Raining**<br>
+Sensors 2026<br>
+[[paper](https://doi.org/10.3390/s26020728)] [[project & data](https://sporsho.github.io/REHEARSE3D)]
 
 ----
 ## <a id="eva"> Weather Quantitative Analysis<a href="#table-of-contents">🔝</a> 
@@ -363,6 +371,14 @@ Sensors 2026<br>
 * **Uncertainty Evaluation to Support Safety of the Intended Functionality Analysis for Determining the Applicability of Performance Targets Across Triggering Conditions in ML-Based LiDAR Object Detection**<br>
 arXiv 2026 (preprint; extended version of VEHITS 2026)<br>
 [[paper](https://arxiv.org/abs/2610.35092)] [[code & data](https://doi.org/10.5281/zenodo.23495356)]
+
+* **Experimental Investigation into the Effects of Fog on LiDAR Beams**<br>
+IEEE MetroAutomotive 2026<br>
+[[paper](https://doi.org/10.1109/MetroAutomotive69354.2026.11644653)]
+
+* **Geometric and Radiometric Enhancements of Vehicles in LiDAR Point Clouds with Snow Accumulation**<br>
+IEEE MetroAutomotive 2026<br>
+[[paper](https://doi.org/10.1109/MetroAutomotive69354.2026.11644647)]
 
 ----
 ## <a id="sim"> LiDAR Adverse Weather Simulation<a href="#table-of-contents">🔝</a> 
@@ -473,6 +489,10 @@ SPCOM 2026<br>
 * **[Fog Simulation]: Fog-FWL: A Large-Scale Full-Waveform LiDAR Dataset for Recovering Fog-Hidden Objects**<br>
 arXiv 2026 (preprint; data/simulator release announced)<br>
 [[paper](https://arxiv.org/abs/2611.16742)]
+
+* **[Various Simulation]: LiDAR Adverse-Weather Simulation with Ground Effect for Robust 3D Object Detection**<br>
+Applied Sciences 2026<br>
+[[paper](https://doi.org/10.3390/app16094409)] [[code](https://github.com/open-Simulation/LiDAR-snow-sim)]
 
 ----
 ## <a id="lidarde"> LiDAR Denoiser<a href="#table-of-contents">🔝</a> 
@@ -648,6 +668,14 @@ IEEE Access 2026<br>
 IEEE Transactions on Intelligent Transportation Systems 2026<br>
 [[paper](https://doi.org/10.1109/TITS.2026.3746535)] [[arXiv](https://arxiv.org/abs/2603.19936)]
 
+* **REHEARSE-3D: A Multi-Modal Emulated Rain Dataset for 3D Point Cloud De-Raining**<br>
+Sensors 2026<br>
+[[paper](https://doi.org/10.3390/s26020728)] [[project & data](https://sporsho.github.io/REHEARSE3D)]
+
+* **LiDAR Point-Wise Segmentation-Based De-Noising for Autonomous Driving Perception System in Fog Weather**<br>
+IEEE Access 2026<br>
+[[paper](https://doi.org/10.1109/ACCESS.2026.3674455)]
+
 ----
 
 
@@ -779,6 +807,10 @@ CVPR Workshops (SAIAD) 2025<br>
 ECAI 2025; roadside camera-based<br>
 [[paper](https://doi.org/10.3233/FAIA251235)]
 
+* **Enhanced Snow Weather 3D Object Detection with Data Augmentation and Multi-stage Coarse-to-fine Regression**<br>
+ICICSP 2025<br>
+[[paper](https://doi.org/10.1109/ICICSP66564.2025.11338452)]
+
 ### *2026*
 
 * **SeBFusion: Semantic-Enhanced Bidirectional Multimodal Fusion for 3D Object Detection Under Adverse Weather**                  
@@ -850,8 +882,8 @@ ICRA 2026; monocular<br>
 [[paper](https://doi.org/10.1109/ICRA57385.2026.11697149)] [[code](https://github.com/yeonwoo29/MonoEM)]
 
 * **Sparse Recovery Bird's-Eye View Model Soup for Robust Camera-Based 3D Object Detection**<br>
-IROS 2026 (accepted); camera-based<br>
-[[paper](https://arxiv.org/abs/2610.34976)]
+IROS 2026; camera-based<br>
+[[paper](https://doi.org/10.1109/IROS61738.2026.11777121)] [[arXiv](https://arxiv.org/abs/2610.34976)]
 
 * **WeatherFusion: Weather-Robust LiDAR-Camera 3D Object Detection via Multimodal Adverse-Weather Simulation and Reliability-Aware Fusion**<br>
 Image and Graphics (LNCS) 2026<br>
@@ -872,6 +904,22 @@ arXiv 2026 (preprint)<br>
 * **[RoboDistill]: Towards robust multimodal 3D object detection via visual foundation models**<br>
 arXiv 2026 (preprint)<br>
 [[paper](https://arxiv.org/abs/2609.23541)]
+
+* **MonoRange: Monocular 3-D Object Detection Based on Object-Centric Range Map in Adverse Weather Conditions**<br>
+IEEE TITS 2026; monocular<br>
+[[paper](https://doi.org/10.1109/TITS.2026.3652840)]
+
+* **SB-BEVFusion: Enhancing the Robustness Against Sensor Malfunction and Corruptions**<br>
+ICIP 2026<br>
+[[paper](https://doi.org/10.1109/ICIP61757.2026.11630059)] [[arXiv](https://arxiv.org/abs/2605.11799)]
+
+* **[Grace-BEV]: Can BEV Perception Gracefully Degrade under Sensor Failures?**<br>
+arXiv 2026 (preprint)<br>
+[[paper](https://arxiv.org/abs/2605.30983)]
+
+* **Query2Uncertainty: Robust Uncertainty Quantification and Calibration for 3D Object Detection under Distribution Shift**<br>
+CVPR 2026<br>
+[[paper](https://openaccess.thecvf.com/content/CVPR2026/html/Beemelmanns_Query2Uncertainty_Robust_Uncertainty_Quantification_and_Calibration_for_3D_Object_Detection_CVPR_2026_paper.html)] [[project](https://tillbeemelmanns.github.io/query2uncertainty)]
 
 ----
 ## <a id="radar"> 4D Radar-based/with Camera Detector <a href="#table-of-contents">🔝</a> 
@@ -918,13 +966,13 @@ Displays 2026<br>
 Arxiv 2026                  
 [[paper](https://arxiv.org/abs/2603.14822)]
 
-* **MLF-4DRCNet: Multi-Level Fusion with 4D Radar and Camera for 3D Object Detection in Autonomous Driving**                  
-Information Fusion 2026                  
-[[paper](https://arxiv.org/abs/2509.18613)]
+* **MLF-4DRCNet: Multi-Level Fusion with 4D Radar and Camera for 3D Object Detection in Autonomous Driving**<br>
+Information Fusion 2026<br>
+[[paper](https://doi.org/10.1016/j.inffus.2026.104377)] [[arXiv](https://arxiv.org/abs/2509.18613)]
 
 * **RADE-Net: Robust Attention Network for Radar-Only Object Detection in Adverse Weather**<br>
-IV 2026<br>
-[[paper](https://arxiv.org/abs/2602.19994)] [[code](https://github.com/chr-is-tof/RADE-Net)]
+IEEE IV 2026<br>
+[[paper](https://doi.org/10.1109/IV66570.2026.11624071)] [[arXiv](https://arxiv.org/abs/2602.19994)] [[code](https://github.com/chr-is-tof/RADE-Net)]
 
 * **STAR: Scene- and Task-Aware 4D Radar Preprocessing Towards End-to-End Cognitive Radar**<br>
 arXiv 2026 (preprint)<br>
@@ -1033,8 +1081,8 @@ AAAI 2025
 [[paper](https://arxiv.org/pdf/2408.03677)] [[code](https://github.com/ylwhxht/L4DR)]  
 
 * **MoRAL: Motion-aware Multi-Frame 4D Radar and LiDAR Fusion for Robust 3D Object Detection**<br>
-Arxiv 2025<br>
-[[paper](https://arxiv.org/abs/2505.09422)]
+ITSC 2025<br>
+[[paper](https://doi.org/10.1109/ITSC60802.2025.11423633)] [[arXiv](https://arxiv.org/abs/2505.09422)]
 
 * **Availability-aware Sensor Fusion via Unified Canonical Space**<br>
 NeurIPS 2025<br>
@@ -1121,7 +1169,7 @@ Arxiv 2025
 
 * **Adver-City: Open-Source Multi-Modal Dataset for Collaborative Perception Under Adverse Weather Conditions**<br>
 ITSC 2025<br>
-[[paper](https://arxiv.org/abs/2410.06380)] [[code & data](https://github.com/QUARRG/Adver-City)] [[project](https://labs.cs.queensu.ca/quarrg/datasets/adver-city/)]
+[[paper](https://doi.org/10.1109/ITSC60802.2025.11423805)] [[arXiv](https://arxiv.org/abs/2410.06380)] [[code & data](https://github.com/QUARRG/Adver-City)] [[project](https://labs.cs.queensu.ca/quarrg/datasets/adver-city/)]
 
 * **V2X-Radar: A Multi-modal Dataset with 4D Radar for Cooperative Perception**<br>
 NeurIPS 2025 (Spotlight)<br>
@@ -1164,3 +1212,11 @@ arXiv 2026 (preprint; camera-based)<br>
 * **Understanding and Repairing Cooperative Perception under Adverse Weather**<br>
 arXiv 2026 (preprint)<br>
 [[paper](https://arxiv.org/abs/2610.35110)]
+
+* **CoopDiff: A Diffusion-Guided Approach for Cooperation under Corruptions**<br>
+CVPR 2026<br>
+[[paper](https://openaccess.thecvf.com/content/CVPR2026/html/Chen_CoopDiff_A_Diffusion-Guided_Approach_for_Cooperation_under_Corruptions_CVPR_2026_paper.html)] [[arXiv](https://arxiv.org/abs/2603.01688)]
+
+* **Diff-KD: Diffusion-based Knowledge Distillation for Collaborative Perception under Corruptions**<br>
+arXiv 2026 (preprint)<br>
+[[paper](https://arxiv.org/abs/2604.02061)]
