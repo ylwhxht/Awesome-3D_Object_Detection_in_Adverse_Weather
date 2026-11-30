@@ -376,6 +376,18 @@ IEEE MetroAutomotive 2026<br>
 IEEE MetroAutomotive 2026<br>
 [[paper](https://doi.org/10.1109/MetroAutomotive69354.2026.11644647)]
 
+* **Effect of Snow on Automotive LiDAR Perception Under Controlled Climatic Chamber Conditions**<br>
+Applied Sciences 2026<br>
+[[paper](https://doi.org/10.3390/app16042089)]
+
+* **A Multivariable Model for Predicting Automotive LiDAR Visibility Under Driving-In-Rain Conditions**<br>
+Applied Sciences 2026<br>
+[[paper](https://doi.org/10.3390/app16041835)]
+
+* **Analysis and empirical modeling of rain clutter for automotive radar validation**<br>
+International Journal of Microwave and Wireless Technologies 2026<br>
+[[paper](https://doi.org/10.1017/S1759078726103055)]
+
 ----
 ## <a id="sim"> LiDAR Adverse Weather Simulation<a href="#table-of-contents">🔝</a> 
 ### *2018*

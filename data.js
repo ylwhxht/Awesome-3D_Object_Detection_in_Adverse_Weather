@@ -1342,6 +1342,54 @@ window.ATLAS_DATA = {
       ]
     },
     {
+      "id": "ef321db6c83f",
+      "title": "Effect of Snow on Automotive LiDAR Perception Under Controlled Climatic Chamber Conditions",
+      "aliases": [],
+      "year": 2026,
+      "venue": "Applied Sciences 2026",
+      "tracks": [
+        "eva"
+      ],
+      "links": [
+        {
+          "label": "paper",
+          "url": "https://doi.org/10.3390/app16042089"
+        }
+      ]
+    },
+    {
+      "id": "75003b52746f",
+      "title": "A Multivariable Model for Predicting Automotive LiDAR Visibility Under Driving-In-Rain Conditions",
+      "aliases": [],
+      "year": 2026,
+      "venue": "Applied Sciences 2026",
+      "tracks": [
+        "eva"
+      ],
+      "links": [
+        {
+          "label": "paper",
+          "url": "https://doi.org/10.3390/app16041835"
+        }
+      ]
+    },
+    {
+      "id": "c10f272dcb38",
+      "title": "Analysis and empirical modeling of rain clutter for automotive radar validation",
+      "aliases": [],
+      "year": 2026,
+      "venue": "International Journal of Microwave and Wireless Technologies 2026",
+      "tracks": [
+        "eva"
+      ],
+      "links": [
+        {
+          "label": "paper",
+          "url": "https://doi.org/10.1017/S1759078726103055"
+        }
+      ]
+    },
+    {
       "id": "ec9549994c30",
       "title": "Fog Simulation on Real LiDAR Point Clouds for 3D Object Detection in Adverse Weather",
       "aliases": [
@@ -4031,7 +4079,7 @@ window.ATLAS_DATA = {
       "text": "Updated papers and resource links."
     }
   ],
-  "sourceCount": 238,
+  "sourceCount": 241,
   "source": "https://github.com/ylwhxht/Awesome-3D_Object_Detection_in_Adverse_Weather",
   "updated": "2026.11.30"
 };

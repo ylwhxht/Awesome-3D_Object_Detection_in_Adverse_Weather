@@ -1,8 +1,8 @@
 # Literature update — November 30, 2026
 
-This update adds **21 strictly adverse-weather-focused verified works** (25 category entries across surveys, datasets, weather analysis, simulation, LiDAR denoising, camera/LiDAR detection, LiDAR–4D radar fusion, and cooperative perception) and upgrades **11 existing entries** with newly published official DOIs, arXiv links, or dataset/project links.
+This update adds **24 strictly adverse-weather-focused verified works** (28 category entries across surveys, datasets, weather analysis, simulation, LiDAR denoising, camera/LiDAR detection, LiDAR–4D radar fusion, and cooperative perception) and upgrades **11 existing entries** with newly published official DOIs, arXiv links, or dataset/project links.
 
-After this update, the bibliography contains **213 distinct papers/resources across 238 category entries and 10 research tracks** (previously 192 distinct resources and 213 entries as of October 12, 2026). Cross-listing a dataset, benchmark, or simulator in another relevant track represents one work.
+After this update, the bibliography contains **216 distinct papers/resources across 241 category entries and 10 research tracks** (previously 192 distinct resources and 213 entries as of October 12, 2026). Cross-listing a dataset, benchmark, or simulator in another relevant track represents one work.
 
 ## Scope and strict inclusion policy
 
@@ -17,7 +17,7 @@ Strict inclusion rules:
   - Non-detection tasks: occupancy (*WeatherOcc3D*, *GaussianOcc3D*, *RadarGSOcc*), semantic segmentation (*Source-Only Cross-Weather LiDAR*, *WeatherMamba*), localization/SLAM/odometry (*C-LaV*, *BEVMapMatch*, *Dr-LiSA*, *FIRE-LIVWO*), depth completion (*AURORA-KITTI*), 3DGS reconstruction (*NimbusGS*, *DerainSplat*), 2D dehazing (*PhysDNet*), weather classification (*LRC-WeatherNet*), and planning (*Radar2Plan*).
 - GitHub links are labeled `[code]` only after verifying implementation files in the repository; repositories awaiting code release are labeled `[project (code pending)]`.
 
-## Added works (21 distinct works, 25 category entries)
+## Added works (24 distinct works, 28 category entries)
 
 | Work / primary source | Publication status | Track | Reason for inclusion | Verified resources |
 | --- | --- | --- | --- | --- |
@@ -29,6 +29,9 @@ Strict inclusion rules:
 | [Reading the Fog: Real-Time LiDAR-Based Detection Range Estimation for Autonomous Vehicles in Adverse Weather](https://doi.org/10.3390/s26206623) | Sensors 2026 | Weather analysis | Real-time physics-based LiDAR fog maximum detection range estimation corroborated on STF and Hahner fog simulation. | No verified release link added |
 | [Experimental Investigation into the Effects of Fog on LiDAR Beams](https://doi.org/10.1109/MetroAutomotive69354.2026.11644653) | IEEE MetroAutomotive 2026 | Weather analysis | Controlled experimental study quantifying fog attenuation and scattering effects on automotive LiDAR beams. | No verified release link added |
 | [Geometric and Radiometric Enhancements of Vehicles in LiDAR Point Clouds with Snow Accumulation](https://doi.org/10.1109/MetroAutomotive69354.2026.11644647) | IEEE MetroAutomotive 2026 | Weather analysis | Quantitative analysis of geometric and radiometric changes of vehicles in automotive LiDAR point clouds under snow accumulation. | No verified release link added |
+| [Effect of Snow on Automotive LiDAR Perception Under Controlled Climatic Chamber Conditions](https://doi.org/10.3390/app16042089) | Applied Sciences 2026 | Weather analysis | Controlled climatic chamber quantitative evaluation of snow attenuation, backscatter, and perception degradation on automotive LiDAR. | No verified release link added |
+| [A Multivariable Model for Predicting Automotive LiDAR Visibility Under Driving-In-Rain Conditions](https://doi.org/10.3390/app16041835) | Applied Sciences 2026 | Weather analysis | Multivariable quantitative model predicting automotive LiDAR visibility and intensity degradation under driving-in-rain conditions. | No verified release link added |
+| [Analysis and empirical modeling of rain clutter for automotive radar validation](https://doi.org/10.1017/S1759078726103055) | International Journal of Microwave and Wireless Technologies 2026 | Weather analysis | Quantitative analysis and empirical modeling of rain clutter effects for automotive radar validation. | No verified release link added |
 | [LiDAR Adverse-Weather Simulation with Ground Effect for Robust 3D Object Detection](https://doi.org/10.3390/app16094409) | Applied Sciences 2026 | Weather simulation | Physics-based LiDAR adverse-weather simulator modeling wet-surface reflectivity, vehicle spray, and snow ground effects for 3D object detection. | [code](https://github.com/open-Simulation/LiDAR-snow-sim) |
 | [LIORNet: Self-Supervised LiDAR Snow Removal Framework for Autonomous Driving Under Adverse Weather Conditions](https://doi.org/10.1109/TITS.2026.3746535) | IEEE Transactions on Intelligent Transportation Systems 2026 | LiDAR restoration | Self-supervised LiDAR point-cloud snow removal framework for autonomous driving in adverse weather. | [arXiv](https://arxiv.org/abs/2603.19936) |
 | [LiDAR Point-Wise Segmentation-Based De-Noising for Autonomous Driving Perception System in Fog Weather](https://doi.org/10.1109/ACCESS.2026.3674455) | IEEE Access 2026 | LiDAR restoration | Point-wise segmentation-based LiDAR denoising network targeting foggy driving environments. | No verified release link added |
