@@ -368,10 +368,6 @@ IEEE Open Journal of Intelligent Transportation Systems 2026<br>
 Sensors 2026<br>
 [[paper](https://doi.org/10.3390/s26206623)]
 
-* **Uncertainty Evaluation to Support Safety of the Intended Functionality Analysis for Determining the Applicability of Performance Targets Across Triggering Conditions in ML-Based LiDAR Object Detection**<br>
-arXiv 2026 (preprint; extended version of VEHITS 2026)<br>
-[[paper](https://arxiv.org/abs/2610.35092)] [[code & data](https://doi.org/10.5281/zenodo.23495356)]
-
 * **Experimental Investigation into the Effects of Fog on LiDAR Beams**<br>
 IEEE MetroAutomotive 2026<br>
 [[paper](https://doi.org/10.1109/MetroAutomotive69354.2026.11644653)]
@@ -873,17 +869,13 @@ IEEE Transactions on Multimedia 2026<br>
 Proceedings of the IMechE, Part D (first online 2025; volume year 2026)<br>
 [[paper](https://doi.org/10.1177/09544070251327229)]
 
-* **FIND: Frequency Invariance Disentanglement for Test-Time Adaptation in LiDAR 3D Detection**<br>
-NeurIPS 2026<br>
-[[paper](https://arxiv.org/abs/2611.09170)] [[code](https://github.com/llldx03/FIND)]
-
 * **MonoEM: Object-level Monocular 3D Object Detection Based on Equirectangular Map under Inclement Weather**<br>
 ICRA 2026; monocular<br>
 [[paper](https://doi.org/10.1109/ICRA57385.2026.11697149)] [[code](https://github.com/yeonwoo29/MonoEM)]
 
-* **Sparse Recovery Bird's-Eye View Model Soup for Robust Camera-Based 3D Object Detection**<br>
-IROS 2026; camera-based<br>
-[[paper](https://doi.org/10.1109/IROS61738.2026.11777121)] [[arXiv](https://arxiv.org/abs/2610.34976)]
+* **MonoRange: Monocular 3-D Object Detection Based on Object-Centric Range Map in Adverse Weather Conditions**<br>
+IEEE TITS 2026; monocular<br>
+[[paper](https://doi.org/10.1109/TITS.2026.3652840)]
 
 * **WeatherFusion: Weather-Robust LiDAR-Camera 3D Object Detection via Multimodal Adverse-Weather Simulation and Reliability-Aware Fusion**<br>
 Image and Graphics (LNCS) 2026<br>
@@ -892,34 +884,6 @@ Image and Graphics (LNCS) 2026<br>
 * **RASR-SASD3D: A Region-Adaptive Structure Recovery and Spatial-Adaptive Structure Distillation Method for LiDAR-Based 3D Object Detection in Rainy Weather**<br>
 Sensors 2026<br>
 [[paper](https://doi.org/10.3390/s26227223)]
-
-* **Provisioning Robust and Efficient LiDAR Perception for Autonomous Driving**<br>
-arXiv 2026 (preprint)<br>
-[[paper](https://arxiv.org/abs/2610.27617)] [[code](https://github.com/drunklibai/robust-efficient-lidar-perception)]
-
-* **Repair Before You Fuse: Frozen-Host Adaptation for Corrupted-but-Present Sensors**<br>
-arXiv 2026 (preprint)<br>
-[[paper](https://arxiv.org/abs/2609.35264)]
-
-* **[RoboDistill]: Towards robust multimodal 3D object detection via visual foundation models**<br>
-arXiv 2026 (preprint)<br>
-[[paper](https://arxiv.org/abs/2609.23541)]
-
-* **MonoRange: Monocular 3-D Object Detection Based on Object-Centric Range Map in Adverse Weather Conditions**<br>
-IEEE TITS 2026; monocular<br>
-[[paper](https://doi.org/10.1109/TITS.2026.3652840)]
-
-* **SB-BEVFusion: Enhancing the Robustness Against Sensor Malfunction and Corruptions**<br>
-ICIP 2026<br>
-[[paper](https://doi.org/10.1109/ICIP61757.2026.11630059)] [[arXiv](https://arxiv.org/abs/2605.11799)]
-
-* **[Grace-BEV]: Can BEV Perception Gracefully Degrade under Sensor Failures?**<br>
-arXiv 2026 (preprint)<br>
-[[paper](https://arxiv.org/abs/2605.30983)]
-
-* **Query2Uncertainty: Robust Uncertainty Quantification and Calibration for 3D Object Detection under Distribution Shift**<br>
-CVPR 2026<br>
-[[paper](https://openaccess.thecvf.com/content/CVPR2026/html/Beemelmanns_Query2Uncertainty_Robust_Uncertainty_Quantification_and_Calibration_for_3D_Object_Detection_CVPR_2026_paper.html)] [[project](https://tillbeemelmanns.github.io/query2uncertainty)]
 
 ----
 ## <a id="radar"> 4D Radar-based/with Camera Detector <a href="#table-of-contents">🔝</a> 
@@ -989,10 +953,6 @@ IEEE Open Journal of Intelligent Transportation Systems 2026<br>
 * **DISADet: Depth interaction and semantic alignment for 4D radar–camera 3D object detection**<br>
 Displays (volume year 2027; available online 2026)<br>
 [[paper](https://doi.org/10.1016/j.displa.2026.103666)]
-
-* **Accuracy- and Real-Time-Aware 4D Radar Preprocessing for Autonomous Driving Perception Systems**<br>
-Transactions of the Korean Society of Automotive Engineers 2026<br>
-[[paper](https://arxiv.org/abs/2609.18542)]
 
 ----
 ## <a id="l3r"> LiDAR+3D Radar Fusion Detector<a href="#table-of-contents">🔝</a> 
@@ -1142,10 +1102,6 @@ EuRAD 2026<br>
 arXiv 2026 (preprint)<br>
 [[paper](https://arxiv.org/abs/2611.37227)]
 
-* **ESAFusion: LiDAR–4-D Radar Fusion via Local Geometric Complementation and Multiscale Adaptive Interaction for 3-D Object Detection**<br>
-arXiv 2026 (preprint)<br>
-[[paper](https://arxiv.org/abs/2609.14619)] [[project (code pending)](https://github.com/SenJieHu549/ESAFusion)]
-
 ----
 ## <a id="icp"> with Cooperative Perception <a href="#table-of-contents">🔝</a> 
 ### *2024*
@@ -1205,18 +1161,6 @@ Scientific Data 2026<br>
 arXiv 2026 (preprint)<br>
 [[paper](https://arxiv.org/abs/2611.32588)]
 
-* **Agent-Wise Test-Time Normalization for Camera-Based Cooperative Perception with Corrupted Collaborators**<br>
-arXiv 2026 (preprint; camera-based)<br>
-[[paper](https://arxiv.org/abs/2610.39505)]
-
 * **Understanding and Repairing Cooperative Perception under Adverse Weather**<br>
 arXiv 2026 (preprint)<br>
 [[paper](https://arxiv.org/abs/2610.35110)]
-
-* **CoopDiff: A Diffusion-Guided Approach for Cooperation under Corruptions**<br>
-CVPR 2026<br>
-[[paper](https://openaccess.thecvf.com/content/CVPR2026/html/Chen_CoopDiff_A_Diffusion-Guided_Approach_for_Cooperation_under_Corruptions_CVPR_2026_paper.html)] [[arXiv](https://arxiv.org/abs/2603.01688)]
-
-* **Diff-KD: Diffusion-based Knowledge Distillation for Collaborative Perception under Corruptions**<br>
-arXiv 2026 (preprint)<br>
-[[paper](https://arxiv.org/abs/2604.02061)]

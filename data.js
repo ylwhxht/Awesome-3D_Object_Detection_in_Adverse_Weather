@@ -1310,26 +1310,6 @@ window.ATLAS_DATA = {
       ]
     },
     {
-      "id": "2aff214232a8",
-      "title": "Uncertainty Evaluation to Support Safety of the Intended Functionality Analysis for Determining the Applicability of Performance Targets Across Triggering Conditions in ML-Based LiDAR Object Detection",
-      "aliases": [],
-      "year": 2026,
-      "venue": "arXiv 2026 (preprint; extended version of VEHITS 2026)",
-      "tracks": [
-        "eva"
-      ],
-      "links": [
-        {
-          "label": "paper",
-          "url": "https://arxiv.org/abs/2610.35092"
-        },
-        {
-          "label": "code & data",
-          "url": "https://doi.org/10.5281/zenodo.23495356"
-        }
-      ]
-    },
-    {
       "id": "2b1fb8f7cfd8",
       "title": "Experimental Investigation into the Effects of Fog on LiDAR Beams",
       "aliases": [],
@@ -3057,26 +3037,6 @@ window.ATLAS_DATA = {
       ]
     },
     {
-      "id": "44710d167723",
-      "title": "FIND: Frequency Invariance Disentanglement for Test-Time Adaptation in LiDAR 3D Detection",
-      "aliases": [],
-      "year": 2026,
-      "venue": "NeurIPS 2026",
-      "tracks": [
-        "lidar"
-      ],
-      "links": [
-        {
-          "label": "paper",
-          "url": "https://arxiv.org/abs/2611.09170"
-        },
-        {
-          "label": "code",
-          "url": "https://github.com/llldx03/FIND"
-        }
-      ]
-    },
-    {
       "id": "4b4679805f78",
       "title": "MonoEM: Object-level Monocular 3D Object Detection Based on Equirectangular Map under Inclement Weather",
       "aliases": [],
@@ -3097,22 +3057,18 @@ window.ATLAS_DATA = {
       ]
     },
     {
-      "id": "68a697e7d37a",
-      "title": "Sparse Recovery Bird's-Eye View Model Soup for Robust Camera-Based 3D Object Detection",
+      "id": "2200d398d0a8",
+      "title": "MonoRange: Monocular 3-D Object Detection Based on Object-Centric Range Map in Adverse Weather Conditions",
       "aliases": [],
       "year": 2026,
-      "venue": "IROS 2026; camera-based",
+      "venue": "IEEE TITS 2026; monocular",
       "tracks": [
         "lidar"
       ],
       "links": [
         {
           "label": "paper",
-          "url": "https://doi.org/10.1109/IROS61738.2026.11777121"
-        },
-        {
-          "label": "arXiv",
-          "url": "https://arxiv.org/abs/2610.34976"
+          "url": "https://doi.org/10.1109/TITS.2026.3652840"
         }
       ]
     },
@@ -3145,134 +3101,6 @@ window.ATLAS_DATA = {
         {
           "label": "paper",
           "url": "https://doi.org/10.3390/s26227223"
-        }
-      ]
-    },
-    {
-      "id": "f59e8836694e",
-      "title": "Provisioning Robust and Efficient LiDAR Perception for Autonomous Driving",
-      "aliases": [],
-      "year": 2026,
-      "venue": "arXiv 2026 (preprint)",
-      "tracks": [
-        "lidar"
-      ],
-      "links": [
-        {
-          "label": "paper",
-          "url": "https://arxiv.org/abs/2610.27617"
-        },
-        {
-          "label": "code",
-          "url": "https://github.com/drunklibai/robust-efficient-lidar-perception"
-        }
-      ]
-    },
-    {
-      "id": "9b00efbd9525",
-      "title": "Repair Before You Fuse: Frozen-Host Adaptation for Corrupted-but-Present Sensors",
-      "aliases": [],
-      "year": 2026,
-      "venue": "arXiv 2026 (preprint)",
-      "tracks": [
-        "lidar"
-      ],
-      "links": [
-        {
-          "label": "paper",
-          "url": "https://arxiv.org/abs/2609.35264"
-        }
-      ]
-    },
-    {
-      "id": "356b6dec7fc1",
-      "title": "Towards robust multimodal 3D object detection via visual foundation models",
-      "aliases": [
-        "RoboDistill"
-      ],
-      "year": 2026,
-      "venue": "arXiv 2026 (preprint)",
-      "tracks": [
-        "lidar"
-      ],
-      "links": [
-        {
-          "label": "paper",
-          "url": "https://arxiv.org/abs/2609.23541"
-        }
-      ]
-    },
-    {
-      "id": "2200d398d0a8",
-      "title": "MonoRange: Monocular 3-D Object Detection Based on Object-Centric Range Map in Adverse Weather Conditions",
-      "aliases": [],
-      "year": 2026,
-      "venue": "IEEE TITS 2026; monocular",
-      "tracks": [
-        "lidar"
-      ],
-      "links": [
-        {
-          "label": "paper",
-          "url": "https://doi.org/10.1109/TITS.2026.3652840"
-        }
-      ]
-    },
-    {
-      "id": "03b4b831f300",
-      "title": "SB-BEVFusion: Enhancing the Robustness Against Sensor Malfunction and Corruptions",
-      "aliases": [],
-      "year": 2026,
-      "venue": "ICIP 2026",
-      "tracks": [
-        "lidar"
-      ],
-      "links": [
-        {
-          "label": "paper",
-          "url": "https://doi.org/10.1109/ICIP61757.2026.11630059"
-        },
-        {
-          "label": "arXiv",
-          "url": "https://arxiv.org/abs/2605.11799"
-        }
-      ]
-    },
-    {
-      "id": "eac9be7904fc",
-      "title": "Can BEV Perception Gracefully Degrade under Sensor Failures?",
-      "aliases": [
-        "Grace-BEV"
-      ],
-      "year": 2026,
-      "venue": "arXiv 2026 (preprint)",
-      "tracks": [
-        "lidar"
-      ],
-      "links": [
-        {
-          "label": "paper",
-          "url": "https://arxiv.org/abs/2605.30983"
-        }
-      ]
-    },
-    {
-      "id": "f166ac617e24",
-      "title": "Query2Uncertainty: Robust Uncertainty Quantification and Calibration for 3D Object Detection under Distribution Shift",
-      "aliases": [],
-      "year": 2026,
-      "venue": "CVPR 2026",
-      "tracks": [
-        "lidar"
-      ],
-      "links": [
-        {
-          "label": "paper",
-          "url": "https://openaccess.thecvf.com/content/CVPR2026/html/Beemelmanns_Query2Uncertainty_Robust_Uncertainty_Quantification_and_Calibration_for_3D_Object_Detection_CVPR_2026_paper.html"
-        },
-        {
-          "label": "project",
-          "url": "https://tillbeemelmanns.github.io/query2uncertainty"
         }
       ]
     },
@@ -3519,22 +3347,6 @@ window.ATLAS_DATA = {
         {
           "label": "paper",
           "url": "https://doi.org/10.1016/j.displa.2026.103666"
-        }
-      ]
-    },
-    {
-      "id": "f0ca2d038845",
-      "title": "Accuracy- and Real-Time-Aware 4D Radar Preprocessing for Autonomous Driving Perception Systems",
-      "aliases": [],
-      "year": 2026,
-      "venue": "Transactions of the Korean Society of Automotive Engineers 2026",
-      "tracks": [
-        "radar"
-      ],
-      "links": [
-        {
-          "label": "paper",
-          "url": "https://arxiv.org/abs/2609.18542"
         }
       ]
     },
@@ -4073,26 +3885,6 @@ window.ATLAS_DATA = {
       ]
     },
     {
-      "id": "3383d81fa245",
-      "title": "ESAFusion: LiDAR–4-D Radar Fusion via Local Geometric Complementation and Multiscale Adaptive Interaction for 3-D Object Detection",
-      "aliases": [],
-      "year": 2026,
-      "venue": "arXiv 2026 (preprint)",
-      "tracks": [
-        "l4r"
-      ],
-      "links": [
-        {
-          "label": "paper",
-          "url": "https://arxiv.org/abs/2609.14619"
-        },
-        {
-          "label": "project (code pending)",
-          "url": "https://github.com/SenJieHu549/ESAFusion"
-        }
-      ]
-    },
-    {
       "id": "d00590d3cd5d",
       "title": "V2X-DGW: Domain Generalization for Multi-agent Perception under Adverse Weather Conditions",
       "aliases": [],
@@ -4193,22 +3985,6 @@ window.ATLAS_DATA = {
       ]
     },
     {
-      "id": "4abf1b977196",
-      "title": "Agent-Wise Test-Time Normalization for Camera-Based Cooperative Perception with Corrupted Collaborators",
-      "aliases": [],
-      "year": 2026,
-      "venue": "arXiv 2026 (preprint; camera-based)",
-      "tracks": [
-        "icp"
-      ],
-      "links": [
-        {
-          "label": "paper",
-          "url": "https://arxiv.org/abs/2610.39505"
-        }
-      ]
-    },
-    {
       "id": "b3197021d7ae",
       "title": "Understanding and Repairing Cooperative Perception under Adverse Weather",
       "aliases": [],
@@ -4221,42 +3997,6 @@ window.ATLAS_DATA = {
         {
           "label": "paper",
           "url": "https://arxiv.org/abs/2610.35110"
-        }
-      ]
-    },
-    {
-      "id": "db1d3b1b35b7",
-      "title": "CoopDiff: A Diffusion-Guided Approach for Cooperation under Corruptions",
-      "aliases": [],
-      "year": 2026,
-      "venue": "CVPR 2026",
-      "tracks": [
-        "icp"
-      ],
-      "links": [
-        {
-          "label": "paper",
-          "url": "https://openaccess.thecvf.com/content/CVPR2026/html/Chen_CoopDiff_A_Diffusion-Guided_Approach_for_Cooperation_under_Corruptions_CVPR_2026_paper.html"
-        },
-        {
-          "label": "arXiv",
-          "url": "https://arxiv.org/abs/2603.01688"
-        }
-      ]
-    },
-    {
-      "id": "76a794a6fb3a",
-      "title": "Diff-KD: Diffusion-based Knowledge Distillation for Collaborative Perception under Corruptions",
-      "aliases": [],
-      "year": 2026,
-      "venue": "arXiv 2026 (preprint)",
-      "tracks": [
-        "icp"
-      ],
-      "links": [
-        {
-          "label": "paper",
-          "url": "https://arxiv.org/abs/2604.02061"
         }
       ]
     }
@@ -4291,7 +4031,7 @@ window.ATLAS_DATA = {
       "text": "Updated papers and resource links."
     }
   ],
-  "sourceCount": 252,
+  "sourceCount": 238,
   "source": "https://github.com/ylwhxht/Awesome-3D_Object_Detection_in_Adverse_Weather",
   "updated": "2026.11.30"
 };
