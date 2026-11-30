@@ -20,7 +20,7 @@ It may be brief and there are some omissions, welcome to suggest them in the Iss
 
 We also provide an academic-style project homepage for a quick visual overview: [https://ylwhxht.github.io/Awesome-3D_Object_Detection_in_Adverse_Weather/](https://ylwhxht.github.io/Awesome-3D_Object_Detection_in_Adverse_Weather/).
 
-**Literature checked through October 12, 2026.** Preprints and author-reported acceptance are labeled explicitly. Year headings use the listed publication or online-first year; cross-listed papers represent one work. Supporting BEV datasets and image-based weather analyses are identified where applicable. See the [research update and verification notes](RESEARCH_UPDATE_2026-10-12.md) for the new entries, scope decisions, and resource-release limitations.
+**Literature checked through November 30, 2026.** Preprints and author-reported acceptance are labeled explicitly. Year headings use the listed publication or online-first year; cross-listed papers represent one work. Supporting BEV datasets and image-based weather analyses are identified where applicable. See the [research update and verification notes](RESEARCH_UPDATE_2026-11-30.md) (and prior [October 12, 2026 notes](RESEARCH_UPDATE_2026-10-12.md)) for the new entries, scope decisions, and resource-release limitations.
 
 If you think it's useful, come up with one ⭐， Thank you ^_^
 
@@ -31,6 +31,7 @@ If you think it's useful, come up with one ⭐， Thank you ^_^
 * [2026.4.29] Updated papers.
 * [2026.6.4] Added recent 2026 papers/preprints on adverse-weather datasets, LiDAR simulation/restoration, multimodal detection, radar-camera detection, and LiDAR-radar fusion.
 * [2026.10.12] Updated papers and resource links.
+* [2026.11.30] Updated papers and resource links.
 
 ## <a id="table-of-contents">📚 Table of Contents </a>
 * [Survey](#surveys)
@@ -261,6 +262,18 @@ IEEE Robotics and Automation Letters 2026<br>
 arXiv 2026 (preprint; data/code release announced)<br>
 [[paper](https://arxiv.org/abs/2609.32863)]
 
+* **[Fog-FWL]: Fog-FWL: A Large-Scale Full-Waveform LiDAR Dataset for Recovering Fog-Hidden Objects**<br>
+arXiv 2026 (preprint; data/simulator release announced)<br>
+[[paper](https://arxiv.org/abs/2611.16742)]
+
+* **Foundation-Model-Generated Adverse Weather Benchmark for 3D Object Detection Robustness**<br>
+IEEE Open Journal of Intelligent Transportation Systems 2026<br>
+[[paper](https://doi.org/10.1109/OJITS.2026.3756099)] [[code](https://github.com/ibrahim-radwan/3D-Object-Detection-Adverse-Weather)]
+
+* **Towards Roadside Multi-modal Fusion under Challenging Weather: A Large-scale Real-World Dataset and Robust Cooperative Perception Method**<br>
+Scientific Data 2026<br>
+[[paper](https://doi.org/10.1038/s41597-026-08810-y)]
+
 ----
 ## <a id="eva"> Weather Quantitative Analysis<a href="#table-of-contents">🔝</a> 
 
@@ -332,12 +345,24 @@ SN Computer Science 2026
 [[paper](https://doi.org/10.1007/s42979-026-04976-9)] [[data](https://doi.org/10.5281/zenodo.14175611)]
 
 * **Beyond the Snowflakes: Disentangling Weather Effects from Confounding Meta-Factors in LiDAR Object Detection**<br>
-IROS 2026 (author-reported; WADS3D release announced)<br>
-[[author project](https://yimingyang-mtu.github.io/publication/2026-03-02-IEEE-IROS)]
+IROS 2026<br>
+[[paper](https://doi.org/10.1109/IROS61738.2026.11776890)] [[arXiv](https://arxiv.org/abs/2610.13891)] [[data (WADS-3D)](https://digitalcommons.mtu.edu/wads-3d/)] [[author project](https://yimingyang-mtu.github.io/publication/2026-03-02-IEEE-IROS)]
 
 * **Perception Characteristics Distance: Measuring Stability and Robustness of Perception System in Dynamic Conditions under a Certain Decision Rule**<br>
 CVPR 2026; supporting weather analysis, image-based detection evaluation<br>
 [[paper](https://openaccess.thecvf.com/content/CVPR2026/html/Jiang_Perception_Characteristics_Distance_Measuring_Stability_and_Robustness_of_Perception_System_CVPR_2026_paper.html)]
+
+* **Foundation-Model-Generated Adverse Weather Benchmark for 3D Object Detection Robustness**<br>
+IEEE Open Journal of Intelligent Transportation Systems 2026<br>
+[[paper](https://doi.org/10.1109/OJITS.2026.3756099)] [[code](https://github.com/ibrahim-radwan/3D-Object-Detection-Adverse-Weather)]
+
+* **Reading the Fog: Real-Time LiDAR-Based Detection Range Estimation for Autonomous Vehicles in Adverse Weather**<br>
+Sensors 2026<br>
+[[paper](https://doi.org/10.3390/s26206623)]
+
+* **Uncertainty Evaluation to Support Safety of the Intended Functionality Analysis for Determining the Applicability of Performance Targets Across Triggering Conditions in ML-Based LiDAR Object Detection**<br>
+arXiv 2026 (preprint; extended version of VEHITS 2026)<br>
+[[paper](https://arxiv.org/abs/2610.35092)] [[code & data](https://doi.org/10.5281/zenodo.23495356)]
 
 ----
 ## <a id="sim"> LiDAR Adverse Weather Simulation<a href="#table-of-contents">🔝</a> 
@@ -439,11 +464,15 @@ Expert Systems with Applications 2026<br>
 
 * **A Data Efficiency Study of Synthetic Fog for Object Detection Using the Clear2Fog Pipeline**<br>
 Neurocomputing 2026; camera/LiDAR fog simulation, image-based detection study<br>
-[[paper](https://arxiv.org/abs/2605.12608)] [[code](https://github.com/mmohamed28/Clear2Fog)]
+[[paper](https://doi.org/10.1016/j.neucom.2026.134798)] [[arXiv](https://arxiv.org/abs/2605.12608)] [[code](https://github.com/mmohamed28/Clear2Fog)]
 
 * **Multi-Sensor Alignment for Weather Simulations**<br>
 SPCOM 2026<br>
 [[paper](https://arxiv.org/abs/2607.25612)]
+
+* **[Fog Simulation]: Fog-FWL: A Large-Scale Full-Waveform LiDAR Dataset for Recovering Fog-Hidden Objects**<br>
+arXiv 2026 (preprint; data/simulator release announced)<br>
+[[paper](https://arxiv.org/abs/2611.16742)]
 
 ----
 ## <a id="lidarde"> LiDAR Denoiser<a href="#table-of-contents">🔝</a> 
@@ -615,6 +644,10 @@ IDSAC 2026<br>
 IEEE Access 2026<br>
 [[paper](https://doi.org/10.1109/ACCESS.2026.3663286)]
 
+* **LIORNet: Self-Supervised LiDAR Snow Removal Framework for Autonomous Driving Under Adverse Weather Conditions**<br>
+IEEE Transactions on Intelligent Transportation Systems 2026<br>
+[[paper](https://doi.org/10.1109/TITS.2026.3746535)] [[arXiv](https://arxiv.org/abs/2603.19936)]
+
 ----
 
 
@@ -781,8 +814,8 @@ arXiv 2026 (preprint; camera-based)<br>
 [[paper](https://arxiv.org/abs/2603.07493)]
 
 * **Post Fusion Bird's Eye View Feature Stabilization for Robust Multimodal 3D Detection**<br>
-IROS 2026 (accepted, per author preprint)<br>
-[[paper](https://arxiv.org/abs/2603.05623)]
+IROS 2026<br>
+[[paper](https://doi.org/10.1109/IROS61738.2026.11777114)] [[arXiv](https://arxiv.org/abs/2603.05623)]
 
 * **PASENet: Snowy Scene 3D Object Detection With Pillar-Wise Attention and Semantic Enhancement**<br>
 IET Image Processing (first online 2025; volume year 2026)<br>
@@ -797,8 +830,8 @@ Pattern Recognition 2026<br>
 [[paper](https://doi.org/10.1016/j.patcog.2026.114477)]
 
 * **WILD SAM: A Simulated-and-Real Data Augmentation for Autonomous Driving Perception under Challenging Weather**<br>
-arXiv 2026 (preprint)<br>
-[[paper](https://arxiv.org/abs/2605.01081)] [[code](https://github.com/Kh-Hamed/WILD-SAM)]
+IEEE IV 2026<br>
+[[paper](https://doi.org/10.1109/IV66570.2026.11624027)] [[arXiv](https://arxiv.org/abs/2605.01081)] [[code](https://github.com/Kh-Hamed/WILD-SAM)]
 
 * **Physically Interpretable Object Detection in Foggy Point Cloud**<br>
 IEEE Transactions on Multimedia 2026<br>
@@ -807,6 +840,38 @@ IEEE Transactions on Multimedia 2026<br>
 * **FogFusion: Robust 3D object detection based on camera-LiDAR fusion for autonomous driving in foggy weather conditions**<br>
 Proceedings of the IMechE, Part D (first online 2025; volume year 2026)<br>
 [[paper](https://doi.org/10.1177/09544070251327229)]
+
+* **FIND: Frequency Invariance Disentanglement for Test-Time Adaptation in LiDAR 3D Detection**<br>
+NeurIPS 2026<br>
+[[paper](https://arxiv.org/abs/2611.09170)] [[code](https://github.com/llldx03/FIND)]
+
+* **MonoEM: Object-level Monocular 3D Object Detection Based on Equirectangular Map under Inclement Weather**<br>
+ICRA 2026; monocular<br>
+[[paper](https://doi.org/10.1109/ICRA57385.2026.11697149)] [[code](https://github.com/yeonwoo29/MonoEM)]
+
+* **Sparse Recovery Bird's-Eye View Model Soup for Robust Camera-Based 3D Object Detection**<br>
+IROS 2026 (accepted); camera-based<br>
+[[paper](https://arxiv.org/abs/2610.34976)]
+
+* **WeatherFusion: Weather-Robust LiDAR-Camera 3D Object Detection via Multimodal Adverse-Weather Simulation and Reliability-Aware Fusion**<br>
+Image and Graphics (LNCS) 2026<br>
+[[paper](https://doi.org/10.1007/978-981-92-7192-4_29)]
+
+* **RASR-SASD3D: A Region-Adaptive Structure Recovery and Spatial-Adaptive Structure Distillation Method for LiDAR-Based 3D Object Detection in Rainy Weather**<br>
+Sensors 2026<br>
+[[paper](https://doi.org/10.3390/s26227223)]
+
+* **Provisioning Robust and Efficient LiDAR Perception for Autonomous Driving**<br>
+arXiv 2026 (preprint)<br>
+[[paper](https://arxiv.org/abs/2610.27617)] [[code](https://github.com/drunklibai/robust-efficient-lidar-perception)]
+
+* **Repair Before You Fuse: Frozen-Host Adaptation for Corrupted-but-Present Sensors**<br>
+arXiv 2026 (preprint)<br>
+[[paper](https://arxiv.org/abs/2609.35264)]
+
+* **[RoboDistill]: Towards robust multimodal 3D object detection via visual foundation models**<br>
+arXiv 2026 (preprint)<br>
+[[paper](https://arxiv.org/abs/2609.23541)]
 
 ----
 ## <a id="radar"> 4D Radar-based/with Camera Detector <a href="#table-of-contents">🔝</a> 
@@ -876,6 +941,10 @@ IEEE Open Journal of Intelligent Transportation Systems 2026<br>
 * **DISADet: Depth interaction and semantic alignment for 4D radar–camera 3D object detection**<br>
 Displays (volume year 2027; available online 2026)<br>
 [[paper](https://doi.org/10.1016/j.displa.2026.103666)]
+
+* **Accuracy- and Real-Time-Aware 4D Radar Preprocessing for Autonomous Driving Perception Systems**<br>
+Transactions of the Korean Society of Automotive Engineers 2026<br>
+[[paper](https://arxiv.org/abs/2609.18542)]
 
 ----
 ## <a id="l3r"> LiDAR+3D Radar Fusion Detector<a href="#table-of-contents">🔝</a> 
@@ -998,20 +1067,36 @@ Information Fusion 2026
 [[paper](https://www.sciencedirect.com/science/article/pii/S1566253526001193)]
 
 * **RAF: Reliability-Aware Fusion of Camera, LiDAR, and 4D RADAR for Robust 3D Object Detection in Adverse Weather**<br>
-ECCV 2026 (accepted)<br>
-[[paper](https://arxiv.org/abs/2607.04587)] [[code](https://github.com/parkie0517/RAF)]
+ECCV 2026<br>
+[[paper](https://doi.org/10.1007/978-3-032-37517-9_12)] [[arXiv](https://arxiv.org/abs/2607.04587)] [[code](https://github.com/parkie0517/RAF)]
 
 * **A 4D radar and LiDAR fusion framework for weather-robust 3D object detection**<br>
 Neural Networks (volume year 2027; available online 2026)<br>
 [[paper](https://doi.org/10.1016/j.neunet.2026.109439)]
 
 * **Open-Weather Robust 3D Detection via Dual-Critic Diffusion Alignment**<br>
-ECCV 2026 (camera-ready preprint)<br>
-[[paper](https://arxiv.org/abs/2607.01983)]
+ECCV 2026<br>
+[[paper](https://doi.org/10.1007/978-3-032-37435-6_22)] [[arXiv](https://arxiv.org/abs/2607.01983)] [[project (code pending)](https://github.com/Mangonn/DCDA)]
 
 * **ATN3D: Density-Aware LiDAR-Radar Early 3D Object Detection Under Extreme Sparsity**<br>
 arXiv 2026 (preprint)<br>
 [[paper](https://arxiv.org/abs/2606.09634)]
+
+* **HVA-Fusion: Hierarchical Velocity-Aware 4D Radar-LiDAR Fusion for Robust 3D Object Detection**<br>
+ECCV 2026<br>
+[[paper](https://doi.org/10.1007/978-3-032-37419-6_18)]
+
+* **[LiRaDE]: Improving Adverse Weather Detection through Radar-Centric Early Fusion with Lidar Features**<br>
+EuRAD 2026<br>
+[[paper](https://doi.org/10.23919/EuRAD69232.2026.11747683)] [[project (code pending)](https://github.com/chr-is-tof/RADE-Net)]
+
+* **KROMA: Knowledge-Retaining Online Multimodal Adaptation for 3D Object Detection in Changing Driving Conditions**<br>
+arXiv 2026 (preprint)<br>
+[[paper](https://arxiv.org/abs/2611.37227)]
+
+* **ESAFusion: LiDAR–4-D Radar Fusion via Local Geometric Complementation and Multiscale Adaptive Interaction for 3-D Object Detection**<br>
+arXiv 2026 (preprint)<br>
+[[paper](https://arxiv.org/abs/2609.14619)] [[project (code pending)](https://github.com/SenJieHu549/ESAFusion)]
 
 ----
 ## <a id="icp"> with Cooperative Perception <a href="#table-of-contents">🔝</a> 
@@ -1048,9 +1133,9 @@ NeurIPS 2025 (Spotlight)<br>
 CVPR Workshops (DriveX) 2026<br>
 [[paper](https://openaccess.thecvf.com/content/CVPR2026W/DriveX/html/Yazgan_4-D_Radar_Meets_LiDAR_and_Camera_Cooperative_Perception_under_Adverse_CVPRW_2026_paper.html)] [[code&data](https://github.com/fzi-forschungszentrum-informatik/SlimComm)]
 
-* **DenoiseCP-Net: Efficient Collective Perception in Adverse Weather via Joint LiDAR-Based 3D Object Detection and Denoising**                  
-IV 2026                  
-[[paper](https://arxiv.org/abs/2507.06976)]
+* **DenoiseCP-Net: Efficient Collective Perception in Adverse Weather via Joint LiDAR-Based 3D Object Detection and Denoising**<br>
+IEEE IV 2026<br>
+[[paper](https://doi.org/10.1109/IV66570.2026.11623834)] [[arXiv](https://arxiv.org/abs/2507.06976)]
 
 * **Hybrid Robust Collaborative Perception with LiDAR-4D Radar Fusion under Adverse Weather Conditions**<br>
 CVPR 2026<br>
@@ -1063,3 +1148,19 @@ arXiv 2026 (preprint; data/code release announced)<br>
 * **Toward Robust Collaborative Perception under Adverse Weather Conditions via Dual-branch Network**<br>
 ICRA 2026<br>
 [[paper](https://doi.org/10.1109/ICRA57385.2026.11696280)]
+
+* **Towards Roadside Multi-modal Fusion under Challenging Weather: A Large-scale Real-World Dataset and Robust Cooperative Perception Method**<br>
+Scientific Data 2026<br>
+[[paper](https://doi.org/10.1038/s41597-026-08810-y)]
+
+* **CoReQ: Condition-Aware Cross-Modal Repair and Quality-Guided Robust Collaborative Perception**<br>
+arXiv 2026 (preprint)<br>
+[[paper](https://arxiv.org/abs/2611.32588)]
+
+* **Agent-Wise Test-Time Normalization for Camera-Based Cooperative Perception with Corrupted Collaborators**<br>
+arXiv 2026 (preprint; camera-based)<br>
+[[paper](https://arxiv.org/abs/2610.39505)]
+
+* **Understanding and Repairing Cooperative Perception under Adverse Weather**<br>
+arXiv 2026 (preprint)<br>
+[[paper](https://arxiv.org/abs/2610.35110)]
