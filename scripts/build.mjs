@@ -32,13 +32,17 @@ function flush() {
   const sourceUrl = links.find(l => l.label === 'paper')?.url || links[0]?.url;
   if (!sourceUrl) throw new Error(`Missing link: ${title}`);
   const key = `${title.toLowerCase().replace(/[^a-z0-9]/g, '')}|${year}|${sourceUrl}`;
+  // Retain the reading-list ID when a preprint is replaced by its published version.
+  const pinned = current.lines[0].match(/<!-- id:([0-9a-f]{12}) -->/)?.[1];
+  const added = current.lines[0].match(/<!-- added:(\d{4}\.\d{1,2}\.\d{1,2}) -->/)?.[1];
   const previous = records.find(p => p.key === key);
   if (previous) {
+    if (added !== previous.added || (pinned && previous.id !== pinned)) throw new Error('Inconsistent cross-list metadata: ' + title);
     if (!previous.tracks.includes(current.track)) previous.tracks.push(current.track);
     if (alias && !previous.aliases.includes(alias)) previous.aliases.push(alias);
     for (const link of links) if (!previous.links.some(l => l.url === link.url && l.label === link.label)) previous.links.push(link);
   } else {
-    records.push({ id: createHash('sha1').update(key).digest('hex').slice(0, 12), key, title, aliases: alias ? [alias] : [], year, venue: metadata || String(year), tracks: [current.track], links });
+    records.push({ id: pinned || createHash('sha1').update(key).digest('hex').slice(0, 12), added, key, title, aliases: alias ? [alias] : [], year, venue: metadata || String(year), tracks: [current.track], links });
   }
   current = null;
 }
@@ -57,13 +61,22 @@ const categoryEntries = records.reduce((n, p) => n + p.tracks.length, 0);
 if (categoryEntries !== sourceCount) throw new Error(`Source entries lost: ${categoryEntries}/${sourceCount}`);
 for (const p of records) delete p.key;
 const updates = [...readme.matchAll(/^\* \[(\d{4}\.\d{1,2}\.\d{1,2})\] (.*)$/gm)].map(m => ({ date: m[1], text: m[2] }));
-const data = { tracks, papers: records, updates, sourceCount, source: 'https://github.com/ylwhxht/Awesome-3D_Object_Detection_in_Adverse_Weather', updated: updates.at(-1)?.date };
+const source = readme.match(/\[Suggest a paper\]\((https:\/\/github\.com\/[^/]+\/[^/]+)\/issues\/new\)/)?.[1];
+if (!source) throw new Error('Missing repository URL in the README');
+const latest = [...updates].reverse().find(u => records.some(p => p.added === u.date))?.date;
+const data = { tracks, papers: records, updates, sourceCount, source, latest, updated: updates.at(-1)?.date };
 writeFileSync(path.join(root, 'data.js'), `/* Generated from README.md. Run node scripts/build.mjs to refresh. */\nwindow.ATLAS_DATA = ${JSON.stringify(data, null, 2)};\n`);
 const htmlPath = path.join(root, 'index.html');
-const html = readFileSync(htmlPath, 'utf8').replace(/((?:src|href)=")(styles\.css|app\.js|scene\.js|data\.js)(?:\?v=[^"]*)?"/g, (_, prefix, asset) => {
-  const version = createHash('sha256').update(readFileSync(path.join(root, asset))).digest('hex').slice(0, 12);
-  return `${prefix}${asset}?v=${version}"`;
-});
+const html = readFileSync(htmlPath, 'utf8')
+  .replace(/(<strong id="source-update">).*?(<\/strong>)/, (_, start, end) => {
+    const [year, month, day] = data.updated.split('.').map(Number);
+    const date = new Date(year, month - 1, day).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+    return start + 'Source updated ' + date + end;
+  })
+  .replace(/((?:src|href)=")(styles\.css|app\.js|scene\.js|data\.js)(?:\?v=[^"]*)?"/g, (_, prefix, asset) => {
+    const version = createHash('sha256').update(readFileSync(path.join(root, asset))).digest('hex').slice(0, 12);
+    return `${prefix}${asset}?v=${version}"`;
+  });
 writeFileSync(htmlPath, html);
 mkdirSync(path.join(root, 'dist', 'images'), { recursive: true });
 for (const file of ['index.html', 'styles.css', 'app.js', 'scene.js', 'data.js', 'favicon.svg', '.nojekyll']) copyFileSync(path.join(root, file), path.join(root, 'dist', file));

@@ -3,7 +3,7 @@
   'use strict';
   const normalize = value => String(value).normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   const escapeHTML = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const linkHasResource = (link, kind) => link.label.toLowerCase().split('&').some(part => part.trim() === kind);
+  const linkHasResource = (link, kind) => link.label.toLowerCase().split('&').some(part => part.trim() === kind || (kind === 'data' && /^data \((?![^)]*pending)[^)]+\)$/.test(part.trim())));
   const hasResource = (paper, kind) => paper.links.some(link => linkHasResource(link, kind));
   const defaults = { q: '', track: 'all', year: 'all', resource: 'all', sort: 'newest', collection: 'all' };
   function parseState(params, data) {
@@ -15,13 +15,14 @@
     if (data.papers.some(p => String(p.year) === year)) result.year = year;
     if (['code', 'data'].includes(params.get('resource'))) result.resource = params.get('resource');
     if (['oldest', 'title'].includes(params.get('sort'))) result.sort = params.get('sort');
-    if (params.get('view') === 'saved') result.collection = 'saved';
+    if (['saved', 'latest'].includes(params.get('view'))) result.collection = params.get('view');
     return result;
   }
   function selectPapers(data, state, saved = new Set()) {
     const tokens = normalize(state.q).split(' ').filter(Boolean);
     return data.papers.filter(p => {
       if (state.collection === 'saved' && !saved.has(p.id)) return false;
+      if (state.collection === 'latest' && (!data.latest || p.added !== data.latest)) return false;
       if (state.track !== 'all' && !p.tracks.includes(state.track)) return false;
       if (state.year !== 'all' && String(p.year) !== state.year) return false;
       if (state.resource !== 'all' && !hasResource(p, state.resource)) return false;
@@ -51,7 +52,7 @@
     const url = new URL(location.href);
     for (const key of ['q', 'track', 'year', 'resource', 'sort', 'view']) url.searchParams.delete(key);
     for (const key of ['q', 'track', 'year', 'resource', 'sort']) if (state[key] !== defaults[key]) url.searchParams.set(key, state[key]);
-    if (state.collection === 'saved') url.searchParams.set('view', 'saved');
+    if (state.collection !== 'all') url.searchParams.set('view', state.collection);
     if (url.href !== location.href) history[mode === 'push' ? 'pushState' : 'replaceState']({}, '', url);
   }
   function goToLibrary() { $('#library').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' }); }
@@ -97,7 +98,7 @@
     $('#reset-filters').hidden = !filtered;
     $('#share-filters').innerHTML = state.collection === 'saved' ? icon('download') + 'Export reading list' : icon('share') + 'Share this view';
     $('#share-filters').setAttribute('aria-label', state.collection === 'saved' ? 'Export reading list' : 'Share this view');
-    $('#results-status').innerHTML = `<strong>${results.length}</strong> ${results.length === 1 ? 'resource' : 'resources'}${state.track !== 'all' ? ' in ' + escapeHTML(trackById[state.track].name) : state.collection === 'saved' ? ' in your reading list' : ' to explore'}`;
+    $('#results-status').innerHTML = `<strong>${results.length}</strong> ${results.length === 1 ? 'resource' : 'resources'}${state.track !== 'all' ? ' in ' + escapeHTML(trackById[state.track].name) : state.collection === 'saved' ? ' in your reading list' : state.collection === 'latest' && data.latest ? ' added on ' + dateFormat(data.latest) : ' to explore'}`;
     const chips = [];
     if (state.q) chips.push(['q', 'Search: ' + state.q]);
     if (state.track !== 'all') chips.push(['track', trackById[state.track].name]);
@@ -125,6 +126,8 @@
   $('#stat-papers').textContent = data.papers.length;
   $('#stat-code').textContent = data.papers.filter(p => hasResource(p, 'code') || hasResource(p, 'data')).length;
   $('#all-count').textContent = data.papers.length;
+  const latestCount = $('#latest-count');
+  if (latestCount) latestCount.textContent = data.papers.filter(p => p.added && p.added === data.latest).length;
   const dateFormat = value => { const [y, m, d] = value.split('.').map(Number); return new Date(y, m - 1, d).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }); };
   $('#source-update').textContent = 'Source updated ' + dateFormat(data.updated);
   $('#track-filters').innerHTML = `<button class="track-filter" data-track="all" aria-pressed="true">${icon('grid')}<span>All research</span><span class="track-count">${data.papers.length}</span></button>` + data.tracks.map(t => `<button class="track-filter" data-track="${t.id}" aria-pressed="false">${icon(t.icon)}<span>${escapeHTML(t.name)}</span><span class="track-count">${countFor(t.id)}</span></button>`).join('');
@@ -148,7 +151,11 @@
   }
   document.addEventListener('click', event => {
     const track = event.target.closest('[data-track]');
-    if (track) { update({ track: track.dataset.track, collection: 'all' }, { scroll: !track.closest('#track-filters') }); return; }
+    if (track) {
+      const sidebar = track.closest('#track-filters');
+      update({ track: track.dataset.track, collection: sidebar ? state.collection : 'all' }, { scroll: !sidebar });
+      return;
+    }
     const collection = event.target.closest('[data-collection]');
     if (collection) { update({ collection: collection.dataset.collection }); return; }
     const remove = event.target.closest('[data-remove-filter]');

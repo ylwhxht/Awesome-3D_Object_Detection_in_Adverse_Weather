@@ -181,17 +181,25 @@ window.ATLAS_DATA = {
     },
     {
       "id": "f86ccbff0b8a",
-      "title": "4D mmWave Radar in Adverse Environments for Autonomous Driving: A Survey",
+      "title": "4D mmWave Radar for Sensing Enhancement in Adverse Environments: Advances and Challenges",
       "aliases": [],
       "year": 2025,
-      "venue": "Arxiv 2025",
+      "venue": "IEEE ITSC 2025",
       "tracks": [
         "surveys"
       ],
       "links": [
         {
           "label": "paper",
+          "url": "https://doi.org/10.1109/ITSC60802.2025.11423145"
+        },
+        {
+          "label": "arXiv",
           "url": "https://arxiv.org/abs/2503.24091"
+        },
+        {
+          "label": "paper list",
+          "url": "https://github.com/XiangyPeng/4D-mmWave-Radar-in-Adverse-Environments"
         }
       ]
     },
@@ -224,6 +232,23 @@ window.ATLAS_DATA = {
         {
           "label": "paper",
           "url": "https://cje.ustb.edu.cn/en/article/doi/10.13374/j.issn2095-9389.2024.05.27.002"
+        }
+      ]
+    },
+    {
+      "id": "de3bbb9c875c",
+      "added": "2026.12.28",
+      "title": "Point cloud processing under adverse weather: a survey of datasets, enhancement, and denoising methods",
+      "aliases": [],
+      "year": 2025,
+      "venue": "Signal, Image and Video Processing 2025",
+      "tracks": [
+        "surveys"
+      ],
+      "links": [
+        {
+          "label": "paper",
+          "url": "https://doi.org/10.1007/s11760-025-04352-9"
         }
       ]
     },
@@ -288,6 +313,40 @@ window.ATLAS_DATA = {
         {
           "label": "paper",
           "url": "https://doi.org/10.1109/ICCSC71566.2026.11650404"
+        }
+      ]
+    },
+    {
+      "id": "0332fcb75d22",
+      "added": "2026.12.28",
+      "title": "Adverse-Weather LiDAR Point Cloud Filtering and Restoration for Intelligent Vehicles: Methods, Benchmarks, and Deployment Challenges",
+      "aliases": [],
+      "year": 2026,
+      "venue": "IEEE Access 2026",
+      "tracks": [
+        "surveys"
+      ],
+      "links": [
+        {
+          "label": "paper",
+          "url": "https://doi.org/10.1109/ACCESS.2026.3765726"
+        }
+      ]
+    },
+    {
+      "id": "de1a0e997330",
+      "added": "2026.12.28",
+      "title": "A Systematic Review of Influences and Test Methodologies: Evaluating the Impact of Adverse Weather Conditions on Perception Systems for Intelligent Vehicles",
+      "aliases": [],
+      "year": 2026,
+      "venue": "IEEE Internet of Things Journal 2026",
+      "tracks": [
+        "surveys"
+      ],
+      "links": [
+        {
+          "label": "paper",
+          "url": "https://doi.org/10.1109/JIOT.2026.3705957"
         }
       ]
     },
@@ -597,19 +656,43 @@ window.ATLAS_DATA = {
       ]
     },
     {
+      "id": "63f749340cac",
+      "added": "2026.12.28",
+      "title": "Navigating on Adverse Weather: Enhancing LiDAR-Based Detection with the DBSPRY Dataset",
+      "aliases": [
+        "DBSPRY"
+      ],
+      "year": 2024,
+      "venue": "IEEE ITSC 2024",
+      "tracks": [
+        "dataset",
+        "eva"
+      ],
+      "links": [
+        {
+          "label": "paper",
+          "url": "https://doi.org/10.1109/ITSC58415.2024.10920224"
+        }
+      ]
+    },
+    {
       "id": "a0e81615ce54",
-      "title": "CADC+: A Paired Domain Adaptation Dataset for Winter Conditions",
+      "title": "How Hard is Snow? A Paired Domain Adaptation Dataset for Clear and Snowy Weather: CADC+",
       "aliases": [
         "CADC+"
       ],
       "year": 2025,
-      "venue": "Arxiv 2025",
+      "venue": "IEEE IV 2025",
       "tracks": [
         "dataset"
       ],
       "links": [
         {
           "label": "paper",
+          "url": "https://doi.org/10.1109/IV64158.2025.11097651"
+        },
+        {
+          "label": "arXiv",
           "url": "https://arxiv.org/abs/2506.16531"
         },
         {
@@ -803,6 +886,14 @@ window.ATLAS_DATA = {
         {
           "label": "code & data",
           "url": "https://github.com/yanglei18/V2X-Radar"
+        },
+        {
+          "label": "proceedings",
+          "url": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/a501f3238029713afdad57ce7924667a-Abstract-Datasets_and_Benchmarks_Track.html"
+        },
+        {
+          "label": "data",
+          "url": "https://huggingface.co/datasets/yanglei18/V2X-Radar"
         }
       ]
     },
@@ -901,6 +992,14 @@ window.ATLAS_DATA = {
         {
           "label": "paper",
           "url": "https://arxiv.org/abs/2604.10213"
+        },
+        {
+          "label": "project",
+          "url": "https://voodooed.github.io/ReaLiTy/"
+        },
+        {
+          "label": "code",
+          "url": "https://github.com/voodooed/ReaLiTy-Framework"
         }
       ]
     },
@@ -996,7 +1095,7 @@ window.ATLAS_DATA = {
       "title": "SV2V-RSim: A Comprehensive Benchmark for Self-Selective V2V Cooperative Perception with Near-Realistic Data",
       "aliases": [],
       "year": 2026,
-      "venue": "arXiv 2026 (preprint; data/code release announced)",
+      "venue": "arXiv 2026 (preprint, training data available, evaluation code pending)",
       "tracks": [
         "dataset",
         "icp"
@@ -1005,6 +1104,10 @@ window.ATLAS_DATA = {
         {
           "label": "paper",
           "url": "https://arxiv.org/abs/2609.32863"
+        },
+        {
+          "label": "data",
+          "url": "https://huggingface.co/datasets/RainyWu/SV2V-RSim"
         }
       ]
     },
@@ -1052,7 +1155,9 @@ window.ATLAS_DATA = {
     {
       "id": "7f6b8340437e",
       "title": "Towards Roadside Multi-modal Fusion under Challenging Weather: A Large-scale Real-World Dataset and Robust Cooperative Perception Method",
-      "aliases": [],
+      "aliases": [
+        "HeightFusion++"
+      ],
       "year": 2026,
       "venue": "Scientific Data 2026",
       "tracks": [
@@ -1063,6 +1168,14 @@ window.ATLAS_DATA = {
         {
           "label": "paper",
           "url": "https://doi.org/10.1038/s41597-026-08810-y"
+        },
+        {
+          "label": "data (intersections)",
+          "url": "https://doi.org/10.6084/m9.figshare.34554918"
+        },
+        {
+          "label": "data (road)",
+          "url": "https://doi.org/10.6084/m9.figshare.34556145"
         }
       ]
     },
@@ -1086,6 +1199,26 @@ window.ATLAS_DATA = {
         {
           "label": "project & data",
           "url": "https://sporsho.github.io/REHEARSE3D"
+        }
+      ]
+    },
+    {
+      "id": "87c1f6114a98",
+      "added": "2026.12.28",
+      "title": "K-Radar+: 4D Radar Raw ADC Dataset and Array-Informed Network for Autonomous Driving",
+      "aliases": [
+        "4DRAIN"
+      ],
+      "year": 2026,
+      "venue": "arXiv 2026 (preprint, data and code announced)",
+      "tracks": [
+        "dataset",
+        "radar"
+      ],
+      "links": [
+        {
+          "label": "paper",
+          "url": "https://arxiv.org/abs/2612.25174"
         }
       ]
     },
@@ -1212,18 +1345,57 @@ window.ATLAS_DATA = {
       ]
     },
     {
-      "id": "7f5de1b4ccc8",
-      "title": "Effect of Fog Particle Size Distribution on 3D Object Detection Under Adverse Weather Conditions",
+      "id": "7ad7d55b38d0",
+      "added": "2026.12.28",
+      "title": "Low-Latency LiDAR Data Quality Monitoring for ADAS Under Adverse Weather Conditions",
       "aliases": [],
-      "year": 2024,
-      "venue": "Arxiv 2024",
+      "year": 2025,
+      "venue": "IEEE ITSC 2025",
       "tracks": [
         "eva"
       ],
       "links": [
         {
           "label": "paper",
-          "url": "https://arxiv.org/abs/2408.01085"
+          "url": "https://doi.org/10.1109/ITSC60802.2025.11423081"
+        }
+      ]
+    },
+    {
+      "id": "62ac2a056b43",
+      "added": "2026.12.28",
+      "title": "Evaluating the Impact of Weather-Induced Sensor Occlusion on BEVFusion for 3D Object Detection",
+      "aliases": [],
+      "year": 2025,
+      "venue": "IEEE ICVES 2025 (simulated occlusion)",
+      "tracks": [
+        "eva"
+      ],
+      "links": [
+        {
+          "label": "paper",
+          "url": "https://doi.org/10.1109/ICVES65691.2025.11376003"
+        },
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2511.04347"
+        }
+      ]
+    },
+    {
+      "id": "d6197aefcb87",
+      "added": "2026.12.28",
+      "title": "Rain Reflectivity Distribution and Detectability in Automotive Radar",
+      "aliases": [],
+      "year": 2025,
+      "venue": "IEEE ITSC 2025",
+      "tracks": [
+        "eva"
+      ],
+      "links": [
+        {
+          "label": "paper",
+          "url": "https://doi.org/10.1109/ITSC60802.2025.11423144"
         }
       ]
     },
@@ -1390,6 +1562,129 @@ window.ATLAS_DATA = {
       ]
     },
     {
+      "id": "7f5de1b4ccc8",
+      "title": "Effect of Particle Size Distribution on LiDAR-Based 3D Object Detection Under Adverse Weather",
+      "aliases": [],
+      "year": 2026,
+      "venue": "IEEE Transactions on Intelligent Vehicles 2026",
+      "tracks": [
+        "eva"
+      ],
+      "links": [
+        {
+          "label": "paper",
+          "url": "https://doi.org/10.1109/TIV.2026.3733542"
+        },
+        {
+          "label": "earlier fog study",
+          "url": "https://arxiv.org/abs/2408.01085"
+        }
+      ]
+    },
+    {
+      "id": "c72801b3cdb5",
+      "added": "2026.12.28",
+      "title": "Automotive Imaging Radars under Adverse Weather: Sensor Performance and Model Evaluation",
+      "aliases": [],
+      "year": 2026,
+      "venue": "IEEE RadarConf 2026",
+      "tracks": [
+        "eva"
+      ],
+      "links": [
+        {
+          "label": "paper",
+          "url": "https://doi.org/10.1109/RadarConf2663773.2026.11674905"
+        }
+      ]
+    },
+    {
+      "id": "4e97ad12d755",
+      "added": "2026.12.28",
+      "title": "Simulation and Validation Study of Rain Scattering Effects in 77 GHz Automotive Radar",
+      "aliases": [],
+      "year": 2026,
+      "venue": "EuCAP 2026",
+      "tracks": [
+        "eva"
+      ],
+      "links": [
+        {
+          "label": "paper",
+          "url": "https://doi.org/10.23919/EuCAP68105.2026.11612498"
+        }
+      ]
+    },
+    {
+      "id": "fca080e5d841",
+      "added": "2026.12.28",
+      "title": "Comparative Analysis of Sensor Performance in Autonomous Vehicles: Evaluating RGB, Thermal Cameras, and LiDAR Under Adverse Weather Conditions",
+      "aliases": [],
+      "year": 2026,
+      "venue": "IEEE Access 2026",
+      "tracks": [
+        "eva"
+      ],
+      "links": [
+        {
+          "label": "paper",
+          "url": "https://doi.org/10.1109/ACCESS.2026.3698749"
+        }
+      ]
+    },
+    {
+      "id": "c75ccb79f806",
+      "added": "2026.12.28",
+      "title": "Experimental Evaluation of LiDAR Perception Robustness in Adverse Weather in Autonomous Vehicles",
+      "aliases": [],
+      "year": 2026,
+      "venue": "ICCSC 2026 (simulation)",
+      "tracks": [
+        "eva"
+      ],
+      "links": [
+        {
+          "label": "paper",
+          "url": "https://doi.org/10.1109/ICCSC71566.2026.11650518"
+        }
+      ]
+    },
+    {
+      "id": "f586e0c71a68",
+      "added": "2026.12.28",
+      "title": "Image-based and LiDAR BEV-based Representations for Object Detection under Real Adverse Weather Conditions",
+      "aliases": [],
+      "year": 2026,
+      "venue": "JCSSE 2026 (image and BEV detection)",
+      "tracks": [
+        "eva"
+      ],
+      "links": [
+        {
+          "label": "paper",
+          "url": "https://doi.org/10.1109/JCSSE68839.2026.11597042"
+        }
+      ]
+    },
+    {
+      "id": "562c2d06bd1a",
+      "added": "2026.12.28",
+      "title": "Validated LiDAR Weather Models for Testing Automated Vehicles under Harsh Environmental Conditions",
+      "aliases": [],
+      "year": 2026,
+      "venue": "IEEE Open Journal of Vehicular Technology 2026",
+      "tracks": [
+        "eva",
+        "sim"
+      ],
+      "links": [
+        {
+          "label": "paper",
+          "url": "https://doi.org/10.1109/OJVT.2026.3765867"
+        }
+      ]
+    },
+    {
       "id": "ec9549994c30",
       "title": "Fog Simulation on Real LiDAR Point Clouds for 3D Object Detection in Adverse Weather",
       "aliases": [
@@ -1408,28 +1703,6 @@ window.ATLAS_DATA = {
         {
           "label": "code",
           "url": "https://github.com/MartinHahner/LiDAR_fog_sim"
-        }
-      ]
-    },
-    {
-      "id": "77aa8a468529",
-      "title": "Lidar Light Scattering Augmentation (LISA): Physics-based Simulation of Adverse Weather Conditions for 3D Object Detection",
-      "aliases": [
-        "Rain Simulation"
-      ],
-      "year": 2021,
-      "venue": "Arxiv 2021",
-      "tracks": [
-        "sim"
-      ],
-      "links": [
-        {
-          "label": "paper",
-          "url": "https://arxiv.org/abs/2107.07004"
-        },
-        {
-          "label": "code",
-          "url": "https://github.com/velatkilic/LISA"
         }
       ]
     },
@@ -1579,18 +1852,22 @@ window.ATLAS_DATA = {
     },
     {
       "id": "d6163f559d13",
-      "title": "Adverse Weather Conditions Augmentation of LiDAR Scenes with Latent Diffusion Models",
+      "title": "Augmentation of LiDAR Scenes with Adverse Weather Conditions Using Latent Diffusion Models",
       "aliases": [
         "Snow Simulation"
       ],
       "year": 2025,
-      "venue": "Arxiv. 2025",
+      "venue": "ICONIP 2025",
       "tracks": [
         "sim"
       ],
       "links": [
         {
           "label": "paper",
+          "url": "https://doi.org/10.1007/978-981-95-4097-6_14"
+        },
+        {
+          "label": "earlier preprint",
           "url": "https://arxiv.org/pdf/2501.01761"
         }
       ]
@@ -1636,6 +1913,51 @@ window.ATLAS_DATA = {
       ]
     },
     {
+      "id": "77aa8a468529",
+      "title": "LiDAR Light Scattering Augmentation (LISA): Physics-based Simulation of Adverse Weather Conditions for 3D Object Detection",
+      "aliases": [
+        "Rain Simulation"
+      ],
+      "year": 2025,
+      "venue": "ICASSP 2025",
+      "tracks": [
+        "sim"
+      ],
+      "links": [
+        {
+          "label": "paper",
+          "url": "https://doi.org/10.1109/ICASSP49660.2025.10889253"
+        },
+        {
+          "label": "earlier preprint",
+          "url": "https://arxiv.org/abs/2107.07004"
+        },
+        {
+          "label": "code",
+          "url": "https://github.com/velatkilic/LISA"
+        }
+      ]
+    },
+    {
+      "id": "0939bb7d4b70",
+      "added": "2026.12.28",
+      "title": "Towards Realistic LiDAR Intensity Simulation in Snowy Weather Using Physics-Informed Learning",
+      "aliases": [
+        "Snow Simulation"
+      ],
+      "year": 2025,
+      "venue": "IEEE IV 2025",
+      "tracks": [
+        "sim"
+      ],
+      "links": [
+        {
+          "label": "paper",
+          "url": "https://doi.org/10.1109/IV64158.2025.11097501"
+        }
+      ]
+    },
+    {
       "id": "0e3bf58f1bc0",
       "title": "Simulating Realistic LiDAR Data Under Adverse Weather for Autonomous Vehicles: A Physics-Informed Learning Approach",
       "aliases": [
@@ -1674,9 +1996,7 @@ window.ATLAS_DATA = {
     {
       "id": "6eb40f84a062",
       "title": "Structure-to-Intensity Diffusion for Adverse-Weather LiDAR Generation",
-      "aliases": [
-        "Various Simulation"
-      ],
+      "aliases": [],
       "year": 2026,
       "venue": "CVPR 2026",
       "tracks": [
@@ -1686,6 +2006,10 @@ window.ATLAS_DATA = {
         {
           "label": "paper",
           "url": "https://openaccess.thecvf.com/content/CVPR2026/html/Ni_Structure-to-Intensity_Diffusion_for_Adverse-Weather_LiDAR_Generation_CVPR_2026_paper.html"
+        },
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1109/CVPR54509.2026.03350"
         }
       ]
     },
@@ -1743,6 +2067,10 @@ window.ATLAS_DATA = {
       "links": [
         {
           "label": "paper",
+          "url": "https://doi.org/10.1109/SPCOM71105.2026.11622971"
+        },
+        {
+          "label": "arXiv",
           "url": "https://arxiv.org/abs/2607.25612"
         }
       ]
@@ -1766,6 +2094,67 @@ window.ATLAS_DATA = {
         {
           "label": "code",
           "url": "https://github.com/open-Simulation/LiDAR-snow-sim"
+        }
+      ]
+    },
+    {
+      "id": "a875f65963bf",
+      "added": "2026.12.28",
+      "title": "Real LiDAR point cloud synthesis for 3D object detection in snowy weather",
+      "aliases": [
+        "Snow Simulation"
+      ],
+      "year": 2026,
+      "venue": "Proceedings of the IMechE, Part D (first online 2025, volume year 2026)",
+      "tracks": [
+        "sim"
+      ],
+      "links": [
+        {
+          "label": "paper",
+          "url": "https://doi.org/10.1177/09544070251332327"
+        }
+      ]
+    },
+    {
+      "id": "36418b2af999",
+      "added": "2026.12.28",
+      "title": "PhysBeam: Physics-Informed Beam Splatting for Snowy LiDAR Simulation",
+      "aliases": [
+        "Snow Simulation"
+      ],
+      "year": 2026,
+      "venue": "BMVC 2026",
+      "tracks": [
+        "sim"
+      ],
+      "links": [
+        {
+          "label": "paper",
+          "url": "https://doi.org/10.5244/C.40.136"
+        },
+        {
+          "label": "proceedings",
+          "url": "https://bmvc2026.bmva.org/proceedings/papers/paper_00543/"
+        }
+      ]
+    },
+    {
+      "id": "8a38a03b9553",
+      "added": "2026.12.28",
+      "title": "Generating Rainy Scenarios With LiDAR for Autonomous Driving",
+      "aliases": [
+        "Rain Simulation"
+      ],
+      "year": 2026,
+      "venue": "IEEE Robotics and Automation Letters 2026",
+      "tracks": [
+        "sim"
+      ],
+      "links": [
+        {
+          "label": "paper",
+          "url": "https://doi.org/10.1109/LRA.2026.3664671"
         }
       ]
     },
@@ -1970,26 +2359,6 @@ window.ATLAS_DATA = {
       ]
     },
     {
-      "id": "f7d1b8500b1b",
-      "title": "Multi-Echo Denoising in Adverse Weather",
-      "aliases": [],
-      "year": 2023,
-      "venue": "Arxiv 2023",
-      "tracks": [
-        "lidarde"
-      ],
-      "links": [
-        {
-          "label": "paper",
-          "url": "https://arxiv.org/abs/2305.14008"
-        },
-        {
-          "label": "code",
-          "url": "https://github.com/alvariseppanen/multi_echo_denoising"
-        }
-      ]
-    },
-    {
       "id": "6156aafad313",
       "title": "Denoising Point Clouds with Intensity and Spatial Features in Rainy Weather",
       "aliases": [],
@@ -2050,26 +2419,6 @@ window.ATLAS_DATA = {
         {
           "label": "paper",
           "url": "https://www.sciencedirect.com/science/article/pii/S0926580524005867#:~:text=In%20this%20article%2C%20a%20light%20detection%20and%20ranging,model%20was%20developed%20to%20filter%20airborne%20dust%20particles."
-        }
-      ]
-    },
-    {
-      "id": "136ff553fb34",
-      "title": "TripleMixer: A 3D Point Cloud Denoising Model for Adverse Weather",
-      "aliases": [],
-      "year": 2024,
-      "venue": "Arxiv 2024",
-      "tracks": [
-        "lidarde"
-      ],
-      "links": [
-        {
-          "label": "paper",
-          "url": "https://arxiv.org/abs/2408.13802"
-        },
-        {
-          "label": "code",
-          "url": "https://github.com/Grandzxw/TripleMixer/"
         }
       ]
     },
@@ -2162,22 +2511,51 @@ window.ATLAS_DATA = {
       ]
     },
     {
-      "id": "d7a001047971",
-      "title": "3D-UnOutDet: A Fast and Efficient Unsupervised Snow Removal Algorithm for 3D LiDAR Point Clouds",
+      "id": "f7d1b8500b1b",
+      "title": "Self-supervised multi-echo point cloud denoising in snowfall",
       "aliases": [],
       "year": 2024,
-      "venue": "Authorea Preprints 2024",
+      "venue": "Pattern Recognition Letters 2024",
       "tracks": [
         "lidarde"
       ],
       "links": [
         {
           "label": "paper",
-          "url": "https://www.techrxiv.org/doi/full/10.36227/techrxiv.172865969.94242670"
+          "url": "https://doi.org/10.1016/j.patrec.2024.07.007"
+        },
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2305.14008"
         },
         {
           "label": "code",
-          "url": "https://github.com/sporsho/3DUnOutDet"
+          "url": "https://github.com/alvariseppanen/multi_echo_denoising"
+        }
+      ]
+    },
+    {
+      "id": "fb03ebb27a2d",
+      "added": "2026.12.28",
+      "title": "3D-OutDet: A Fast and Memory Efficient Outlier Detector for 3D LiDAR Point Clouds in Adverse Weather",
+      "aliases": [],
+      "year": 2024,
+      "venue": "IEEE IV 2024",
+      "tracks": [
+        "lidarde"
+      ],
+      "links": [
+        {
+          "label": "paper",
+          "url": "https://doi.org/10.1109/IV55156.2024.10588582"
+        },
+        {
+          "label": "code",
+          "url": "https://github.com/sporsho/3D_OutDet"
+        },
+        {
+          "label": "project",
+          "url": "https://sporsho.github.io/3DOutDet"
         }
       ]
     },
@@ -2226,6 +2604,109 @@ window.ATLAS_DATA = {
         {
           "label": "paper",
           "url": "https://isprs-archives.copernicus.org/articles/XLVIII-G-2025/1733/2025/"
+        }
+      ]
+    },
+    {
+      "id": "136ff553fb34",
+      "title": "TripleMixer: A Triple-Domain Mixing Model for Point Cloud Denoising Under Adverse Weather",
+      "aliases": [],
+      "year": 2025,
+      "venue": "IEEE Transactions on Image Processing 2025",
+      "tracks": [
+        "lidarde"
+      ],
+      "links": [
+        {
+          "label": "paper",
+          "url": "https://doi.org/10.1109/TIP.2025.3629047"
+        },
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2408.13802"
+        },
+        {
+          "label": "code",
+          "url": "https://github.com/Grandzxw/TripleMixer/"
+        }
+      ]
+    },
+    {
+      "id": "d7a001047971",
+      "title": "3D-UnOutDet: A Fast and Efficient Unsupervised Snow Removal Algorithm for 3D LiDAR Point Clouds",
+      "aliases": [],
+      "year": 2025,
+      "venue": "IROS 2025",
+      "tracks": [
+        "lidarde"
+      ],
+      "links": [
+        {
+          "label": "paper",
+          "url": "https://doi.org/10.1109/IROS60139.2025.11247379"
+        },
+        {
+          "label": "preprint",
+          "url": "https://www.techrxiv.org/doi/full/10.36227/techrxiv.172865969.94242670"
+        },
+        {
+          "label": "code",
+          "url": "https://github.com/sporsho/3DUnOutDet"
+        },
+        {
+          "label": "project",
+          "url": "https://sporsho.github.io/3DUnOutDet"
+        }
+      ]
+    },
+    {
+      "id": "225bd4eadbfe",
+      "added": "2026.12.28",
+      "title": "SnowSTNet: A Spatial-Temporal LiDAR Point Cloud Denoising Network for Autonomous Driving in Snowy Weather",
+      "aliases": [],
+      "year": 2025,
+      "venue": "ISPRS Archives 2025",
+      "tracks": [
+        "lidarde"
+      ],
+      "links": [
+        {
+          "label": "paper",
+          "url": "https://doi.org/10.5194/isprs-archives-XLVIII-G-2025-921-2025"
+        }
+      ]
+    },
+    {
+      "id": "300c456810fc",
+      "added": "2026.12.28",
+      "title": "A Rain Noise Removal Method for LiDAR Based on Comprehensive Confidence Score Decision",
+      "aliases": [],
+      "year": 2025,
+      "venue": "IEEE Transactions on Instrumentation and Measurement 2025",
+      "tracks": [
+        "lidarde"
+      ],
+      "links": [
+        {
+          "label": "paper",
+          "url": "https://doi.org/10.1109/TIM.2025.3602571"
+        }
+      ]
+    },
+    {
+      "id": "7fd41c143acd",
+      "added": "2026.12.28",
+      "title": "FedDeSnowNet: Federated De-snowing Network for LiDAR Point Clouds",
+      "aliases": [],
+      "year": 2025,
+      "venue": "NPC 2024 (proceedings published 2025)",
+      "tracks": [
+        "lidarde"
+      ],
+      "links": [
+        {
+          "label": "paper",
+          "url": "https://doi.org/10.1007/978-981-96-2864-3_12"
         }
       ]
     },
@@ -2390,6 +2871,86 @@ window.ATLAS_DATA = {
         {
           "label": "paper",
           "url": "https://doi.org/10.1109/ACCESS.2026.3674455"
+        }
+      ]
+    },
+    {
+      "id": "7d4f18ad1d54",
+      "added": "2026.12.28",
+      "title": "Enhancing LiDAR Performance under Fog with Adaptive Multi-Echo and Feature-Based Filtering",
+      "aliases": [],
+      "year": 2026,
+      "venue": "SAE Technical Paper 2026",
+      "tracks": [
+        "lidarde"
+      ],
+      "links": [
+        {
+          "label": "paper",
+          "url": "https://doi.org/10.4271/2026-01-0011"
+        }
+      ]
+    },
+    {
+      "id": "2b793f5faa6e",
+      "added": "2026.12.28",
+      "title": "3D-MMOutDet: 3D Multi-Modal Outlier Detector for Denoising Point Clouds in Adverse Weather",
+      "aliases": [],
+      "year": 2026,
+      "venue": "IEEE Robotics and Automation Letters (February 2027 issue, DOI registered December 2026)",
+      "tracks": [
+        "lidarde"
+      ],
+      "links": [
+        {
+          "label": "paper",
+          "url": "https://doi.org/10.1109/LRA.2026.3761274"
+        },
+        {
+          "label": "code",
+          "url": "https://github.com/sporsho/3D_MMOutDet"
+        }
+      ]
+    },
+    {
+      "id": "f44b6577e3e8",
+      "added": "2026.12.28",
+      "title": "A2CFlow: Range-Aware Rectified Flow for Efficient Adverse-Weather LiDAR Restoration",
+      "aliases": [],
+      "year": 2026,
+      "venue": "IEEE Robotics and Automation Letters (February 2027 issue, DOI registered December 2026)",
+      "tracks": [
+        "lidarde"
+      ],
+      "links": [
+        {
+          "label": "paper",
+          "url": "https://doi.org/10.1109/LRA.2026.3762839"
+        },
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2612.10841"
+        },
+        {
+          "label": "code",
+          "url": "https://github.com/bonjour-npy/A2CFlow"
+        }
+      ]
+    },
+    {
+      "id": "579c207bfda5",
+      "added": "2026.12.28",
+      "title": "A Parametric-Adaptive Filter for Improving LiDAR Performance Under Snowfall Conditions",
+      "aliases": [],
+      "year": 2026,
+      "venue": "IEEE Transactions on Intelligent Transportation Systems 2026",
+      "tracks": [
+        "lidarde"
+      ],
+      "links": [
+        {
+          "label": "paper",
+          "url": "https://doi.org/10.1109/TITS.2026.3665537"
         }
       ]
     },
@@ -2570,6 +3131,10 @@ window.ATLAS_DATA = {
         {
           "label": "paper",
           "url": "https://arxiv.org/abs/2310.00944"
+        },
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1109/ITSC57777.2023.10422250"
         }
       ]
     },
@@ -2821,6 +3386,40 @@ window.ATLAS_DATA = {
       ]
     },
     {
+      "id": "56844d88fe4f",
+      "added": "2026.12.28",
+      "title": "Robust Object Detection Under Snowfall Weather Condition from LiDAR Point Cloud",
+      "aliases": [],
+      "year": 2025,
+      "venue": "NNICE 2025",
+      "tracks": [
+        "lidar"
+      ],
+      "links": [
+        {
+          "label": "paper",
+          "url": "https://doi.org/10.1109/NNICE64954.2025.11064309"
+        }
+      ]
+    },
+    {
+      "id": "d84665e3e234",
+      "added": "2026.12.28",
+      "title": "3D vehicle detection improving method fusing image and LiDAR in foggy environment",
+      "aliases": [],
+      "year": 2025,
+      "venue": "Journal of Highway and Transportation Research and Development (English Edition) 2025",
+      "tracks": [
+        "lidar"
+      ],
+      "links": [
+        {
+          "label": "paper",
+          "url": "https://doi.org/10.26599/HTRD.2025.9480083"
+        }
+      ]
+    },
+    {
       "id": "2df0dc0d4db0",
       "title": "SeBFusion: Semantic-Enhanced Bidirectional Multimodal Fusion for 3D Object Detection Under Adverse Weather",
       "aliases": [],
@@ -2949,13 +3548,17 @@ window.ATLAS_DATA = {
       "title": "RayD3D: Distilling Depth Knowledge Along the Ray for Robust Multi-View 3D Object Detection",
       "aliases": [],
       "year": 2026,
-      "venue": "arXiv 2026 (preprint; camera-based)",
+      "venue": "AAAI 2026 (camera-based)",
       "tracks": [
         "lidar"
       ],
       "links": [
         {
           "label": "paper",
+          "url": "https://doi.org/10.1609/aaai.v40i5.37359"
+        },
+        {
+          "label": "arXiv",
           "url": "https://arxiv.org/abs/2603.07493"
         }
       ]
@@ -3201,6 +3804,40 @@ window.ATLAS_DATA = {
       ]
     },
     {
+      "id": "0a0e61df8e53",
+      "added": "2026.12.28",
+      "title": "Proposal for an Object Detection Method Using Multiple 4D Radars in Snowy Environment",
+      "aliases": [],
+      "year": 2025,
+      "venue": "IEEE RadarConf 2025",
+      "tracks": [
+        "radar"
+      ],
+      "links": [
+        {
+          "label": "paper",
+          "url": "https://doi.org/10.1109/RadarConf2559087.2025.11205128"
+        }
+      ]
+    },
+    {
+      "id": "d434e5c49d8a",
+      "added": "2026.12.28",
+      "title": "Leveraging TS2Vec to Enhance Radar-Based Object Detection Under Adverse Weather Conditions",
+      "aliases": [],
+      "year": 2025,
+      "venue": "IEEE SENSORS 2025",
+      "tracks": [
+        "radar"
+      ],
+      "links": [
+        {
+          "label": "paper",
+          "url": "https://doi.org/10.1109/SENSORS59705.2025.11330353"
+        }
+      ]
+    },
+    {
       "id": "9df573e45e5f",
       "title": "Robust BEV Perception via Dual 4D Radar–Camera Fusion Under Adverse Conditions with Fog-Aware Enhancement",
       "aliases": [],
@@ -3277,7 +3914,7 @@ window.ATLAS_DATA = {
       "title": "RadarXFormer: Robust Object Detection via Cross-Dimension Fusion of 4D Radar Spectra and Images for Autonomous Driving",
       "aliases": [],
       "year": 2026,
-      "venue": "Arxiv 2026",
+      "venue": "arXiv 2026 (preprint)",
       "tracks": [
         "radar"
       ],
@@ -3285,6 +3922,10 @@ window.ATLAS_DATA = {
         {
           "label": "paper",
           "url": "https://arxiv.org/abs/2603.14822"
+        },
+        {
+          "label": "code",
+          "url": "https://github.com/YueSun0609/RadarXFormer"
         }
       ]
     },
@@ -3395,6 +4036,23 @@ window.ATLAS_DATA = {
         {
           "label": "paper",
           "url": "https://doi.org/10.1016/j.displa.2026.103666"
+        }
+      ]
+    },
+    {
+      "id": "b815822da7c4",
+      "added": "2026.12.28",
+      "title": "Leveraging contrastive predictive coding to enhance radar-based object detection under adverse weather conditions",
+      "aliases": [],
+      "year": 2026,
+      "venue": "Journal of the Franklin Institute 2026",
+      "tracks": [
+        "radar"
+      ],
+      "links": [
+        {
+          "label": "paper",
+          "url": "https://doi.org/10.1016/j.jfranklin.2026.109084"
         }
       ]
     },
@@ -3571,6 +4229,23 @@ window.ATLAS_DATA = {
       ]
     },
     {
+      "id": "1db729c9819d",
+      "added": "2026.12.28",
+      "title": "SF-MVD: Sensor Failure-Aware Multi-Modal Vehicle Detection with Lidar-Radar Fusion in Foggy Weather",
+      "aliases": [],
+      "year": 2026,
+      "venue": "ICASSP 2026 (vehicle detection on Oxford Radar RobotCar)",
+      "tracks": [
+        "l3r"
+      ],
+      "links": [
+        {
+          "label": "paper",
+          "url": "https://doi.org/10.1109/ICASSP55912.2026.11460759"
+        }
+      ]
+    },
+    {
       "id": "eefb02f66a22",
       "title": "Towards Robust 3D Object Detection with LiDAR and 4D Radar Fusion in Various Weather Conditions",
       "aliases": [],
@@ -3711,11 +4386,32 @@ window.ATLAS_DATA = {
       ]
     },
     {
+      "id": "a0acea5174df",
+      "added": "2026.12.28",
+      "title": "DA3D: Domain-Aware Dynamic Adaptation for All-Weather Multimodal 3D Detection",
+      "aliases": [],
+      "year": 2025,
+      "venue": "ACM Multimedia 2025",
+      "tracks": [
+        "l4r"
+      ],
+      "links": [
+        {
+          "label": "paper",
+          "url": "https://doi.org/10.1145/3746027.3755708"
+        },
+        {
+          "label": "code",
+          "url": "https://github.com/Dawns14/DA3D"
+        }
+      ]
+    },
+    {
       "id": "0885edeac460",
       "title": "AW-MoE: All-Weather Mixture of Experts for Robust Multi-Modal 3D Object Detection",
       "aliases": [],
       "year": 2026,
-      "venue": "Arxiv 2026",
+      "venue": "arXiv 2026 (preprint)",
       "tracks": [
         "l4r"
       ],
@@ -3725,7 +4421,7 @@ window.ATLAS_DATA = {
           "url": "https://arxiv.org/abs/2603.16261"
         },
         {
-          "label": "code",
+          "label": "project (code pending)",
           "url": "https://github.com/windlinsherlock/AW-MoE"
         }
       ]
@@ -3864,16 +4560,20 @@ window.ATLAS_DATA = {
     },
     {
       "id": "e74eca49de84",
-      "title": "ATN3D: Density-Aware LiDAR-Radar Early 3D Object Detection Under Extreme Sparsity",
+      "title": "ATN3D: Density-Aware LiDAR-Radar Early 3-D Object Detection Under Extreme Sparsity",
       "aliases": [],
       "year": 2026,
-      "venue": "arXiv 2026 (preprint)",
+      "venue": "IEEE Transactions on Intelligent Transportation Systems 2026",
       "tracks": [
         "l4r"
       ],
       "links": [
         {
           "label": "paper",
+          "url": "https://doi.org/10.1109/TITS.2026.3760710"
+        },
+        {
+          "label": "arXiv",
           "url": "https://arxiv.org/abs/2606.09634"
         }
       ]
@@ -3933,18 +4633,42 @@ window.ATLAS_DATA = {
       ]
     },
     {
-      "id": "d00590d3cd5d",
-      "title": "V2X-DGW: Domain Generalization for Multi-agent Perception under Adverse Weather Conditions",
-      "aliases": [],
-      "year": 2024,
-      "venue": "Arxiv 2024",
+      "id": "b813d332c5d0",
+      "added": "2026.12.28",
+      "title": "Trustworthy open-weather 3D detection via Radar-Guided Dynamic Target Feature Alignment",
+      "aliases": [
+        "R-DTFA"
+      ],
+      "year": 2026,
+      "venue": "Computers and Electrical Engineering 2026",
       "tracks": [
-        "icp"
+        "l4r"
       ],
       "links": [
         {
           "label": "paper",
-          "url": "https://arxiv.org/html/2403.11371"
+          "url": "https://doi.org/10.1016/j.compeleceng.2026.111581"
+        }
+      ]
+    },
+    {
+      "id": "2461b6aa0ce4",
+      "added": "2026.12.28",
+      "title": "LiRA-Merge: Online Model Merging for Test-Time Modality Rebalancing in LiDAR-RADAR 3D Detection",
+      "aliases": [],
+      "year": 2026,
+      "venue": "AAAI 2027 (accepted, author-reported) · arXiv 2026",
+      "tracks": [
+        "l4r"
+      ],
+      "links": [
+        {
+          "label": "paper",
+          "url": "https://arxiv.org/abs/2612.21097"
+        },
+        {
+          "label": "project (code pending)",
+          "url": "https://github.com/wooseong97/LiRA-Merge"
         }
       ]
     },
@@ -3961,6 +4685,30 @@ window.ATLAS_DATA = {
         {
           "label": "paper",
           "url": "https://ieeexplore.ieee.org/document/10739668"
+        }
+      ]
+    },
+    {
+      "id": "d00590d3cd5d",
+      "title": "V2X-DGW: Domain Generalization for Multi-Agent Perception Under Adverse Weather Conditions",
+      "aliases": [],
+      "year": 2025,
+      "venue": "ICRA 2025",
+      "tracks": [
+        "icp"
+      ],
+      "links": [
+        {
+          "label": "paper",
+          "url": "https://doi.org/10.1109/ICRA55743.2025.11127945"
+        },
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/html/2403.11371"
+        },
+        {
+          "label": "code",
+          "url": "https://github.com/Baolu1998/V2X-DGW"
         }
       ]
     },
@@ -3997,6 +4745,10 @@ window.ATLAS_DATA = {
         {
           "label": "paper",
           "url": "https://openaccess.thecvf.com/content/CVPR2026/html/Yang_Hybrid_Robust_Collaborative_Perception_with_LiDAR-4D_Radar_Fusion_under_Adverse_CVPR_2026_paper.html"
+        },
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1109/CVPR54509.2026.02261"
         }
       ]
     },
@@ -4052,7 +4804,7 @@ window.ATLAS_DATA = {
   "updates": [
     {
       "date": "2025.3.8",
-      "text": "We release the first version of the paper list for 3D Object Detection in Adverse Weather."
+      "text": "Released the first bibliography on 3D object detection in adverse weather."
     },
     {
       "date": "2025.4.20",
@@ -4077,9 +4829,14 @@ window.ATLAS_DATA = {
     {
       "date": "2026.11.30",
       "text": "Updated papers and resource links."
+    },
+    {
+      "date": "2026.12.28",
+      "text": "Our survey was accepted by IEEE TPAMI. The full paper will be available soon. Added 35 works and updated 21 records."
     }
   ],
-  "sourceCount": 241,
-  "source": "https://github.com/ylwhxht/Awesome-3D_Object_Detection_in_Adverse_Weather",
-  "updated": "2026.11.30"
+  "sourceCount": 279,
+  "source": "https://github.com/ylwhxht/TPAMI.Survey-3D-Object-Detection-for-Autonomous-Driving-under-Adverse-Weather-Conditions",
+  "latest": "2026.12.28",
+  "updated": "2026.12.28"
 };

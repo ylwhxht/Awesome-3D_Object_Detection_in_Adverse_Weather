@@ -27,6 +27,16 @@ for (const p of data.papers) {
   assert.ok(p.links.every(l => l.label.trim() && /^https?:\/\//.test(l.url)), `Malformed resource link: ${p.title}`);
   assert.ok(p.tracks.every(id => data.tracks.some(t => t.id === id)));
 }
+const latest = parseState(new URLSearchParams('view=latest'), data);
+assert.equal(latest.collection, 'latest');
+const additions = selectPapers(data, latest);
+assert.ok(data.latest && additions.length && additions.every(p => p.added === data.latest));
+assert.equal(selectPapers(data, { ...latest, track: 'surveys' }).length, additions.filter(p => p.tracks.includes('surveys')).length);
+assert.equal(parseState(new URLSearchParams('view=unknown'), data).collection, 'all');
+assert.equal(hasResource({ links: [{ label: 'project (code pending)' }] }, 'code'), false);
+assert.equal(hasResource({ links: [{ label: 'data (pending)' }] }, 'data'), false);
+assert.equal(hasResource(data.papers.find(p => p.aliases.includes('HeightFusion++')), 'data'), true);
+assert.ok(data.papers.find(p => p.id === 'e74eca49de84')?.title.startsWith('ATN3D:'), 'Saved preprints must survive DOI upgrades');
 const v2x = selectPapers(data, { ...defaults, q: 'v2x-r', year: '2025', resource: 'code', track: 'dataset' });
 assert.ok(v2x.some(p => p.title.startsWith('V2X-R: ')), 'Combined filters should include V2X-R even when V2X-Radar also matches');
 assert.ok(v2x.every(p => p.year === 2025 && p.tracks.includes('dataset') && hasResource(p, 'code')), 'Every combined-filter result must satisfy the year, track and resource constraints');
@@ -48,6 +58,12 @@ assert.equal(selectPapers(data, { ...defaults, collection: 'saved' }).length, 0)
 assert.deepEqual(parseState(new URLSearchParams('track=wrong&year=9999&sort=wrong&resource=no&view=wrong'), data), defaults);
 assert.equal(escapeHTML('<img src=x onerror="oops">'), '&lt;img src=x onerror=&quot;oops&quot;&gt;');
 const html = readFileSync(path.join(root, 'index.html'), 'utf8');
+const [owner, repo] = new URL(data.source).pathname.split('/').slice(1);
+const homepage = 'https://' + owner + '.github.io/' + repo + '/';
+assert.ok(source.includes('[Project homepage](' + homepage + ')'));
+assert.ok(html.includes('rel="canonical" href="' + homepage + '"'));
+assert.ok(html.includes(source.split(/\r?\n/)[0].slice(2) + ' | IEEE TPAMI'));
+assert.ok(html.includes('href="' + data.source + '/issues/new"'));
 const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);
 assert.equal(ids.length, new Set(ids).size, 'DOM IDs must be unique');
 for (const m of html.matchAll(/(?:src|href)="([^"#:]+)"/g)) if (!/^(http|mailto)/.test(m[1])) {
