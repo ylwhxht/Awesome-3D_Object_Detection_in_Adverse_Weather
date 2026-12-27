@@ -1,4 +1,4 @@
-# 3D Object Detection for Autonomous Driving under Adverse Weather Conditions: A Review and Outlook
+# TPAMI2026 - 3D Object Detection for Autonomous Driving under Adverse Weather Conditions: A Review and Outlook
 
 > **Accepted by IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI).** The full paper will be available soon.
 
