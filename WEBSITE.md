@@ -4,9 +4,9 @@
 
 ## 已实现
 
-- 浅色学术风格、可记忆的深色模式、桌面与移动端布局。
-- 正文、导航、研究卡片与文献卡片字号增大；Research Map 和 Field Notes 前置，The Reading Room 位于最后一个主内容区。
-- 论文标题下方的[综述视频](https://ylwhxht.github.io/Awesome-3D_Object_Detection_in_Adverse_Weather/#video)长 2 分 18 秒，打开主页时默认静音循环播放。可用 Unmute 或播放器自带的音量控件开启声音。展开 Chapters 可跳转至七个章节。浏览器限制自动播放时，可用原生播放按钮启动视频。替换视频时请核对封面、片长和各章节的起始秒数。
+- 默认深蓝色主题，可切换浅色并记住偏好。首屏两侧的点云只在尺寸变化时绘制。
+- 视频下方可直接进入论文库、研究地图、[含代码或数据的条目](https://ylwhxht.github.io/Awesome-3D_Object_Detection_in_Adverse_Weather/?resource=available#library)和最近新增条目。研究地图用最长的横条表示收录量最大的方向，其余方向等比例展示。
+- 论文标题下方的[综述视频](https://ylwhxht.github.io/Awesome-3D_Object_Detection_in_Adverse_Weather/#video)长 2 分 18 秒，打开主页时默认静音循环播放。可用 Unmute 或播放器自带的音量控件开启声音。播放器下方同步显示当前章节，展开 Chapters 可跳转至七个章节。浏览器限制自动播放时，可用原生播放按钮启动视频。替换视频时请核对封面、片长和各章节的起始秒数。
 - 截至 2026 年 12 月 28 日，文献库有 251 个去重条目、279 条分类记录和 378 个不同的资源链接。
 - [New](https://ylwhxht.github.io/Awesome-3D_Object_Detection_in_Adverse_Weather/?view=latest#library) 视图展示最近一批新增条目，支持叠加搜索、方向、年份和资源筛选。
 - 10 个研究方向，标题／别名／方向／期刊会议搜索，年份与资源类型组合筛选，排序与渐进加载。

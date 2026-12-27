@@ -4,7 +4,9 @@
   const normalize = value => String(value).normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   const escapeHTML = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const linkHasResource = (link, kind) => link.label.toLowerCase().split('&').some(part => part.trim() === kind || (kind === 'data' && /^data \((?![^)]*pending)[^)]+\)$/.test(part.trim())));
-  const hasResource = (paper, kind) => paper.links.some(link => linkHasResource(link, kind));
+  const hasResource = (paper, kind) => paper.links.some(link => kind === 'available'
+    ? linkHasResource(link, 'code') || linkHasResource(link, 'data')
+    : linkHasResource(link, kind));
   const defaults = { q: '', track: 'all', year: 'all', resource: 'all', sort: 'newest', collection: 'all' };
   function parseState(params, data) {
     const result = { ...defaults };
@@ -13,7 +15,7 @@
     if (data.tracks.some(t => t.id === track)) result.track = track;
     const year = params.get('year');
     if (data.papers.some(p => String(p.year) === year)) result.year = year;
-    if (['code', 'data'].includes(params.get('resource'))) result.resource = params.get('resource');
+    if (['code', 'data', 'available'].includes(params.get('resource'))) result.resource = params.get('resource');
     if (['oldest', 'title'].includes(params.get('sort'))) result.sort = params.get('sort');
     if (['saved', 'latest'].includes(params.get('view'))) result.collection = params.get('view');
     return result;
@@ -39,7 +41,8 @@
   const icon = (name, cls = '') => `<svg class="icon ${cls}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
   const trackById = Object.fromEntries(data.tracks.map(t => [t.id, t]));
   const paperIds = new Set(data.papers.map(p => p.id));
-  const countFor = id => data.papers.filter(p => p.tracks.includes(id)).length;
+  const counts = new Map(data.tracks.map(t => [t.id, data.papers.filter(p => p.tracks.includes(t.id)).length]));
+  const countFor = id => counts.get(id);
   const readLocal = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } };
   const writeLocal = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch { return false; } };
   const storedSaved = readLocal('adverse-weather-reading-list', []);
@@ -103,7 +106,7 @@
     if (state.q) chips.push(['q', 'Search: ' + state.q]);
     if (state.track !== 'all') chips.push(['track', trackById[state.track].name]);
     if (state.year !== 'all') chips.push(['year', state.year]);
-    if (state.resource !== 'all') chips.push(['resource', 'With ' + state.resource]);
+    if (state.resource !== 'all') chips.push(['resource', $('#resource-filter').selectedOptions[0].textContent]);
     $('#active-filters').hidden = chips.length === 0;
     $('#active-filters').innerHTML = chips.map(([key, label]) => `<button class="filter-chip" data-remove-filter="${key}" aria-label="Remove filter: ${escapeHTML(label)}"><span>${escapeHTML(label)}</span>${icon('close')}</button>`).join('');
     $('#paper-list').innerHTML = results.slice(0, visible).map(paperCard).join('');
@@ -124,24 +127,37 @@
     toast(`Exported ${papers.length} ${papers.length === 1 ? 'resource' : 'resources'}.`);
   }
   $('#stat-papers').textContent = data.papers.length;
-  $('#stat-code').textContent = data.papers.filter(p => hasResource(p, 'code') || hasResource(p, 'data')).length;
+  $('#stat-code').textContent = data.papers.filter(p => hasResource(p, 'available')).length;
   $('#all-count').textContent = data.papers.length;
   const latestCount = $('#latest-count');
-  if (latestCount) latestCount.textContent = data.papers.filter(p => p.added && p.added === data.latest).length;
+  latestCount.textContent = data.papers.filter(p => p.added && p.added === data.latest).length;
+  $('#stat-tracks').textContent = data.tracks.length;
+  $('#stat-latest').textContent = latestCount.textContent;
   const dateFormat = value => { const [y, m, d] = value.split('.').map(Number); return new Date(y, m - 1, d).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }); };
   $('#source-update').textContent = 'Source updated ' + dateFormat(data.updated);
   $('#track-filters').innerHTML = `<button class="track-filter" data-track="all" aria-pressed="true">${icon('grid')}<span>All research</span><span class="track-count">${data.papers.length}</span></button>` + data.tracks.map(t => `<button class="track-filter" data-track="${t.id}" aria-pressed="false">${icon(t.icon)}<span>${escapeHTML(t.name)}</span><span class="track-count">${countFor(t.id)}</span></button>`).join('');
   const years = [...new Set(data.papers.map(p => p.year))].sort((a, b) => b - a);
   $('#year-filter').insertAdjacentHTML('beforeend', years.map(y => `<option value="${y}">${y}</option>`).join(''));
   $('#mobile-track-filter').insertAdjacentHTML('beforeend', data.tracks.map(t => `<option value="${t.id}">${escapeHTML(t.name)}</option>`).join(''));
-  $('#research-grid').innerHTML = data.tracks.map((t, i) => `<button class="research-card" data-track="${t.id}" aria-label="Explore ${escapeHTML(t.name)}: ${countFor(t.id)} resources"><span class="research-card-top">${icon(t.icon)}<span>${String(i + 1).padStart(2, '0')}</span></span><h3>${escapeHTML(t.name)}</h3><p>${escapeHTML(t.description)}</p><span class="research-card-bottom">${countFor(t.id)} resources ${icon('arrow')}</span></button>`).join('');
+  const largestTrack = Math.max(1, ...counts.values());
+  $('#research-grid').innerHTML = data.tracks.map((t, i) => {
+    const count = countFor(t.id);
+    const share = (count / largestTrack * 100).toFixed(2);
+    return `<button class="research-card ${t.color}" data-track="${t.id}" aria-label="Explore ${escapeHTML(t.name)}: ${count} resources">
+      <span class="research-card-top">${icon(t.icon)}<span>${String(i + 1).padStart(2, '0')}</span></span>
+      <span class="track-title">${escapeHTML(t.name)}</span>
+      <span class="track-description">${escapeHTML(t.description)}</span>
+      <span class="track-volume" aria-hidden="true"><span style="width:${share}%"></span></span>
+      <span class="research-card-bottom">${count} resources ${icon('arrow', 'small')}</span>
+    </button>`;
+  }).join('');
   const updateEntries = [...data.updates].reverse();
   $('#update-list').innerHTML = [updateEntries[0], updateEntries[1], data.updates[0]].filter(Boolean).map(u => `<li><time datetime="${u.date.split('.').map((v,i) => i ? v.padStart(2,'0') : v).join('-')}">${dateFormat(u.date)}</time><p>${escapeHTML(u.text)}</p></li>`).join('');
   const sensors = {
-    lidar: { title: 'Precise geometry. A changing signal.', text: 'LiDAR captures detailed 3D structure. Fog, rain, and snow introduce backscatter, attenuation, and clutter, making restoration and weather-aware detection important research directions.', track: 'lidar', link: 'Explore LiDAR & camera detection' },
-    camera: { title: 'Rich semantics. Limited visibility.', text: 'Cameras capture texture and visual context. Fog, glare, darkness, and wet lenses reduce contrast and visibility. Multimodal methods combine these visual cues with complementary measurements.', track: 'lidar', link: 'Explore multimodal detection' },
-    radar: { title: 'Range and motion, through the weather.', text: 'Radar provides weather-resilient ranging and Doppler cues. Sparsity, noise, clutter, and elevation uncertainty still matter. 4D radar and camera fusion explore the complementary strengths of both sensors.', track: 'radar', link: 'Explore 4D radar & camera' },
-    v2x: { title: 'A wider view, shared between agents.', text: 'Nearby vehicles and infrastructure bring spatial diversity to limited-visibility scenes. Cooperative perception must also account for calibration, latency, bandwidth, and the reliability of shared observations.', track: 'icp', link: 'Explore cooperative perception' }
+    lidar: { title: 'LiDAR in fog, rain and snow', text: 'LiDAR captures detailed 3D structure. Fog, rain, and snow introduce backscatter, attenuation, and clutter, making restoration and weather-aware detection important research directions.', track: 'lidar', link: 'Explore LiDAR & camera detection' },
+    camera: { title: 'Cameras in low visibility', text: 'Cameras capture texture and visual context. Fog, glare, darkness, and wet lenses reduce contrast and visibility. Multimodal methods combine these visual cues with complementary measurements.', track: 'lidar', link: 'Explore multimodal detection' },
+    radar: { title: 'Radar range and velocity', text: 'Radar provides weather-resilient ranging and Doppler cues. Sparsity, noise, clutter, and elevation uncertainty still matter. 4D radar and camera fusion explore the complementary strengths of both sensors.', track: 'radar', link: 'Explore 4D radar & camera' },
+    v2x: { title: 'Shared views with V2X', text: 'Nearby vehicles and infrastructure bring spatial diversity to limited-visibility scenes. Cooperative perception must also account for calibration, latency, bandwidth, and the reliability of shared observations.', track: 'icp', link: 'Explore cooperative perception' }
   };
   function showSensor(key) {
     const s = sensors[key];
@@ -192,7 +208,30 @@
     $('#share-url').value = url.href; $('#share-dialog').showModal(); $('#share-url').select();
   });
   $('#close-share').addEventListener('click', () => $('#share-dialog').close());
-  $('#share-dialog').addEventListener('click', event => { if (event.target === $('#share-dialog')) { const rect = event.target.getBoundingClientRect(); if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) event.target.close(); } });
+  const exampleDialog = $('#example-dialog');
+  $('.dataset-figure > a').addEventListener('click', event => {
+    if (!exampleDialog.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    exampleDialog.showModal();
+    $('.example-zoom').scrollLeft = 0;
+  });
+  $$('dialog').forEach(dialog => dialog.addEventListener('click', event => {
+    if (event.target !== dialog) return;
+    const rect = dialog.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+  }));
+
+  // Keep the film and its audio state intact when opening a collection from the overview.
+  $$('.stats a').filter(link => link.hash === '#library').forEach(link => {
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const url = new URL(link.getAttribute('href'), location.origin + location.pathname);
+      if (url.href !== location.href) history.pushState({}, '', url);
+      update(parseState(url.searchParams, data), { push: false, scroll: true });
+      $('#library-title').focus({ preventScroll: true });
+    });
+  });
   $('#copy-share').addEventListener('click', async () => { try { await navigator.clipboard.writeText($('#share-url').value); $('#share-dialog').close(); toast('Link copied. Your filters are included.'); } catch { $('#share-url').focus(); $('#share-url').select(); toast('Select and copy the link above.'); } });
   $('.sensor-tabs').addEventListener('keydown', event => {
     const keys = Object.keys(sensors); const index = keys.indexOf(event.target.dataset.sensor);
@@ -201,15 +240,20 @@
     const next = event.key === 'Home' ? 0 : event.key === 'End' ? 3 : (index + (event.key === 'ArrowRight' ? 1 : 3)) % 4;
     showSensor(keys[next]); $(`[data-sensor="${keys[next]}"]`).focus();
   });
-  function applyTheme(theme) { document.documentElement.dataset.theme = theme; $('.theme-button').setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'); $('.theme-button').innerHTML = icon(theme === 'dark' ? 'sun' : 'moon'); }
-  const storedTheme = readLocal('adverse-weather-theme', 'light'); applyTheme(storedTheme === 'dark' ? 'dark' : 'light');
+  function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    $('meta[name=theme-color]').content = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+    $('.theme-button').setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    $('.theme-button').innerHTML = icon(theme === 'dark' ? 'sun' : 'moon');
+  }
+  applyTheme(document.documentElement.dataset.theme);
   $('.theme-button').addEventListener('click', () => { const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; applyTheme(theme); writeLocal('adverse-weather-theme', theme); });
   function closeMenu() { $('#mobile-nav').hidden = true; $('.menu-button').setAttribute('aria-expanded', 'false'); $('.menu-button').setAttribute('aria-label', 'Open navigation'); }
   $('.menu-button').addEventListener('click', () => { const open = $('#mobile-nav').hidden; $('#mobile-nav').hidden = !open; $('.menu-button').setAttribute('aria-expanded', String(open)); $('.menu-button').setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation'); });
   $$('#mobile-nav a').forEach(el => el.addEventListener('click', closeMenu));
   document.addEventListener('keydown', event => {
     const editing = /INPUT|TEXTAREA|SELECT/.test(event.target.tagName) || event.target.isContentEditable;
-    if (event.key === '/' && !editing && !event.ctrlKey && !event.metaKey && !event.altKey && !$('#share-dialog').open) { event.preventDefault(); goToLibrary(); $('#paper-search').focus({ preventScroll: true }); }
+    if (event.key === '/' && !editing && !event.ctrlKey && !event.metaKey && !event.altKey && !$('dialog[open]')) { event.preventDefault(); goToLibrary(); $('#paper-search').focus({ preventScroll: true }); }
     if (event.key === 'Escape') { closeMenu(); if (event.target === $('#paper-search') && state.q) update({ q: '' }, { push: false }); }
   });
   window.addEventListener('popstate', () => { state = parseState(new URLSearchParams(location.search), data); visible = 8; render(); });
@@ -243,8 +287,14 @@
     surveyVideo.scrollIntoView({ block: 'nearest' });
     surveyVideo.play().catch(() => surveyVideo.focus({ preventScroll: true }));
   }));
+  let activeChapter;
   function highlightChapter() {
     const current = chapters.filter(button => Number(button.dataset.start) <= surveyVideo.currentTime).pop();
+    if (!current || current === activeChapter) return;
+    activeChapter = current;
+    const number = n => String(n).padStart(2, '0');
+    $('#chapter-index').textContent = number(chapters.indexOf(current) + 1) + ' / ' + number(chapters.length);
+    $('#chapter-title').textContent = current.lastChild.textContent.trim();
     chapters.forEach(button => {
       if (button === current && !surveyVideo.ended) button.setAttribute('aria-current', 'time');
       else button.removeAttribute('aria-current');
@@ -252,9 +302,62 @@
   }
   surveyVideo.addEventListener('timeupdate', highlightChapter);
   surveyVideo.addEventListener('ended', highlightChapter);
+  highlightChapter();
   $('.video-chapters').hidden = false;
 
-  const sectionObserver = new IntersectionObserver(entries => { for (const entry of entries) if (entry.isIntersecting) $$('.nav-link').forEach(link => { const active = link.hash === '#' + entry.target.id; link.classList.toggle('active', active); if (active) link.setAttribute('aria-current', 'location'); else link.removeAttribute('aria-current'); }); }, { rootMargin: '-15% 0px -60% 0px', threshold: 0 });
+  // The two point fields frame the film. Redraw only when their CSS size changes.
+  function paintTerrain(canvas) {
+    const ctx = canvas.getContext('2d');
+    const { clientWidth: w, clientHeight: h } = canvas;
+    if (!ctx || !w || !h) return;
+    const scale = Math.min(1.6, window.devicePixelRatio || 1);
+    canvas.width = w * scale;
+    canvas.height = h * scale;
+    ctx.scale(scale, scale);
+    const right = canvas.classList.contains('east');
+    const phase = right ? 1.1 : 0;
+    let seed = right ? 2409 : 731;
+    const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    const palette = ctx.createLinearGradient(0, 0, 0, h);
+    palette.addColorStop(0, right ? '#9984ff' : '#1ee1dd');
+    palette.addColorStop(.46, right ? '#55a9ff' : '#29bfc9');
+    palette.addColorStop(1, right ? '#32d4df' : '#5176ff');
+    ctx.fillStyle = palette;
+    const columns = Math.ceil(w / 5);
+    const rows = Math.ceil(h / 9);
+    for (let row = 0; row < rows; row++) {
+      const v = row / rows;
+      for (let col = 0; col < columns; col++) {
+        const u = col / columns;
+        const x = w * u;
+        const arc = Math.sin(6.5 * u + v * 4 + phase) * .12 + Math.cos(10 * u - v * 3 + phase) * .05;
+        const y = h * (.12 + .68 * v + arc + u * .14);
+        const r = (row % 8 ? 1 : 1.55) * (.76 + v * .55);
+        ctx.globalAlpha = (1 - u) * (.33 + random() * .46) * (row % 8 ? .72 : 1);
+        ctx.fillRect(x, y, r, r);
+        if (random() < .31) {
+          ctx.globalAlpha *= .7;
+          ctx.fillRect(x + random() * 9, y + (random() - .5) * h * .29, r, r);
+        }
+      }
+    }
+  }
+  if ('ResizeObserver' in window) {
+    const terrain = new ResizeObserver(entries => entries.forEach(entry => paintTerrain(entry.target)));
+    $$('.terrain').forEach(canvas => terrain.observe(canvas));
+  }
+
+  const sectionObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      $$('.nav-link').forEach(link => {
+        const active = link.hash === '#' + entry.target.id;
+        link.classList.toggle('active', active);
+        if (active) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    }
+  }, { rootMargin: '-12% 0px -57% 0px', threshold: 0 });
   ['video', 'research-map', 'field-notes', 'library'].forEach(id => sectionObserver.observe(document.getElementById(id)));
   showSensor('lidar'); render();
   const originalAnchor = location.hash.slice(1);
