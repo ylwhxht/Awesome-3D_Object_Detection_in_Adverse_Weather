@@ -11,7 +11,7 @@
 - 点云示意保留持续移动的道路、扫描光带、雷达转动、目标体积重建和鼠标视差。
 - 统一按钮暂停／恢复天气轮播、相机短片和点云动画，并记住播放状态。首次访问遵循系统减少动画设置；系统设置变化时重新遵循系统偏好。页面不可见或画面离开视口时停止播放，以限制资源消耗。
 - 截至 2026 年 12 月 28 日，文献库有 251 个去重条目、279 条分类记录和 378 个不同的资源链接。
-- [New](https://ylwhxht.github.io/TPAMI.Survey-3D-Object-Detection-for-Autonomous-Driving-under-Adverse-Weather-Conditions/?view=latest#library) 视图展示最近一批新增条目，支持叠加搜索、方向、年份和资源筛选。
+- [New](https://ylwhxht.github.io/Awesome-3D_Object_Detection_in_Adverse_Weather/?view=latest#library) 视图展示最近一批新增条目，支持叠加搜索、方向、年份和资源筛选。
 - 10 个研究方向，标题／别名／方向／期刊会议搜索，年份与资源类型组合筛选，排序与渐进加载。
 - 浏览器本地阅读清单、Markdown 导出、筛选链接分享、前进后退状态恢复。
 - 可点击研究地图与键盘可操作的传感器标签页，移动端折叠菜单。
@@ -20,7 +20,7 @@
 
 ## GitHub Pages 使用方式
 
-GitHub Pages 从 `main` 分支的仓库根目录发布，项目主页为 <https://ylwhxht.github.io/TPAMI.Survey-3D-Object-Detection-for-Autonomous-Driving-under-Adverse-Weather-Conditions/>。站内静态资源使用相对路径。旧地址由个人 Pages 仓库中的[跳转页](https://github.com/ylwhxht/ylwhxht.github.io/blob/master/Awesome-3D_Object_Detection_in_Adverse_Weather/index.html)转发。启用 JavaScript 时会保留查询参数和页面锚点。
+GitHub Pages 从 `main` 分支的仓库根目录发布，项目主页为 <https://ylwhxht.github.io/Awesome-3D_Object_Detection_in_Adverse_Weather/>。站内静态资源使用相对路径。原 TPAMI 长地址由个人 Pages 仓库中的[跳转页](https://github.com/ylwhxht/ylwhxht.github.io/blob/master/TPAMI.Survey-3D-Object-Detection-for-Autonomous-Driving-under-Adverse-Weather-Conditions/index.html)转发。启用 JavaScript 时会保留查询参数和页面锚点。
 
 发布所需文件为 `index.html`、`styles.css`、`app.js`、`scene.js`、`data.js`、`favicon.svg`、`.nojekyll`、`fonts/`、`images/kradar_examples.png`、四组 `images/camera-*.mp4`／`.jpg` 和 `images/CAMERA-SOURCES.md`。`dist/` 是相同页面的打包输出，供其他静态托管平台使用。
 

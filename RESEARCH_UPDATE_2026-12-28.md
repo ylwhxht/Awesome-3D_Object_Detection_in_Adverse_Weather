@@ -1,6 +1,6 @@
 # Literature update · December 28, 2026
 
-[Browse the 35 additions](https://ylwhxht.github.io/TPAMI.Survey-3D-Object-Detection-for-Autonomous-Driving-under-Adverse-Weather-Conditions/?view=latest#library) · [Full bibliography](README.md#table-of-contents) · [November update](RESEARCH_UPDATE_2026-11-30.md)
+[Browse the 35 additions](https://ylwhxht.github.io/Awesome-3D_Object_Detection_in_Adverse_Weather/?view=latest#library) · [Full bibliography](README.md#table-of-contents) · [November update](RESEARCH_UPDATE_2026-11-30.md)
 
 The library grew from 216 to **251 distinct papers and resources**. The 35 additions appear in 38 category entries. The 21 revisions below are counted separately. The total is now **279 entries across 10 research tracks**. Our accepted TPAMI survey will be linked when the full paper becomes available.
 

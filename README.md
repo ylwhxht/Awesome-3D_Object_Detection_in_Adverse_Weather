@@ -2,9 +2,9 @@
 
 > **Accepted by IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI).** The full paper will be available soon.
 
-**[Project homepage](https://ylwhxht.github.io/TPAMI.Survey-3D-Object-Detection-for-Autonomous-Driving-under-Adverse-Weather-Conditions/)** · **[Paper list](#table-of-contents)** · **[Latest additions](https://ylwhxht.github.io/TPAMI.Survey-3D-Object-Detection-for-Autonomous-Driving-under-Adverse-Weather-Conditions/?view=latest#library)** · **[Suggest a paper](https://github.com/ylwhxht/TPAMI.Survey-3D-Object-Detection-for-Autonomous-Driving-under-Adverse-Weather-Conditions/issues/new)**
+**[Project homepage](https://ylwhxht.github.io/Awesome-3D_Object_Detection_in_Adverse_Weather/)** · **[Paper list](#table-of-contents)** · **[Latest additions](https://ylwhxht.github.io/Awesome-3D_Object_Detection_in_Adverse_Weather/?view=latest#library)** · **[Suggest a paper](https://github.com/ylwhxht/Awesome-3D_Object_Detection_in_Adverse_Weather/issues/new)**
 
-This repository accompanies our survey of 3D object detection in rain, fog, snow and other adverse weather. The [interactive library](https://ylwhxht.github.io/TPAMI.Survey-3D-Object-Detection-for-Autonomous-Driving-under-Adverse-Weather-Conditions/#library) covers LiDAR, camera, radar and cooperative perception. You can filter papers by research topic, year, code or data availability and export a reading list.
+This repository accompanies our survey of 3D object detection in rain, fog, snow and other adverse weather. The [interactive library](https://ylwhxht.github.io/Awesome-3D_Object_Detection_in_Adverse_Weather/#library) covers LiDAR, camera, radar and cooperative perception. You can filter papers by research topic, year, code or data availability and export a reading list.
 
 <p align="center">
   <img src="./images/detection.gif" alt="3D object detection in varied weather from the K-Radar dataset" width="1000">

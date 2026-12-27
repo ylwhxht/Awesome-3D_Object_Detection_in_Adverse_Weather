@@ -4836,7 +4836,7 @@ window.ATLAS_DATA = {
     }
   ],
   "sourceCount": 279,
-  "source": "https://github.com/ylwhxht/TPAMI.Survey-3D-Object-Detection-for-Autonomous-Driving-under-Adverse-Weather-Conditions",
+  "source": "https://github.com/ylwhxht/Awesome-3D_Object_Detection_in_Adverse_Weather",
   "latest": "2026.12.28",
   "updated": "2026.12.28"
 };
