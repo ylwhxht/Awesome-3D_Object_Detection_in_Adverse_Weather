@@ -222,32 +222,26 @@
     surveyVideo.currentTime = pendingChapter;
     pendingChapter = null;
   }
-  const videoCover = $('.video-cover');
-  function showControls() {
-    surveyVideo.controls = true;
-    videoCover.hidden = true;
+  const soundButton = $('#video-sound');
+  function updateSoundButton() {
+    const silent = surveyVideo.muted || surveyVideo.volume === 0;
+    soundButton.querySelector('use').setAttribute('href', silent ? '#i-muted' : '#i-volume');
+    soundButton.querySelector('span').textContent = silent ? 'Unmute' : 'Mute';
   }
-  function playSurvey() {
-    showControls();
-    // Native controls remain available if the browser requires another gesture.
-    surveyVideo.play().catch(() => surveyVideo.focus({ preventScroll: true }));
-  }
-  $('.hero-actions a[href="#video"]').addEventListener('click', event => {
-    if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) playSurvey();
+  soundButton.addEventListener('click', () => {
+    const silent = surveyVideo.muted || surveyVideo.volume === 0;
+    if (surveyVideo.volume === 0) surveyVideo.volume = 0.5;
+    surveyVideo.muted = !silent;
   });
-  videoCover.addEventListener('click', () => {
-    playSurvey();
-    surveyVideo.focus({ preventScroll: true });
-  });
-  surveyVideo.addEventListener('play', showControls, { once: true });
+  surveyVideo.addEventListener('volumechange', updateSoundButton);
+  updateSoundButton();
+  soundButton.hidden = false;
   surveyVideo.addEventListener('loadedmetadata', seekToChapter);
-  surveyVideo.controls = false;
-  videoCover.hidden = false;
   chapters.forEach(button => button.addEventListener('click', () => {
     pendingChapter = Number(button.dataset.start);
     if (surveyVideo.readyState >= 1) seekToChapter();
     surveyVideo.scrollIntoView({ block: 'nearest' });
-    playSurvey();
+    surveyVideo.play().catch(() => surveyVideo.focus({ preventScroll: true }));
   }));
   function highlightChapter() {
     const current = chapters.filter(button => Number(button.dataset.start) <= surveyVideo.currentTime).pop();

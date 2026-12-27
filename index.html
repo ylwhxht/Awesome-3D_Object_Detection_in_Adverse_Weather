@@ -10,9 +10,9 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/instrument-serif-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=0ef547919644">
+  <link rel="stylesheet" href="styles.css?v=81ff0a4a0a70">
   <script src="data.js?v=36fc26549035" defer></script>
-  <script src="app.js?v=e021cb0d8048" defer></script>
+  <script src="app.js?v=1b29e70b231b" defer></script>
 </head>
 <body>
   <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
@@ -39,7 +39,8 @@
     <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-4 1-4-2-6-2m12 5v-4c0-1-.3-2-1-2 4-.5 7-2 7-6 0-2-.5-3-1.5-4.5.2-1 .2-2-.5-3.5-2 0-3 1-4 2a13 13 0 0 0-6 0C8 3 7 2 5 2c-.7 1.5-.7 2.5-.5 3.5C3.5 7 3 8 3 10c0 4 3 5.5 7 6-.7 0-1 1-1 2v4"/></symbol>
     <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
     <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14A8 8 0 0 1 10 4a8.5 8.5 0 1 0 10 10Z"/></symbol>
-    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 4 12 8-12 8Z"/></symbol>
+    <symbol id="i-muted" viewBox="0 0 24 24"><path d="M11 4 6 9H2v6h4l5 5zM16 9l6 6m0-6-6 6"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 4 6 9H2v6h4l5 5zM15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
   </defs></svg>
   <a href="#library" class="skip-link">Skip to paper library</a>
   <header class="site-header"><div class="container header-inner">
@@ -50,21 +51,23 @@
   </header>
   <main id="top">
     <section class="hero container" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <div class="eyebrow"><span class="status-dot"></span> Accepted by IEEE TPAMI</div>
-        <h1 id="hero-title">3D Object Detection for <span>Autonomous Driving</span> under Adverse <span>Weather Conditions:</span> <em>A Review and Outlook</em></h1>
-        <p class="hero-description"><strong>The full paper will be available soon.</strong> Explore the papers, datasets and code behind 3D detection in fog, rain and snow.</p>
-        <div class="hero-actions"><a href="#video" class="button primary"><svg class="icon small" aria-hidden="true"><use href="#i-play"/></svg>Watch video</a><a href="#library" class="text-link"><span class="full-label">Paper library</span><span class="brief-label">Library</span> <svg class="icon small"><use href="#i-arrow"/></svg></a><a href="?view=latest#library" class="text-link"><span class="full-label">Latest additions</span><span class="brief-label">Latest</span> <svg class="icon small"><use href="#i-arrow"/></svg></a></div>
-        <div class="hero-note"><span class="tiny-dots" aria-hidden="true"><i></i><i></i><i></i></span> LiDAR <span>·</span> Camera <span>·</span> Radar <span>·</span> V2X</div>
-      </div>
+      <h1 id="hero-title">3D Object Detection for Autonomous Driving <span>under Adverse Weather Conditions: <em>A Review and Outlook</em></span></h1>
       <div id="video" class="survey-video" role="region" aria-label="Survey video">
+        <div class="video-toolbar">
+          <div class="paper-status">
+            <span class="acceptance"><span class="status-dot"></span>Accepted by IEEE TPAMI</span>
+            <span class="paper-release">Full paper coming soon</span>
+          </div>
+          <button type="button" id="video-sound" aria-controls="survey-video" hidden>
+            <svg class="icon" aria-hidden="true"><use href="#i-muted"/></svg><span>Unmute</span>
+          </button>
+        </div>
         <div class="video-frame">
-          <video id="survey-video" width="2560" height="1440" controls playsinline preload="none"
+          <video id="survey-video" width="2560" height="1440" autoplay muted loop playsinline controls
             poster="images/survey-overview.jpg" src="images/survey-overview.mp4"
             aria-label="Video overview of 3D object detection in adverse weather">
             <a href="images/survey-overview.mp4">Watch the survey video (MP4)</a>
           </video>
-          <button type="button" class="video-cover" aria-label="Play the survey video" hidden><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></button>
         </div>
         <details class="video-chapters" hidden>
           <summary>Survey overview <time datetime="PT2M18S">02:18</time><span class="chapter-toggle">Chapters <svg class="icon small" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></summary>
@@ -78,6 +81,10 @@
             <button type="button" data-start="122"><span>02:02</span>Failure cases and outlook</button>
           </div>
         </details>
+      </div>
+      <div class="hero-actions">
+        <a href="#library" class="button primary">Paper library <svg class="icon small" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a href="?view=latest#library" class="text-link">Latest additions <svg class="icon small" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
     </section>
     <div class="stats container" aria-label="Collection at a glance"><div><strong id="stat-papers">—</strong><span>curated papers & resources</span></div><div><strong>10</strong><span>research tracks</span></div><div><strong id="stat-code">—</strong><span>with code or data</span></div><div class="stats-update"><span class="status-dot"></span><span>Growing with the field<strong id="source-update">Source updated 28 Dec 2026</strong></span><a href="#field-notes" aria-label="View collection updates"><svg class="icon"><use href="#i-arrow"/></svg></a></div></div>

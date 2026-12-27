@@ -67,7 +67,11 @@ assert.equal((html.match(/<video\b/g) || []).length, 1, 'Only the survey player 
 const hero = html.match(/<section class="hero container"[\s\S]*?<\/section>/)?.[0] || '';
 assert.ok(hero.includes('id="video"') && hero.includes('id="survey-video"'), 'The video belongs in the hero');
 assert.doesNotMatch(html, /weather-lab|weather-camera|scene\.js|images\/camera-/);
-assert.match(hero, /<video id="survey-video"[^>]+controls[^>]+preload="none"[^>]+poster="images\/survey-overview.jpg"[^>]+src="images\/survey-overview.mp4"/);
+assert.ok(hero.indexOf('id="hero-title"') >= 0 && hero.indexOf('id="hero-title"') < hero.indexOf('<video'), 'Title precedes video');
+const player = hero.match(/<video\b[^>]*>/)?.[0] || '';
+for (const attr of ['autoplay', 'muted', 'loop', 'playsinline', 'controls']) assert.ok(player.split(/[\s>]+/).includes(attr), 'Missing ' + attr);
+assert.ok(player.includes('poster="images/survey-overview.jpg"') && player.includes('src="images/survey-overview.mp4"'));
+assert.ok(hero.includes('id="video-sound"') && !hero.includes('video-cover'));
 const paperTitle = source.split(/\r?\n/)[0].replace(/^# (?:TPAMI\d{4} - )?/, '');
 assert.ok(html.includes('<title>' + paperTitle + ' | IEEE TPAMI</title>'));
 assert.ok(html.includes('href="' + data.source + '/issues/new"'));
