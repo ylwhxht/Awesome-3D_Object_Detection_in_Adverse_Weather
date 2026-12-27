@@ -10,10 +10,9 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/instrument-serif-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=7ba915ea3acb">
+  <link rel="stylesheet" href="styles.css?v=0ef547919644">
   <script src="data.js?v=36fc26549035" defer></script>
   <script src="app.js?v=e021cb0d8048" defer></script>
-  <script src="scene.js?v=34c15d8e3098" defer></script>
 </head>
 <body>
   <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
@@ -37,12 +36,9 @@
     <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 10 6-4m-6 8 6 4"/></symbol>
     <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
     <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></symbol>
-    <symbol id="i-fog" viewBox="0 0 24 24"><path d="M4 6h16M2 10h15M7 14h15M3 18h15"/></symbol>
-    <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20M3.5 7l17 10m-17 0 17-10M9 4l3 3 3-3M9 20l3-3 3 3M4 10l4-1-1-4M17 19l-1-4 4-1M4 14l4 1-1 4M17 5l-1 4 4 1"/></symbol>
     <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-4 1-4-2-6-2m12 5v-4c0-1-.3-2-1-2 4-.5 7-2 7-6 0-2-.5-3-1.5-4.5.2-1 .2-2-.5-3.5-2 0-3 1-4 2a13 13 0 0 0-6 0C8 3 7 2 5 2c-.7 1.5-.7 2.5-.5 3.5C3.5 7 3 8 3 10c0 4 3 5.5 7 6-.7 0-1 1-1 2v4"/></symbol>
     <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
     <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14A8 8 0 0 1 10 4a8.5 8.5 0 1 0 10 10Z"/></symbol>
-    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
     <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 4 12 8-12 8Z"/></symbol>
   </defs></svg>
   <a href="#library" class="skip-link">Skip to paper library</a>
@@ -61,42 +57,30 @@
         <div class="hero-actions"><a href="#video" class="button primary"><svg class="icon small" aria-hidden="true"><use href="#i-play"/></svg>Watch video</a><a href="#library" class="text-link"><span class="full-label">Paper library</span><span class="brief-label">Library</span> <svg class="icon small"><use href="#i-arrow"/></svg></a><a href="?view=latest#library" class="text-link"><span class="full-label">Latest additions</span><span class="brief-label">Latest</span> <svg class="icon small"><use href="#i-arrow"/></svg></a></div>
         <div class="hero-note"><span class="tiny-dots" aria-hidden="true"><i></i><i></i><i></i></span> LiDAR <span>·</span> Camera <span>·</span> Radar <span>·</span> V2X</div>
       </div>
-      <div class="weather-lab" data-weather="clear">
-        <div class="lab-top"><span class="lab-label"><span class="status-dot"></span> PERCEPTION IN MOTION</span><span class="lab-coordinate" id="cycle-position">AUTO / 01</span></div>
-        <div class="weather-program"><span class="cycle-label">WEATHER CYCLE</span><ol class="weather-sequence" aria-label="Automatic weather cycle, eight seconds per condition"><li data-condition="clear" aria-current="step"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg>Clear<span>01</span></li><li data-condition="fog"><svg class="icon" aria-hidden="true"><use href="#i-fog"/></svg>Fog<span>02</span></li><li data-condition="rain"><svg class="icon" aria-hidden="true"><use href="#i-cloud"/></svg>Rain<span>03</span></li><li data-condition="snow"><svg class="icon" aria-hidden="true"><use href="#i-snow"/></svg>Snow<span>04</span></li></ol><div class="cycle-progress" aria-hidden="true"><i id="cycle-progress"></i></div><span class="cycle-next" id="cycle-next" aria-hidden="true">NEXT: FOG</span></div>
-        <figure class="camera-feed" id="camera-feed" data-ready="false">
-          <div class="camera-heading"><span><i></i> REAL CAMERA</span><span id="camera-weather">Clear</span></div>
-          <div class="camera-picture"><img id="camera-poster" src="images/camera-clear.jpg" alt="" width="640" height="360"><video id="weather-camera" src="images/camera-clear.mp4" poster="images/camera-clear.jpg" muted loop playsinline preload="metadata" width="640" height="360" aria-label="Boreas real front-camera footage in clear weather"></video><span id="camera-message" class="camera-message" hidden></span></div>
-          <figcaption><a id="camera-source" href="https://www.boreas.utias.utoronto.ca/#/download" target="_blank" rel="noopener noreferrer" title="Boreas · 2021-03-09-14-23 · CC BY 4.0">Boreas ↗</a><a href="images/CAMERA-SOURCES.md" target="_blank" rel="noopener noreferrer" aria-label="Camera footage sources and licenses">Source &amp; license</a></figcaption>
-        </figure>
-        <canvas id="scene" role="img" aria-label="Illustrated moving 3D point-cloud road, scanning waves and tracked vehicles in clear weather"></canvas>
-        <div class="scene-key"><span class="scan-indicator"><i></i><span id="scene-status">AUTO WEATHER · 8s</span></span><span class="scene-legend" aria-hidden="true">POINT CLOUD / 3D TRACKING</span></div><div class="lab-bottom"><div><span class="lab-caption">WEATHER CHANGES. THE TASK REMAINS.</span><p id="weather-caption">A clear view. A starting point.</p></div><button id="pause-scene" class="lab-pause" aria-label="Pause weather cycle and camera" title="Pause weather cycle and camera"><svg class="icon"><use href="#i-pause"/></svg></button></div><div class="lab-footnote">Point cloud: illustration · Camera: dataset footage</div>
+      <div id="video" class="survey-video" role="region" aria-label="Survey video">
+        <div class="video-frame">
+          <video id="survey-video" width="2560" height="1440" controls playsinline preload="none"
+            poster="images/survey-overview.jpg" src="images/survey-overview.mp4"
+            aria-label="Video overview of 3D object detection in adverse weather">
+            <a href="images/survey-overview.mp4">Watch the survey video (MP4)</a>
+          </video>
+          <button type="button" class="video-cover" aria-label="Play the survey video" hidden><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></button>
+        </div>
+        <details class="video-chapters" hidden>
+          <summary>Survey overview <time datetime="PT2M18S">02:18</time><span class="chapter-toggle">Chapters <svg class="icon small" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+          <div class="chapter-list" role="group" aria-label="Play from chapter">
+            <button type="button" data-start="0"><span>00:00</span>Driving in rain, fog and snow</button>
+            <button type="button" data-start="20"><span>00:20</span>Weather effects on sensors</button>
+            <button type="button" data-start="42"><span>00:42</span>Datasets and simulation</button>
+            <button type="button" data-start="62"><span>01:02</span>Single-sensor detection</button>
+            <button type="button" data-start="76"><span>01:16</span>Multi-sensor fusion</button>
+            <button type="button" data-start="91"><span>01:31</span>Benchmark results</button>
+            <button type="button" data-start="122"><span>02:02</span>Failure cases and outlook</button>
+          </div>
+        </details>
       </div>
     </section>
     <div class="stats container" aria-label="Collection at a glance"><div><strong id="stat-papers">—</strong><span>curated papers & resources</span></div><div><strong>10</strong><span>research tracks</span></div><div><strong id="stat-code">—</strong><span>with code or data</span></div><div class="stats-update"><span class="status-dot"></span><span>Growing with the field<strong id="source-update">Source updated 28 Dec 2026</strong></span><a href="#field-notes" aria-label="View collection updates"><svg class="icon"><use href="#i-arrow"/></svg></a></div></div>
-    <section id="video" class="survey-video container" aria-labelledby="video-title">
-      <div class="video-heading">
-        <div class="eyebrow">VIDEO OVERVIEW · 02:18</div>
-        <h2 id="video-title">Inside the survey</h2>
-      </div>
-      <div class="video-frame">
-        <video id="survey-video" width="2560" height="1440" controls playsinline preload="none"
-          poster="images/survey-overview.jpg" src="images/survey-overview.mp4"
-          aria-label="Video overview of 3D object detection in adverse weather">
-          <a href="images/survey-overview.mp4">Watch the survey video (MP4)</a>
-        </video>
-        <button type="button" class="video-cover" aria-label="Play the survey video" hidden><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></button>
-      </div>
-      <div class="video-chapters" role="group" aria-label="Play from chapter" hidden>
-        <button type="button" data-start="0"><span>00:00</span>Driving in rain, fog and snow</button>
-        <button type="button" data-start="20"><span>00:20</span>Weather effects on sensors</button>
-        <button type="button" data-start="42"><span>00:42</span>Datasets and simulation</button>
-        <button type="button" data-start="62"><span>01:02</span>Single-sensor detection</button>
-        <button type="button" data-start="76"><span>01:16</span>Multi-sensor fusion</button>
-        <button type="button" data-start="91"><span>01:31</span>Benchmark results</button>
-        <button type="button" data-start="122"><span>02:02</span>Failure cases and outlook</button>
-      </div>
-    </section>
     <section id="research-map" class="map-section" aria-labelledby="map-title"><div class="container"><div class="section-heading"><div><div class="eyebrow">CONNECT THE DOTS</div><h2 id="map-title">One challenge. Many ways forward.</h2><p>Navigate the research pipeline, from understanding the weather to seeing together.</p></div><span class="section-index">01 — 10 / RESEARCH MAP</span></div><div id="research-grid" class="research-grid"></div><div class="map-note"><svg class="icon"><use href="#i-network"/></svg><p>The best ideas often live between tracks. Papers can appear in more than one category.</p><button data-track="all" class="text-link">Explore all tracks <svg class="icon small"><use href="#i-arrow"/></svg></button></div></div></section>
     <section id="field-notes" class="field-section container" aria-labelledby="field-title"><div class="section-heading"><div><div class="eyebrow">FIELD NOTES</div><h2 id="field-title">Different sensors. A shared horizon.</h2><p>Understand the strengths and failure modes behind the methods.</p></div></div><div class="field-layout"><div class="sensor-panel"><div class="sensor-tabs" role="tablist" aria-label="Sensing modalities"><button role="tab" aria-selected="true" aria-controls="sensor-content" id="sensor-lidar" data-sensor="lidar">LiDAR</button><button role="tab" tabindex="-1" aria-selected="false" aria-controls="sensor-content" id="sensor-camera" data-sensor="camera">Camera</button><button role="tab" tabindex="-1" aria-selected="false" aria-controls="sensor-content" id="sensor-radar" data-sensor="radar">Radar</button><button role="tab" tabindex="-1" aria-selected="false" aria-controls="sensor-content" id="sensor-v2x" data-sensor="v2x">V2X</button></div><div id="sensor-content" role="tabpanel" aria-labelledby="sensor-lidar" tabindex="0"></div><figure class="dataset-figure"><img src="images/kradar_examples.png" alt="K-Radar examples of driving scenes in different weather conditions" width="1000" height="562" loading="lazy"><figcaption>Real conditions, diverse challenges. <a href="https://github.com/kaist-avelab/K-Radar" target="_blank" rel="noopener noreferrer">Examples from K-Radar <svg class="icon small"><use href="#i-external"/></svg></a></figcaption></figure></div><aside class="updates-panel"><div class="updates-heading"><h3>Project updates</h3><span class="status-dot"></span></div><p class="updates-description"><a class="text-link" href="https://github.com/ylwhxht/Awesome-3D_Object_Detection_in_Adverse_Weather/blob/main/RESEARCH_UPDATE_2026-12-28.md">Read the literature update <svg class="icon small"><use href="#i-external"/></svg></a></p><ol id="update-list" class="timeline"></ol><a class="text-link" href="https://github.com/ylwhxht/Awesome-3D_Object_Detection_in_Adverse_Weather/commits" target="_blank" rel="noopener noreferrer">View repository history <svg class="icon small"><use href="#i-external"/></svg></a></aside></div></section>
     <section class="contribute-section container"><div class="contribute-icon"><svg class="icon"><use href="#i-network"/></svg></div><div><h2>A clearer picture, built together.</h2><p>Found a paper we should include? Help the collection grow.</p></div><a class="button primary" href="https://github.com/ylwhxht/Awesome-3D_Object_Detection_in_Adverse_Weather/issues/new" target="_blank" rel="noopener noreferrer">Suggest a paper <svg class="icon"><use href="#i-external"/></svg></a></section>

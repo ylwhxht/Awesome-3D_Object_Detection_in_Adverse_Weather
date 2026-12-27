@@ -63,7 +63,11 @@ const homepage = 'https://' + owner + '.github.io/' + repo + '/';
 assert.ok(source.includes('[Project homepage](' + homepage + ')'));
 assert.ok(html.includes('rel="canonical" href="' + homepage + '"'));
 assert.ok(source.includes('](' + homepage + '#video)') && html.includes('id="video"'));
-assert.match(html, /<video id="survey-video"[^>]+controls[^>]+preload="none"[^>]+poster="images\/survey-overview.jpg"[^>]+src="images\/survey-overview.mp4"/);
+assert.equal((html.match(/<video\b/g) || []).length, 1, 'Only the survey player should load');
+const hero = html.match(/<section class="hero container"[\s\S]*?<\/section>/)?.[0] || '';
+assert.ok(hero.includes('id="video"') && hero.includes('id="survey-video"'), 'The video belongs in the hero');
+assert.doesNotMatch(html, /weather-lab|weather-camera|scene\.js|images\/camera-/);
+assert.match(hero, /<video id="survey-video"[^>]+controls[^>]+preload="none"[^>]+poster="images\/survey-overview.jpg"[^>]+src="images\/survey-overview.mp4"/);
 const paperTitle = source.split(/\r?\n/)[0].replace(/^# (?:TPAMI\d{4} - )?/, '');
 assert.ok(html.includes('<title>' + paperTitle + ' | IEEE TPAMI</title>'));
 assert.ok(html.includes('href="' + data.source + '/issues/new"'));
@@ -73,7 +77,7 @@ for (const m of html.matchAll(/(?:src|href|poster)="([^"#:]+)"/g)) if (!/^(http|
   const asset = m[1].split(/[?#]/)[0];
   assert.ok(existsSync(path.join(root, 'dist', asset)), `Missing asset: ${asset}`);
 }
-for (const asset of ['styles.css', 'app.js', 'scene.js', 'data.js']) {
+for (const asset of ['styles.css', 'app.js', 'data.js']) {
   const version = createHash('sha256').update(readFileSync(path.join(root, asset))).digest('hex').slice(0, 12);
   assert.ok(html.includes(`"${asset}?v=${version}"`), `Missing current cache version: ${asset}`);
 }

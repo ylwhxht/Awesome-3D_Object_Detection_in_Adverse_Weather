@@ -73,20 +73,15 @@ const html = readFileSync(htmlPath, 'utf8')
     const date = new Date(year, month - 1, day).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
     return start + 'Source updated ' + date + end;
   })
-  .replace(/((?:src|href)=")(styles\.css|app\.js|scene\.js|data\.js)(?:\?v=[^"]*)?"/g, (_, prefix, asset) => {
+  .replace(/((?:src|href)=")(styles\.css|app\.js|data\.js)(?:\?v=[^"]*)?"/g, (_, prefix, asset) => {
     const version = createHash('sha256').update(readFileSync(path.join(root, asset))).digest('hex').slice(0, 12);
     return `${prefix}${asset}?v=${version}"`;
   });
 writeFileSync(htmlPath, html);
 mkdirSync(path.join(root, 'dist', 'images'), { recursive: true });
-for (const file of ['index.html', 'styles.css', 'app.js', 'scene.js', 'data.js', 'favicon.svg', '.nojekyll']) copyFileSync(path.join(root, file), path.join(root, 'dist', file));
+for (const file of ['index.html', 'styles.css', 'app.js', 'data.js', 'favicon.svg', '.nojekyll']) copyFileSync(path.join(root, file), path.join(root, 'dist', file));
 for (const file of ['kradar_examples.png', 'survey-overview.jpg', 'survey-overview.mp4']) {
   copyFileSync(path.join(root, 'images', file), path.join(root, 'dist', 'images', file));
 }
-for (const weather of ['clear', 'fog', 'rain', 'snow']) for (const extension of ['mp4', 'jpg']) {
-  const file = `camera-${weather}.${extension}`;
-  copyFileSync(path.join(root, 'images', file), path.join(root, 'dist', 'images', file));
-}
-copyFileSync(path.join(root, 'images', 'CAMERA-SOURCES.md'), path.join(root, 'dist', 'images', 'CAMERA-SOURCES.md'));
 cpSync(path.join(root, 'fonts'), path.join(root, 'dist', 'fonts'), { recursive: true });
 console.log(JSON.stringify({ papers: records.length, sourceEntries: sourceCount, tracks: tracks.length, sourceUpdated: data.updated, output: path.join(root, 'dist') }));
