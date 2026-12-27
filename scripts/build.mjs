@@ -80,7 +80,9 @@ const html = readFileSync(htmlPath, 'utf8')
 writeFileSync(htmlPath, html);
 mkdirSync(path.join(root, 'dist', 'images'), { recursive: true });
 for (const file of ['index.html', 'styles.css', 'app.js', 'scene.js', 'data.js', 'favicon.svg', '.nojekyll']) copyFileSync(path.join(root, file), path.join(root, 'dist', file));
-copyFileSync(path.join(root, 'images', 'kradar_examples.png'), path.join(root, 'dist', 'images', 'kradar_examples.png'));
+for (const file of ['kradar_examples.png', 'survey-overview.jpg', 'survey-overview.mp4']) {
+  copyFileSync(path.join(root, 'images', file), path.join(root, 'dist', 'images', file));
+}
 for (const weather of ['clear', 'fog', 'rain', 'snow']) for (const extension of ['mp4', 'jpg']) {
   const file = `camera-${weather}.${extension}`;
   copyFileSync(path.join(root, 'images', file), path.join(root, 'dist', 'images', file));

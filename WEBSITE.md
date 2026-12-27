@@ -6,6 +6,7 @@
 
 - 浅色学术风格、可记忆的深色模式、桌面与移动端布局。
 - 正文、导航、研究卡片与文献卡片字号增大；Research Map 和 Field Notes 前置，The Reading Room 位于最后一个主内容区。
+- [综述视频](https://ylwhxht.github.io/Awesome-3D_Object_Detection_in_Adverse_Weather/#video) 长 2 分 18 秒，提供七个章节入口。点击 Watch video、播放器或章节时才开始播放。替换视频时请核对封面、片长和各章节的起始秒数。
 - 首页按晴 → 雾 → 雨 → 雪自动循环，每种天气停留 8 秒；天气标签、进度条、相机短片和点云粒子同步切换。
 - 右上角播放真实数据集相机短片：晴、雨、雪来自 Boreas，雾来自 RADIATE。四段静音循环视频合计约 1.4 MB；提供来源、序列与授权说明，加载失败时保留对应天气的实拍首帧和来源链接。
 - 点云示意保留持续移动的道路、扫描光带、雷达转动、目标体积重建和鼠标视差。
@@ -22,7 +23,7 @@
 
 GitHub Pages 从 `main` 分支的仓库根目录发布，项目主页为 <https://ylwhxht.github.io/Awesome-3D_Object_Detection_in_Adverse_Weather/>。站内静态资源使用相对路径。原 TPAMI 长地址由个人 Pages 仓库中的[跳转页](https://github.com/ylwhxht/ylwhxht.github.io/blob/master/TPAMI.Survey-3D-Object-Detection-for-Autonomous-Driving-under-Adverse-Weather-Conditions/index.html)转发。启用 JavaScript 时会保留查询参数和页面锚点。
 
-发布所需文件为 `index.html`、`styles.css`、`app.js`、`scene.js`、`data.js`、`favicon.svg`、`.nojekyll`、`fonts/`、`images/kradar_examples.png`、四组 `images/camera-*.mp4`／`.jpg` 和 `images/CAMERA-SOURCES.md`。`dist/` 是相同页面的打包输出，供其他静态托管平台使用。
+发布所需文件为 `index.html`、`styles.css`、`app.js`、`scene.js`、`data.js`、`favicon.svg`、`.nojekyll`、`fonts/`、`images/kradar_examples.png`、`images/survey-overview.mp4` 及同名 JPG 封面、四组 `images/camera-*.mp4`／`.jpg` 和 `images/CAMERA-SOURCES.md`。`dist/` 是相同页面的打包输出，供其他静态托管平台使用。
 
 改版以提交 `8086a29b4a17bffc0669f821d21ac4a51bd8ac57` 为基线，保留原始文献清单和图片。后续提交到 `main` 后，由 GitHub Pages 发布流程更新主页。
 

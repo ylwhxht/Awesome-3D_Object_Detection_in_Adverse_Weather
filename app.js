@@ -214,8 +214,54 @@
   });
   window.addEventListener('popstate', () => { state = parseState(new URLSearchParams(location.search), data); visible = 8; render(); });
   window.addEventListener('storage', event => { if (event.key === 'adverse-weather-reading-list') { const list = readLocal(event.key, []); saved = new Set((Array.isArray(list) ? list : []).filter(id => paperIds.has(id))); render(); } });
+  const surveyVideo = $('#survey-video');
+  const chapters = $$('.video-chapters button');
+  let pendingChapter = null;
+  function seekToChapter() {
+    if (pendingChapter === null) return;
+    surveyVideo.currentTime = pendingChapter;
+    pendingChapter = null;
+  }
+  const videoCover = $('.video-cover');
+  function showControls() {
+    surveyVideo.controls = true;
+    videoCover.hidden = true;
+  }
+  function playSurvey() {
+    showControls();
+    // Native controls remain available if the browser requires another gesture.
+    surveyVideo.play().catch(() => surveyVideo.focus({ preventScroll: true }));
+  }
+  $('.hero-actions a[href="#video"]').addEventListener('click', event => {
+    if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) playSurvey();
+  });
+  videoCover.addEventListener('click', () => {
+    playSurvey();
+    surveyVideo.focus({ preventScroll: true });
+  });
+  surveyVideo.addEventListener('play', showControls, { once: true });
+  surveyVideo.addEventListener('loadedmetadata', seekToChapter);
+  surveyVideo.controls = false;
+  videoCover.hidden = false;
+  chapters.forEach(button => button.addEventListener('click', () => {
+    pendingChapter = Number(button.dataset.start);
+    if (surveyVideo.readyState >= 1) seekToChapter();
+    surveyVideo.scrollIntoView({ block: 'nearest' });
+    playSurvey();
+  }));
+  function highlightChapter() {
+    const current = chapters.filter(button => Number(button.dataset.start) <= surveyVideo.currentTime).pop();
+    chapters.forEach(button => {
+      if (button === current && !surveyVideo.ended) button.setAttribute('aria-current', 'time');
+      else button.removeAttribute('aria-current');
+    });
+  }
+  surveyVideo.addEventListener('timeupdate', highlightChapter);
+  surveyVideo.addEventListener('ended', highlightChapter);
+  $('.video-chapters').hidden = false;
+
   const sectionObserver = new IntersectionObserver(entries => { for (const entry of entries) if (entry.isIntersecting) $$('.nav-link').forEach(link => { const active = link.hash === '#' + entry.target.id; link.classList.toggle('active', active); if (active) link.setAttribute('aria-current', 'location'); else link.removeAttribute('aria-current'); }); }, { rootMargin: '-15% 0px -60% 0px', threshold: 0 });
-  ['research-map', 'field-notes', 'library'].forEach(id => sectionObserver.observe(document.getElementById(id)));
+  ['video', 'research-map', 'field-notes', 'library'].forEach(id => sectionObserver.observe(document.getElementById(id)));
   showSensor('lidar'); render();
   const originalAnchor = location.hash.slice(1);
   if (trackById[originalAnchor]) { update({ track: originalAnchor }, { push: false, scroll: true }); }

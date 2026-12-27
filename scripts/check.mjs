@@ -62,12 +62,14 @@ const [owner, repo] = new URL(data.source).pathname.split('/').slice(1);
 const homepage = 'https://' + owner + '.github.io/' + repo + '/';
 assert.ok(source.includes('[Project homepage](' + homepage + ')'));
 assert.ok(html.includes('rel="canonical" href="' + homepage + '"'));
+assert.ok(source.includes('](' + homepage + '#video)') && html.includes('id="video"'));
+assert.match(html, /<video id="survey-video"[^>]+controls[^>]+preload="none"[^>]+poster="images\/survey-overview.jpg"[^>]+src="images\/survey-overview.mp4"/);
 const paperTitle = source.split(/\r?\n/)[0].replace(/^# (?:TPAMI\d{4} - )?/, '');
 assert.ok(html.includes('<title>' + paperTitle + ' | IEEE TPAMI</title>'));
 assert.ok(html.includes('href="' + data.source + '/issues/new"'));
 const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);
 assert.equal(ids.length, new Set(ids).size, 'DOM IDs must be unique');
-for (const m of html.matchAll(/(?:src|href)="([^"#:]+)"/g)) if (!/^(http|mailto)/.test(m[1])) {
+for (const m of html.matchAll(/(?:src|href|poster)="([^"#:]+)"/g)) if (!/^(http|mailto)/.test(m[1])) {
   const asset = m[1].split(/[?#]/)[0];
   assert.ok(existsSync(path.join(root, 'dist', asset)), `Missing asset: ${asset}`);
 }
