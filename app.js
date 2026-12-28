@@ -3,7 +3,14 @@
   'use strict';
   const normalize = value => String(value).normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   const escapeHTML = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const linkHasResource = (link, kind) => link.label.toLowerCase().split('&').some(part => part.trim() === kind || (kind === 'data' && /^data \((?![^)]*pending)[^)]+\)$/.test(part.trim())));
+  // Count explicit resource links only. A link may lead to an access request.
+  const resourceLabels = {
+    code: new Set(['code']),
+    data: new Set(['data', 'data (road)', 'data (intersections)', 'data (wads-3d)',
+      'data (training only)', 'data (by request)', 'data (real only)'])
+  };
+  const linkHasResource = (link, kind) => link.label.toLowerCase().split('&')
+    .some(part => resourceLabels[kind]?.has(part.trim()));
   const hasResource = (paper, kind) => paper.links.some(link => kind === 'available'
     ? linkHasResource(link, 'code') || linkHasResource(link, 'data')
     : linkHasResource(link, kind));
@@ -56,6 +63,7 @@
     for (const key of ['q', 'track', 'year', 'resource', 'sort', 'view']) url.searchParams.delete(key);
     for (const key of ['q', 'track', 'year', 'resource', 'sort']) if (state[key] !== defaults[key]) url.searchParams.set(key, state[key]);
     if (state.collection !== 'all') url.searchParams.set('view', state.collection);
+    url.hash = 'library';
     if (url.href !== location.href) history[mode === 'push' ? 'pushState' : 'replaceState']({}, '', url);
   }
   function goToLibrary() { $('#library').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' }); }
@@ -154,10 +162,10 @@
   const updateEntries = [...data.updates].reverse();
   $('#update-list').innerHTML = [updateEntries[0], updateEntries[1], data.updates[0]].filter(Boolean).map(u => `<li><time datetime="${u.date.split('.').map((v,i) => i ? v.padStart(2,'0') : v).join('-')}">${dateFormat(u.date)}</time><p>${escapeHTML(u.text)}</p></li>`).join('');
   const sensors = {
-    lidar: { title: 'LiDAR in fog, rain and snow', text: 'LiDAR captures detailed 3D structure. Fog, rain, and snow introduce backscatter, attenuation, and clutter, making restoration and weather-aware detection important research directions.', track: 'lidar', link: 'Explore LiDAR & camera detection' },
-    camera: { title: 'Cameras in low visibility', text: 'Cameras capture texture and visual context. Fog, glare, darkness, and wet lenses reduce contrast and visibility. Multimodal methods combine these visual cues with complementary measurements.', track: 'lidar', link: 'Explore multimodal detection' },
-    radar: { title: 'Radar range and velocity', text: 'Radar provides weather-resilient ranging and Doppler cues. Sparsity, noise, clutter, and elevation uncertainty still matter. 4D radar and camera fusion explore the complementary strengths of both sensors.', track: 'radar', link: 'Explore 4D radar & camera' },
-    v2x: { title: 'Shared views with V2X', text: 'Nearby vehicles and infrastructure bring spatial diversity to limited-visibility scenes. Cooperative perception must also account for calibration, latency, bandwidth, and the reliability of shared observations.', track: 'icp', link: 'Explore cooperative perception' }
+    lidar: { title: 'LiDAR in fog, rain and snow', text: 'LiDAR captures detailed 3D structure. Fog, rain, and snow introduce backscatter, attenuation, and clutter, making restoration and weather-aware detection important research directions.', track: 'lidar', link: 'Explore LiDAR and camera studies' },
+    camera: { title: 'Cameras in low visibility', text: 'Cameras capture texture and visual context. Fog, glare, darkness, and wet lenses reduce contrast and visibility. Multimodal methods combine these visual cues with complementary measurements.', track: 'lidar', link: 'Explore LiDAR and camera studies' },
+    radar: { title: 'Radar range and velocity', text: 'Radar provides weather-resilient ranging and Doppler cues. Sparsity, noise, clutter, and elevation uncertainty still matter. 4D radar and camera fusion explore the complementary strengths of both sensors.', track: 'radar', link: 'Explore radar detection and fusion' },
+    v2x: { title: 'Sharing observations via V2X', text: 'Vehicle-to-everything (V2X) communication lets vehicles and roadside infrastructure share sensor observations or detections. Other viewpoints can help with occlusion, but calibration errors, limited bandwidth and delays affect fusion.', track: 'icp', link: 'Explore cooperative perception' }
   };
   function showSensor(key) {
     const s = sensors[key];
@@ -169,7 +177,7 @@
     const track = event.target.closest('[data-track]');
     if (track) {
       const sidebar = track.closest('#track-filters');
-      update({ track: track.dataset.track, collection: sidebar ? state.collection : 'all' }, { scroll: !sidebar });
+      update(sidebar ? { track: track.dataset.track } : { ...defaults, track: track.dataset.track }, { scroll: !sidebar });
       return;
     }
     const collection = event.target.closest('[data-collection]');
@@ -290,11 +298,17 @@
   let activeChapter;
   function highlightChapter() {
     const current = chapters.filter(button => Number(button.dataset.start) <= surveyVideo.currentTime).pop();
-    if (!current || current === activeChapter) return;
+    if (!current) return;
+    // The Fig. 11 illustration and Table 11 use different fog conditions.
+    const orrFog = surveyVideo.currentTime >= 108 && surveyVideo.currentTime < 113;
+    const label = orrFog ? 'ORR-Fog · Simulated fog on LiDAR' : current.lastChild.textContent.trim();
+    const chapterTitle = $('#chapter-title');
+    if (chapterTitle.textContent !== label) chapterTitle.textContent = label;
+    if (current === activeChapter) return;
     activeChapter = current;
+    $('#benchmark-note')?.classList.toggle('is-current', current.dataset.start === '91');
     const number = n => String(n).padStart(2, '0');
     $('#chapter-index').textContent = number(chapters.indexOf(current) + 1) + ' / ' + number(chapters.length);
-    $('#chapter-title').textContent = current.lastChild.textContent.trim();
     chapters.forEach(button => {
       if (button === current && !surveyVideo.ended) button.setAttribute('aria-current', 'time');
       else button.removeAttribute('aria-current');

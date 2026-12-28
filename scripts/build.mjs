@@ -11,9 +11,9 @@ const tracks = [
   { id: 'eva', name: 'Weather analysis', short: 'Analysis', icon: 'chart', color: 'sand', description: 'Understand how weather changes sensor measurements.' },
   { id: 'sim', name: 'Weather simulation', short: 'Simulation', icon: 'cloud', color: 'blue', description: 'Bring rare weather into training with physics and generation.' },
   { id: 'lidarde', name: 'LiDAR restoration', short: 'Restoration', icon: 'sparkles', color: 'purple', description: 'Recover useful geometry from weather-corrupted point clouds.' },
-  { id: 'lidar', name: 'LiDAR & camera detection', short: 'Detection', icon: 'scan', color: 'green', description: 'Explore robust detection and adaptive multimodal perception.' },
-  { id: 'radar', name: '4D radar & camera', short: '4D radar', icon: 'radar', color: 'blue', description: 'Use range, motion, and radar spectra for reliable detection.' },
-  { id: 'l3r', name: 'LiDAR + 3D radar', short: '3D radar fusion', icon: 'layers', color: 'purple', description: 'Combine complementary LiDAR and radar measurements.' },
+  { id: 'lidar', name: 'LiDAR / camera detection', short: 'Detection', icon: 'scan', color: 'green', description: 'Study detection with LiDAR, cameras or a combination of both.' },
+  { id: 'radar', name: 'Radar detection & fusion', short: 'Radar', icon: 'radar', color: 'blue', description: 'Explore radar-only detection and radar–camera fusion.' },
+  { id: 'l3r', name: 'LiDAR + radar', short: 'LiDAR–radar', icon: 'layers', color: 'purple', description: 'Includes scanning radar and bird’s-eye-view detection.' },
   { id: 'l4r', name: 'LiDAR + 4D radar', short: '4D radar fusion', icon: 'box', color: 'green', description: 'Connect detailed geometry with rich radar representations.' },
   { id: 'icp', name: 'Cooperative perception', short: 'Cooperation', icon: 'network', color: 'sand', description: 'See together through vehicle and infrastructure collaboration.' }
 ];

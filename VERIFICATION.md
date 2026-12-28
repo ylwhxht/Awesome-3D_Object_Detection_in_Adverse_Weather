@@ -1,56 +1,35 @@
-# Verification — 12 October 2026
+# Survey website verification · 28 December 2026
 
-## Source integrity
+[Project page](https://ylwhxht.github.io/Awesome-3D_Object_Detection_in_Adverse_Weather/) · [Bibliography](README.md#table-of-contents) · [Literature update](RESEARCH_UPDATE_2026-12-28.md)
 
-- Parsed all 213 categorized entries into 192 records; repeated records retain their categories. Includes the expanded README update of 12 October 2026.
-- Preserved all 265 distinct paper, code, dataset, preprint, and project URLs from the source bibliography, with their original resource labels.
-- All 10 source research tracks, entry publication metadata, and original update dates are retained.
-- Source publication metadata is preserved, not independently re-audited.
+## Survey and video
 
-## Executed checks
+- The authors report acceptance by IEEE TPAMI. The full paper is forthcoming. The dates in the library refer to editorial updates. No publication date, volume, article number or DOI is inferred from the acceptance announcement.
+- The byline follows the [video](https://ylwhxht.github.io/Awesome-3D_Object_Detection_in_Adverse_Weather/#video) at 00:02. Xun Huang and Xiaolu Chen contributed equally. Chenglu Wen is the corresponding author. The closing QR code resolves to the current project page.
+- Figure 11 illustrates weather conditions across multiple comparisons. At 01:48–01:53 the image shows real fog, while Table 11 describes the ORR-Fog simulation on LiDAR with unchanged radar. The table reports AP for oriented boxes in bird’s-eye view. Table 10 reports 3D AP on SeeingThroughFog. Comparisons require matching tasks, training settings, dataset versions and IoU thresholds.
+- The benchmark descriptions follow the captions in the video. This check did not reproduce model results or independently verify every table value against the accepted manuscript.
 
-- `node --check app.js` and `node --check scene.js`: passed.
-- `node scripts/build.mjs`: passed, static output generated.
-- `node scripts/check.mjs`: passed. Checks source counts and links, identifiers, compound filters, normalized searches, sort order, saved-only selection, invalid URL parameters, HTML escaping, unique DOM IDs, and local file references.
-- Local HTTP page: 200 response.
-- Resource-filter regression checks passed: a project marked `code pending` does not count as available code, while `code&data` matches both resource filters.
-- Runtime asset references include content-based cache versions; validation checks each version against the current file contents.
+## Sources and attribution
 
-## Initial browser verification (151-record edition)
+The [K-Radar scenes](https://github.com/kaist-avelab/K-Radar/blob/main/docs/imgs/kradar_examples.png) and [detection animation](https://github.com/kaist-avelab/K-Radar/blob/main/docs/imgs/detection3.gif) come from Dong-Hee Paek, Seung-Hyun Kong and Kevin Tirta Wijaya, KAIST AVELab, NeurIPS 2022. The original animation shows 4D radar-only detections projected into camera and LiDAR views. See the [authors’ description and terms](https://github.com/kaist-avelab/K-Radar#license-and-commercialization-inquiries).
 
-- Desktop overview and library visually inspected.
-- Mobile at 390 × 844: navigation menu, research track selection, year selection, card layout and dark theme visually inspected.
-- Narrow mobile at 320 × 740: no horizontal overflow after the header fix. Document width 305 px within a 320 px viewport including scrollbar.
-- Combined search `v2x-r` + dataset track + 2025 + code found the expected single record.
-- Reading-list save survived reload; test bookmark was removed after verification.
-- Reading-list export produced `adverse-weather-reading-list.md`; downloaded title, venue, track and source URLs were inspected.
-- Share URL included search and filter state; copy-to-clipboard returned the expected URL.
-- Load more increased the displayed paper count from 8 to 16.
-- An unmatched query displayed the empty state; Clear filters restored results.
-- Sensor tabs responded to pointer and arrow-key navigation.
-- Weather switching updated the illustration caption; play/pause state changed correctly.
-- No browser error or warning logs were captured during the final checks.
-- Temporary responsive viewport override was reset after testing.
+The library includes supporting work on simulation, denoising and cooperative perception. [V2X](https://www.transportation.gov/research-and-technology/how-connected-vehicles-work) enables communication. The LiDAR and radar track includes work using [Oxford Radar RobotCar](https://oxford-robotics-institute.github.io/radar-robotcar-dataset/), including scanning-radar and bird’s-eye-view detection.
 
-## Typography, section order and motion refinement
+## Selected corrections
 
-- Enlarged the body, navigation, card and control text; verified desktop, 390 × 844 and 320 × 740 layouts. Neither mobile width had horizontal overflow.
-- Main content now follows Research Map → Field Notes → community contribution → The Reading Room. Desktop and mobile navigation follow the same research / notes / library order.
-- Research-map selection still scrolls to the library and applies its filter: Weather simulation returned 21 resources. The Radar field-note action returned 11 resources in 4D radar & camera.
-- Replaced the nearly static scene with moving point clouds, scan planes and rings, radar rotation, tracked volumes, weather particles and pointer parallax. Labels were adjusted after inspecting small screens.
-- Checked all four weather controls and captions. Explicit play and pause choices survive reload; the initial reduced-motion setting still starts paused.
-- Two captures of the paused canvas were identical. Running captures showed changed scan positions and geometry. No warning or error logs appeared during these checks.
+| Record | Evidence and change |
+| --- | --- |
+| Surveys | Restored the source links for the [TIV survey](https://doi.org/10.1109/TIV.2022.3213796) and the [vehicle–infrastructure review](https://www.mdpi.com/1424-8220/24/2/374). |
+| LiDAR filtering | Separated [ICUS 2022](https://doi.org/10.1109/ICUS55513.2022.9986567), [AdWeatherNet](https://doi.org/10.1109/VCIP63160.2024.10849938) and [AdverseNet](https://doi.org/10.1109/JSEN.2024.3505234). Only AdverseNet carries its [implementation](https://github.com/Naclzno/AdverseNet). |
+| Publication metadata | Corrected [SCOPE](https://ekut-es.github.io/scope/) to ITSC 2024, [Dust De-Filtering](https://doi.org/10.1109/ACCESS.2024.3362804) to IEEE Access and [Label-Efficient Semantic Segmentation](https://doi.org/10.1109/LRA.2024.3396099) to IEEE Robotics and Automation Letters. |
+| Resource ownership | Labeled the [MVDNet repository](https://github.com/qiank10/MVDNet) as a baseline for ST-MVDNet++. Linked [SAMFusion code](https://github.com/torc-ai/SamFusion) separately from the project page, and [SeeingThroughFog tools](https://github.com/princeton-computational-imaging/SeeingThroughFog) separately from [DENSE data](https://www.uni-ulm.de/in/mrm/forschung/datensaetze-1/dense-datasets/). |
 
-## Automatic weather and real camera footage
+## Counting and checks
 
-- Replaced manual weather selection with Clear → Fog → Rain → Snow, eight active seconds per condition. Observed all four conditions and the Snow → Clear wrap in the browser, with matching video filenames, labels and source credits.
-- Rebuilt against the concurrent bibliography update before publishing. Generated data is byte-for-byte identical to the latest main branch: 192 records, 213 category entries and 265 URLs; the updated combined-filter checks pass.
-- Inspected the camera inset at 1280 × 720, 390 × 844 and 320 × 740. The inset and weather list do not overlap; neither mobile width has horizontal overflow.
-- Camera playback reached ready state 4 at 640 × 360. Pausing held both the video time and cycle progress unchanged; resuming advanced to the next condition. Navigating below the hero paused the camera automatically.
-- All four MP4 files decoded without errors. Clear/rain/snow are eight seconds at 24 fps; the 3.4-second fog sample repeats within its eight-second slot. Total MP4 size: 1,396,914 bytes.
-- Verified Boreas sequence weather tags and CC BY 4.0 statement from its official catalogue. Verified the RADIATE sample metadata (`fog_6_0`, `fog`) and the dataset's CC BY-NC-SA 4.0 statement. Complete attribution and adaptations are recorded in `images/CAMERA-SOURCES.md`.
-- Local serving passed byte-range playback checks for every MP4 (206 and correct media type), an invalid range (416), and HEAD without a body. Build output includes all videos, posters and credits.
-- No browser warnings or errors were captured during these checks. Responsive viewport override was reset.
-- Deployment-cache regression: an older cached HTML page briefly loaded the new script before its camera elements existed. Added compatibility guards and tested the archived HTML with the new script: point-cloud rendering and automatic weather cycling continue without console errors. Retested the new markup with live camera playback.
+The library has 251 distinct entries in 279 category listings across 10 tracks. Of these, 59 entries have code links and 26 have data links. Thirteen have both, giving 72 distinct entries with either kind of link. An entry can require registration, an agreement or an access request. Links to SDKs, baselines, pending releases and unavailable resources do not count toward the corresponding implementation or data filters.
 
-Browser checks were performed in the Codex in-app browser. This was not a cross-engine Safari/Firefox test. External bibliography links were preserved and checked for valid structure; their remote availability was not exhaustively rechecked.
+Publication checks used DOI metadata, proceedings, publisher pages, preprints and authors’ project pages where available. Some publishers limit automated requests. A link check does not establish access to every file, permission to redistribute material or reproducibility of a method.
+
+Run `node scripts/build.mjs` followed by `node scripts/check.mjs` to compare source entries, unique identifiers, track membership, resource labels, bylines and static assets. Browser checks cover desktop and mobile layouts, playback and chapter changes, filter counts, bookmarks and share links.
+
+[Archived verification of the October version](https://github.com/ylwhxht/Awesome-3D_Object_Detection_in_Adverse_Weather/blob/b15393787b5f955c62842b90ef20d22dc337778b/VERIFICATION.md)

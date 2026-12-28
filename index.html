@@ -17,9 +17,9 @@
       }
     } catch {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=39d7d805e960">
-  <script src="data.js?v=36fc26549035" defer></script>
-  <script src="app.js?v=3395a81ecb9c" defer></script>
+  <link rel="stylesheet" href="styles.css?v=e488bcbb0f72">
+  <script src="data.js?v=3fa0b572b1c9" defer></script>
+  <script src="app.js?v=6ae780768c44" defer></script>
 </head>
 <body>
   <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
@@ -75,7 +75,7 @@
           <div class="video-frame">
             <video id="survey-video" width="2560" height="1440" autoplay muted loop playsinline controls
               poster="images/survey-overview.jpg" src="images/survey-overview.mp4"
-              aria-label="Video overview of 3D object detection in adverse weather">
+              aria-label="Video overview of 3D object detection in adverse weather" aria-describedby="benchmark-note">
               <a href="images/survey-overview.mp4">Watch the survey video (MP4)</a>
             </video>
           </div>
@@ -91,13 +91,30 @@
               <button type="button" data-start="122"><span>02:02</span>Failure cases and outlook</button>
             </div>
           </details>
+          <aside class="benchmark-note" id="benchmark-note" aria-label="Reading the benchmark tables">
+            <strong>Benchmark results · 01:31–02:02</strong> The “Real fog” image at 01:50 illustrates weather conditions (Fig. 11). The ORR-Fog test simulates fog on LiDAR and leaves radar unchanged (Table 11). Its bird’s-eye-view AP and the 3D AP in SeeingThroughFog (Table 10) measure different tasks. Compare scores only for the same benchmark version, task and evaluation protocol.
+          </aside>
+        </div>
+        <div class="survey-credits">
+          <ul aria-label="Survey authors">
+            <li>Xun Huang<sup>*</sup></li>
+            <li>Xiaolu Chen<sup>*</sup></li>
+            <li>Hongwei Lin</li>
+            <li>Chenghao Qian</li>
+            <li>Qiming Xia</li>
+            <li>Shijia Zhao</li>
+            <li>Weixin Li</li>
+            <li>Chenglu Wen<sup>†</sup></li>
+            <li>Cheng Wang</li>
+          </ul>
+          <p><sup>*</sup> Equal contribution &nbsp; · &nbsp; <sup>†</sup> Corresponding author</p>
         </div>
       </section>
     </div>
     <nav class="stats container" aria-label="Collection at a glance">
       <a href="#library">
         <svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>
-        <strong id="stat-papers">—</strong><span>Paper library</span>
+        <strong id="stat-papers">—</strong><span>Library entries</span>
         <svg class="icon small" aria-hidden="true"><use href="#i-arrow"/></svg>
       </a>
       <a href="#research-map">
@@ -107,7 +124,7 @@
       </a>
       <a href="?resource=available#library">
         <svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>
-        <strong id="stat-code">—</strong><span>With code or data</span>
+        <strong id="stat-code">—</strong><span>With code/data links</span>
         <svg class="icon small" aria-hidden="true"><use href="#i-arrow"/></svg>
       </a>
       <a href="?view=latest#library">
@@ -136,10 +153,10 @@
     </section>
 
     <section id="field-notes" class="field-section container" aria-labelledby="field-title">
-      <div class="section-heading"><div><div class="eyebrow">02 &nbsp;/&nbsp; FIELD NOTES</div><h2 id="field-title">How weather affects perception</h2><p>Compare what each sensor can capture when visibility drops.</p></div></div>
+      <div class="section-heading"><div><div class="eyebrow">02 &nbsp;/&nbsp; FIELD NOTES</div><h2 id="field-title">How weather affects perception</h2><p>Compare LiDAR, cameras and radar, then see how V2X communication supports cooperative perception.</p></div></div>
       <div class="field-layout">
         <div class="sensor-panel">
-          <div class="sensor-tabs" role="tablist" aria-label="Sensing modalities">
+          <div class="sensor-tabs" role="tablist" aria-label="Sensors and cooperative perception">
             <button role="tab" aria-selected="true" aria-controls="sensor-content" id="sensor-lidar" data-sensor="lidar">LiDAR</button>
             <button role="tab" tabindex="-1" aria-selected="false" aria-controls="sensor-content" id="sensor-camera" data-sensor="camera">Camera</button>
             <button role="tab" tabindex="-1" aria-selected="false" aria-controls="sensor-content" id="sensor-radar" data-sensor="radar">Radar</button>
@@ -148,7 +165,7 @@
           <div id="sensor-content" role="tabpanel" aria-labelledby="sensor-lidar" tabindex="0"></div>
           <figure class="dataset-figure">
             <a href="images/kradar_examples.png" target="_blank" rel="noopener" aria-label="Enlarge the K-Radar examples" aria-haspopup="dialog"><img src="images/kradar_examples.png" alt="K-Radar examples of driving scenes in different weather conditions" width="1300" height="422" loading="lazy"></a>
-            <figcaption>Driving scenes in adverse weather <a href="https://github.com/kaist-avelab/K-Radar" target="_blank" rel="noopener noreferrer">Examples from K-Radar <svg class="icon small"><use href="#i-external"/></svg></a></figcaption>
+            <figcaption>K-Radar · Paek et al., NeurIPS 2022 <a href="https://github.com/kaist-avelab/K-Radar/blob/main/docs/imgs/kradar_examples.png" target="_blank" rel="noopener noreferrer">Original figure <svg class="icon small"><use href="#i-external"/></svg></a></figcaption>
           </figure>
         </div>
         <aside class="updates-panel">
@@ -161,13 +178,13 @@
     </section>
     <section class="contribute-section container"><div class="contribute-icon"><svg class="icon"><use href="#i-network"/></svg></div><div><h2>Missing a paper?</h2><p>Send us the paper link and the research track it belongs to.</p></div><a class="button primary" href="https://github.com/ylwhxht/Awesome-3D_Object_Detection_in_Adverse_Weather/issues/new" target="_blank" rel="noopener noreferrer">Suggest a paper <svg class="icon"><use href="#i-external"/></svg></a></section>
     <section id="library" class="library-section container" aria-labelledby="library-title">
-      <div class="section-heading"><div><div class="eyebrow">03 &nbsp;/&nbsp; BIBLIOGRAPHY</div><h2 id="library-title" tabindex="-1">Paper library</h2><p>Search by title, topic or venue. Bookmark papers to build a reading list.</p></div><button id="share-filters" aria-label="Share this view" class="button quiet"><svg class="icon"><use href="#i-share"/></svg>Share this view</button></div>
+      <div class="section-heading"><div><div class="eyebrow">03 &nbsp;/&nbsp; BIBLIOGRAPHY</div><h2 id="library-title" tabindex="-1">Paper library</h2><p>The collection includes papers, preprints, datasets and supporting methods. Resource links may require registration or approval. SDKs and baseline implementations are listed separately from method code.</p></div><button id="share-filters" aria-label="Share this view" class="button quiet"><svg class="icon"><use href="#i-share"/></svg>Share this view</button></div>
       <div class="library-layout"><aside class="library-sidebar" aria-label="Research track filters"><div class="sidebar-title">RESEARCH TRACKS <span>10</span></div><nav id="track-filters" aria-label="Filter by research track"></nav><div class="sidebar-note"><svg class="icon"><use href="#i-book"/></svg><strong>New to the field?</strong><p>Browse surveys and reviews across sensing modalities.</p><button data-track="surveys" class="text-link">Start with the overview <svg class="icon small"><use href="#i-arrow"/></svg></button></div><a class="source-link" href="https://github.com/ylwhxht/Awesome-3D_Object_Detection_in_Adverse_Weather#table-of-contents" target="_blank" rel="noopener noreferrer">View bibliography on GitHub <svg class="icon small"><use href="#i-external"/></svg></a></aside>
-        <div class="library-main"><div class="library-tabs" role="group" aria-label="Library collection"><button class="collection-tab" data-collection="all" aria-pressed="true">All <span id="all-count"></span></button><button class="collection-tab" data-collection="latest" aria-pressed="false">New <span id="latest-count"></span></button><button class="collection-tab" data-collection="saved" aria-pressed="false"><svg class="icon small"><use href="#i-bookmark"/></svg>Reading list <span id="saved-count">0</span></button></div><div class="search-box"><svg class="icon"><use href="#i-search"/></svg><input id="paper-search" type="search" placeholder="Search papers, topics, or venues…" aria-label="Search papers, topics, or venues" autocomplete="off"><kbd aria-hidden="true">/</kbd><button id="clear-search" class="icon-button" aria-label="Clear search" hidden><svg class="icon small"><use href="#i-close"/></svg></button></div><div class="filter-bar"><div class="filter-controls"><label class="select-wrap"><span class="sr-only">Publication year</span><select id="year-filter" aria-label="Publication year"><option value="all">All years</option></select></label><label class="select-wrap"><span class="sr-only">Available resources</span><select id="resource-filter" aria-label="Available resources"><option value="all">All resources</option><option value="available">Code or data</option><option value="code">With code</option><option value="data">With data</option></select></label><label class="select-wrap mobile-track"><span class="sr-only">Research track</span><select id="mobile-track-filter" aria-label="Research track"><option value="all">All tracks</option></select></label></div><label class="select-wrap sort-wrap"><span class="sr-only">Sort papers</span><select id="sort-filter" aria-label="Sort papers"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="title">Title A–Z</option></select></label></div><div id="active-filters" class="active-filters" hidden></div><div class="results-toolbar"><p id="results-status" role="status" aria-live="polite" aria-atomic="true"></p><div><button id="reset-filters" class="subtle-button" hidden>Reset filters</button><button id="export-list" class="subtle-button" hidden><svg class="icon small"><use href="#i-download"/></svg>Export list</button></div></div><p id="saved-note" class="saved-note" hidden>Your reading list is saved in this browser. Export a copy to keep or share.</p><div id="paper-list" class="paper-list"></div><div id="empty-state" class="empty-state" hidden><svg class="icon"><use href="#i-search"/></svg><h3 id="empty-title">No matches yet.</h3><p id="empty-description">Try a broader search or adjust your filters.</p><button id="empty-action" class="button primary">Clear filters</button></div><div class="load-more-wrap"><button id="load-more" class="button load-more">Show more papers <svg class="icon"><use href="#i-arrow"/></svg></button><span id="visible-count"></span></div><noscript><p class="noscript">Enable JavaScript to search and filter the library, or <a href="https://github.com/ylwhxht/Awesome-3D_Object_Detection_in_Adverse_Weather#table-of-contents">read the complete bibliography on GitHub</a>.</p></noscript></div>
+        <div class="library-main"><div class="library-tabs" role="group" aria-label="Library collection"><button class="collection-tab" data-collection="all" aria-pressed="true">All <span id="all-count"></span></button><button class="collection-tab" data-collection="latest" aria-pressed="false">New <span id="latest-count"></span></button><button class="collection-tab" data-collection="saved" aria-pressed="false"><svg class="icon small"><use href="#i-bookmark"/></svg>Reading list <span id="saved-count">0</span></button></div><div class="search-box"><svg class="icon"><use href="#i-search"/></svg><input id="paper-search" type="search" placeholder="Search papers, topics, or venues…" aria-label="Search papers, topics, or venues" autocomplete="off"><kbd aria-hidden="true">/</kbd><button id="clear-search" class="icon-button" aria-label="Clear search" hidden><svg class="icon small"><use href="#i-close"/></svg></button></div><div class="filter-bar"><div class="filter-controls"><label class="select-wrap"><span class="sr-only">Publication year</span><select id="year-filter" aria-label="Publication year"><option value="all">All years</option></select></label><label class="select-wrap"><span class="sr-only">Resource links</span><select id="resource-filter" aria-label="Resource links"><option value="all">All resources</option><option value="available">Code or data</option><option value="code">Code links</option><option value="data">Data links</option></select></label><label class="select-wrap mobile-track"><span class="sr-only">Research track</span><select id="mobile-track-filter" aria-label="Research track"><option value="all">All tracks</option></select></label></div><label class="select-wrap sort-wrap"><span class="sr-only">Sort papers</span><select id="sort-filter" aria-label="Sort papers"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="title">Title A–Z</option></select></label></div><div id="active-filters" class="active-filters" hidden></div><div class="results-toolbar"><p id="results-status" role="status" aria-live="polite" aria-atomic="true"></p><div><button id="reset-filters" class="subtle-button" hidden>Reset filters</button><button id="export-list" class="subtle-button" hidden><svg class="icon small"><use href="#i-download"/></svg>Export list</button></div></div><p id="saved-note" class="saved-note" hidden>Your reading list is saved in this browser. Export a copy to keep or share.</p><div id="paper-list" class="paper-list"></div><div id="empty-state" class="empty-state" hidden><svg class="icon"><use href="#i-search"/></svg><h3 id="empty-title">No matches yet.</h3><p id="empty-description">Try a broader search or adjust your filters.</p><button id="empty-action" class="button primary">Clear filters</button></div><div class="load-more-wrap"><button id="load-more" class="button load-more">Show more papers <svg class="icon"><use href="#i-arrow"/></svg></button><span id="visible-count"></span></div><noscript><p class="noscript">Enable JavaScript to search and filter the library, or <a href="https://github.com/ylwhxht/Awesome-3D_Object_Detection_in_Adverse_Weather#table-of-contents">read the complete bibliography on GitHub</a>.</p></noscript></div>
       </div>
     </section>
   </main>
-  <footer class="site-footer container"><div><a class="footer-brand" href="#top"><svg class="icon"><use href="#i-box"/></svg>ADVERSE WEATHER</a><p>An open reading map for robust 3D perception.</p></div><div class="footer-right"><span>Curated by <a href="https://github.com/ylwhxht" target="_blank" rel="noopener noreferrer">ylwhxht</a> & the research community</span><a href="https://github.com/ylwhxht/Awesome-3D_Object_Detection_in_Adverse_Weather" target="_blank" rel="noopener noreferrer">Source bibliography <svg class="icon small"><use href="#i-external"/></svg></a></div></footer>
+  <footer class="site-footer container"><div><a class="footer-brand" href="#top"><svg class="icon"><use href="#i-box"/></svg>ADVERSE WEATHER</a><p>An open reading map for robust 3D perception.</p></div><div class="footer-right"><span>Library maintained by <a href="https://github.com/ylwhxht" target="_blank" rel="noopener noreferrer">ylwhxht</a></span><a href="https://github.com/ylwhxht/Awesome-3D_Object_Detection_in_Adverse_Weather" target="_blank" rel="noopener noreferrer">Source bibliography <svg class="icon small"><use href="#i-external"/></svg></a></div></footer>
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
   <dialog id="example-dialog" aria-labelledby="example-title">
     <div class="dialog-header">
@@ -177,7 +194,7 @@
     <div class="example-zoom" tabindex="0" role="region" aria-label="Enlarged radar, camera and LiDAR views">
       <img src="images/kradar_examples.png" alt="4D radar, camera and LiDAR under normal, overcast, fog, rain, sleet and heavy snow conditions" width="1300" height="422" loading="lazy">
     </div>
-    <p>4D radar, camera and LiDAR views of six weather conditions.</p>
+    <p>4D radar, camera and LiDAR views across six weather conditions. Dong-Hee Paek, Seung-Hyun Kong and Kevin Tirta Wijaya (KAIST AVELab, NeurIPS 2022). <a href="https://github.com/kaist-avelab/K-Radar#license-and-commercialization-inquiries" target="_blank" rel="noopener noreferrer">K-Radar source and terms</a></p>
   </dialog>
   <dialog id="share-dialog" aria-labelledby="share-title"><div class="dialog-header"><h2 id="share-title">Share this view</h2><button id="close-share" class="icon-button" aria-label="Close share dialog"><svg class="icon"><use href="#i-close"/></svg></button></div><p>Your search and filters are included in this link.</p><label for="share-url">View link</label><input id="share-url" readonly><button id="copy-share" class="button primary">Copy link</button></dialog>
 </body>

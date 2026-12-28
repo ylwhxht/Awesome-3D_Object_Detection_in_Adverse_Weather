@@ -43,27 +43,27 @@ window.ATLAS_DATA = {
     },
     {
       "id": "lidar",
-      "name": "LiDAR & camera detection",
+      "name": "LiDAR / camera detection",
       "short": "Detection",
       "icon": "scan",
       "color": "green",
-      "description": "Explore robust detection and adaptive multimodal perception."
+      "description": "Study detection with LiDAR, cameras or a combination of both."
     },
     {
       "id": "radar",
-      "name": "4D radar & camera",
-      "short": "4D radar",
+      "name": "Radar detection & fusion",
+      "short": "Radar",
       "icon": "radar",
       "color": "blue",
-      "description": "Use range, motion, and radar spectra for reliable detection."
+      "description": "Explore radar-only detection and radar–camera fusion."
     },
     {
       "id": "l3r",
-      "name": "LiDAR + 3D radar",
-      "short": "3D radar fusion",
+      "name": "LiDAR + radar",
+      "short": "LiDAR–radar",
       "icon": "layers",
       "color": "purple",
-      "description": "Combine complementary LiDAR and radar measurements."
+      "description": "Includes scanning radar and bird’s-eye-view detection."
     },
     {
       "id": "l4r",
@@ -84,22 +84,6 @@ window.ATLAS_DATA = {
   ],
   "papers": [
     {
-      "id": "2e2e23b8b8a8",
-      "title": "Perception and Sensing for Autonomous Vehicles Under Adverse Weather Conditions: A Survey",
-      "aliases": [],
-      "year": 2022,
-      "venue": "ISPRS 2022",
-      "tracks": [
-        "surveys"
-      ],
-      "links": [
-        {
-          "label": "paper",
-          "url": "https://arxiv.org/abs/2112.08936"
-        }
-      ]
-    },
-    {
       "id": "72712e5ee56f",
       "title": "3D Object Detection for Autonomous Driving: A Survey",
       "aliases": [],
@@ -116,6 +100,26 @@ window.ATLAS_DATA = {
       ]
     },
     {
+      "id": "2e2e23b8b8a8",
+      "title": "Perception and Sensing for Autonomous Vehicles Under Adverse Weather Conditions: A Survey",
+      "aliases": [],
+      "year": 2023,
+      "venue": "ISPRS Journal of Photogrammetry and Remote Sensing 2023",
+      "tracks": [
+        "surveys"
+      ],
+      "links": [
+        {
+          "label": "paper",
+          "url": "https://doi.org/10.1016/j.isprsjprs.2022.12.021"
+        },
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2112.08936"
+        }
+      ]
+    },
+    {
       "id": "b3d52683cf8b",
       "title": "Performance and Challenges of 3D Object Detection Methods in Complex Scenes for Autonomous Driving",
       "aliases": [],
@@ -127,7 +131,7 @@ window.ATLAS_DATA = {
       "links": [
         {
           "label": "paper",
-          "url": "https://arxiv.org/abs/2206.09474#:~:text=This%20paper%20reviews%20the%20advances%20in%203D%20object,detection%20and%20discuss%20the%20challenges%20in%20this%20task."
+          "url": "https://doi.org/10.1109/TIV.2022.3213796"
         }
       ]
     },
@@ -159,7 +163,7 @@ window.ATLAS_DATA = {
       "links": [
         {
           "label": "paper",
-          "url": "https://www.mdpi.com/1999-4893/17/3/103"
+          "url": "https://www.mdpi.com/1424-8220/24/2/374"
         }
       ]
     },
@@ -208,7 +212,7 @@ window.ATLAS_DATA = {
       "title": "LiDAR Denoising Methods in Adverse Environments: A Review",
       "aliases": [],
       "year": 2025,
-      "venue": "Sensors 2025",
+      "venue": "IEEE Sensors Journal 2025",
       "tracks": [
         "surveys"
       ],
@@ -257,7 +261,7 @@ window.ATLAS_DATA = {
       "title": "From Clear to Adverse: A Survey of All-Weather LiDAR Semantic Segmentation for Autonomous Driving",
       "aliases": [],
       "year": 2026,
-      "venue": "AI Transportation 2026",
+      "venue": "Artificial Intelligence for Transportation 2026",
       "tracks": [
         "surveys"
       ],
@@ -371,11 +375,11 @@ window.ATLAS_DATA = {
         },
         {
           "label": "data",
-          "url": "https://www.uni-ulm.de/en/in/driveu/projects/dense-datasets"
+          "url": "https://www.uni-ulm.de/in/mrm/forschung/datensaetze-1/dense-datasets/"
         },
         {
-          "label": "code",
-          "url": "https://www.uni-ulm.de/en/in/driveu/projects/dense-datasets"
+          "label": "evaluation tools",
+          "url": "https://github.com/princeton-computational-imaging/SeeingThroughFog"
         }
       ]
     },
@@ -477,7 +481,7 @@ window.ATLAS_DATA = {
           "url": "https://ithaca365.mae.cornell.edu/"
         },
         {
-          "label": "code (SDK)",
+          "label": "SDK",
           "url": "https://github.com/cdiazruiz/ithaca365-devkit"
         }
       ]
@@ -523,7 +527,7 @@ window.ATLAS_DATA = {
           "url": "https://www.boreas.utias.utoronto.ca/"
         },
         {
-          "label": "code (SDK)",
+          "label": "SDK",
           "url": "https://github.com/utiasASRL/pyboreas"
         }
       ]
@@ -543,7 +547,7 @@ window.ATLAS_DATA = {
           "url": "https://arxiv.org/abs/2211.09445"
         },
         {
-          "label": "project & data",
+          "label": "project (data unavailable)",
           "url": "https://github.com/aimotive/aimotive_dataset"
         }
       ]
@@ -646,7 +650,7 @@ window.ATLAS_DATA = {
           "url": "https://arxiv.org/abs/2407.07462"
         },
         {
-          "label": "code (SDK)",
+          "label": "SDK",
           "url": "https://github.com/TUMFTM/truckscenes-devkit"
         },
         {
@@ -672,6 +676,28 @@ window.ATLAS_DATA = {
         {
           "label": "paper",
           "url": "https://doi.org/10.1109/ITSC58415.2024.10920224"
+        }
+      ]
+    },
+    {
+      "id": "bf623e379a27",
+      "title": "SCOPE: A Synthetic Multi-Modal Dataset for Collective Perception Including Physical-Correct Weather Conditions",
+      "aliases": [
+        "SCOPE"
+      ],
+      "year": 2024,
+      "venue": "IEEE ITSC 2024",
+      "tracks": [
+        "dataset"
+      ],
+      "links": [
+        {
+          "label": "paper",
+          "url": "https://ieeexplore.ieee.org/document/10920280/"
+        },
+        {
+          "label": "code&data",
+          "url": "https://ekut-es.github.io/scope/"
         }
       ]
     },
@@ -702,28 +728,6 @@ window.ATLAS_DATA = {
       ]
     },
     {
-      "id": "bf623e379a27",
-      "title": "SCOPE: A Synthetic Multi-Modal Dataset for Collective Perception Including Physical-Correct Weather Conditions",
-      "aliases": [
-        "SCOPE"
-      ],
-      "year": 2025,
-      "venue": "IV 2025",
-      "tracks": [
-        "dataset"
-      ],
-      "links": [
-        {
-          "label": "paper",
-          "url": "https://ieeexplore.ieee.org/document/10920280/"
-        },
-        {
-          "label": "code&data",
-          "url": "https://ekut-es.github.io/scope/"
-        }
-      ]
-    },
-    {
       "id": "ad9c468179cb",
       "title": "V2X-R: Cooperative LiDAR-4D Radar Fusion with Denoising Diffusion for 3D Object Detection",
       "aliases": [
@@ -742,10 +746,6 @@ window.ATLAS_DATA = {
         },
         {
           "label": "code&data",
-          "url": "https://github.com/ylwhxht/V2X-R"
-        },
-        {
-          "label": "code",
           "url": "https://github.com/ylwhxht/V2X-R"
         }
       ]
@@ -775,7 +775,7 @@ window.ATLAS_DATA = {
         "CoInfra"
       ],
       "year": 2025,
-      "venue": "Arxiv 2025",
+      "venue": "arXiv 2025 (preprint)",
       "tracks": [
         "dataset",
         "icp"
@@ -913,7 +913,7 @@ window.ATLAS_DATA = {
           "url": "https://arxiv.org/abs/2505.18631"
         },
         {
-          "label": "code & data",
+          "label": "code & data (by request)",
           "url": "https://github.com/adept-thu/S2R-Bench"
         }
       ]
@@ -1021,7 +1021,7 @@ window.ATLAS_DATA = {
           "url": "https://openaccess.thecvf.com/content/CVPR2026W/DriveX/html/Yazgan_4-D_Radar_Meets_LiDAR_and_Camera_Cooperative_Perception_under_Adverse_CVPRW_2026_paper.html"
         },
         {
-          "label": "code&data",
+          "label": "data & simulation tools",
           "url": "https://github.com/fzi-forschungszentrum-informatik/SlimComm"
         }
       ]
@@ -1045,8 +1045,12 @@ window.ATLAS_DATA = {
           "url": "https://github.com/Chohoonhee/DSERT-RoLL-3DOD"
         },
         {
-          "label": "data & SDK",
+          "label": "visualization",
           "url": "https://github.com/jeongyh98/DSERT-RoLL-Dataset"
+        },
+        {
+          "label": "data",
+          "url": "https://huggingface.co/datasets/jeongyh98/DSERT-RoLL"
         },
         {
           "label": "project",
@@ -1106,7 +1110,7 @@ window.ATLAS_DATA = {
           "url": "https://arxiv.org/abs/2609.32863"
         },
         {
-          "label": "data",
+          "label": "data (training only)",
           "url": "https://huggingface.co/datasets/RainyWu/SV2V-RSim"
         }
       ]
@@ -1197,7 +1201,7 @@ window.ATLAS_DATA = {
           "url": "https://doi.org/10.3390/s26020728"
         },
         {
-          "label": "project & data",
+          "label": "project & data (real only)",
           "url": "https://sporsho.github.io/REHEARSE3D"
         }
       ]
@@ -1234,7 +1238,7 @@ window.ATLAS_DATA = {
       "links": [
         {
           "label": "paper",
-          "url": "https://citeseerx.ist.psu.edu/document?repid=rep1&type=pdf&doi=e8fe17bfa1615afe1f64007a7d7fc797ae7a4624"
+          "url": "https://doi.org/10.1002/rob.20310"
         }
       ]
     },
@@ -1262,14 +1266,14 @@ window.ATLAS_DATA = {
       "title": "Analysis of automotive lidar sensor model considering scattering effects in regional rain environments",
       "aliases": [],
       "year": 2020,
-      "venue": "Access 2020",
+      "venue": "IEEE Access 2020",
       "tracks": [
         "eva"
       ],
       "links": [
         {
           "label": "paper",
-          "url": "https://ieeexplore.ieee.org/iel7/6287639/6514899/09097838.pdf"
+          "url": "https://ieeexplore.ieee.org/document/9097838/"
         }
       ]
     },
@@ -1782,11 +1786,11 @@ window.ATLAS_DATA = {
       "links": [
         {
           "label": "paper",
-          "url": "http://openaccess.thecvf.com/content/ICCV2023/papers/Kong_Robo3D_Towards_Robust_and_Reliable_3D_Perception_against_Corruptions_ICCV_2023_paper.pdf"
+          "url": "https://openaccess.thecvf.com/content/ICCV2023/papers/Kong_Robo3D_Towards_Robust_and_Reliable_3D_Perception_against_Corruptions_ICCV_2023_paper.pdf"
         },
         {
           "label": "code",
-          "url": "https://github.com/ldkong1205/Robo3D"
+          "url": "https://github.com/worldbench/Robo3D"
         }
       ]
     },
@@ -1964,7 +1968,7 @@ window.ATLAS_DATA = {
         "Various Simulation"
       ],
       "year": 2026,
-      "venue": "Arxiv 2026",
+      "venue": "arXiv 2026 (preprint)",
       "tracks": [
         "sim"
       ],
@@ -1982,7 +1986,7 @@ window.ATLAS_DATA = {
         "Various Simulation"
       ],
       "year": 2026,
-      "venue": "Arxiv 2026",
+      "venue": "arXiv 2026 (preprint)",
       "tracks": [
         "sim"
       ],
@@ -2215,7 +2219,7 @@ window.ATLAS_DATA = {
       "title": "DSOR: A Scalable Statistical Filter for Removing Falling Snow from LiDAR Point Clouds in Severe Winter Weather",
       "aliases": [],
       "year": 2021,
-      "venue": "Arxiv 2021",
+      "venue": "arXiv 2021 (preprint)",
       "tracks": [
         "lidarde"
       ],
@@ -2264,7 +2268,7 @@ window.ATLAS_DATA = {
     },
     {
       "id": "ed876e4f6121",
-      "title": "AdverseNet: A LiDAR Point Cloud Denoising Network for Autonomous Driving in Rainy Snowy and Foggy Weather",
+      "title": "Semantic Segmentation Based Rain and Fog Filtering Only by LiDAR Point Clouds",
       "aliases": [],
       "year": 2022,
       "venue": "ICUS 2022",
@@ -2275,10 +2279,6 @@ window.ATLAS_DATA = {
         {
           "label": "paper",
           "url": "https://ieeexplore.ieee.org/abstract/document/9986567"
-        },
-        {
-          "label": "code",
-          "url": "https://github.com/Naclzno/AdverseNet"
         }
       ]
     },
@@ -2311,7 +2311,7 @@ window.ATLAS_DATA = {
       "title": "4DenoiseNet: Adverse Weather Denoising from Adjacent Point Clouds",
       "aliases": [],
       "year": 2022,
-      "venue": "RAL. 2022",
+      "venue": "IEEE Robotics and Automation Letters (Jan. 2023 issue), online 2022",
       "tracks": [
         "lidarde"
       ],
@@ -2323,6 +2323,10 @@ window.ATLAS_DATA = {
         {
           "label": "code",
           "url": "https://github.com/alvariseppanen/4DenoiseNet"
+        },
+        {
+          "label": "IEEE",
+          "url": "https://ieeexplore.ieee.org/document/9976208"
         }
       ]
     },
@@ -2443,7 +2447,7 @@ window.ATLAS_DATA = {
       "title": "Denoising Framework Based on Multiframe Continuous Point Clouds for Autonomous Driving LiDAR in Snowy Weather",
       "aliases": [],
       "year": 2024,
-      "venue": "Sensors 2024",
+      "venue": "IEEE Sensors Journal 2024",
       "tracks": [
         "lidarde"
       ],
@@ -2463,7 +2467,7 @@ window.ATLAS_DATA = {
       "title": "Dust De-Filtering in LiDAR Applications With Conventional and CNN Filtering Methods",
       "aliases": [],
       "year": 2024,
-      "venue": "Sensors 2024",
+      "venue": "IEEE Access 2024",
       "tracks": [
         "lidarde"
       ],
@@ -2479,7 +2483,7 @@ window.ATLAS_DATA = {
       "title": "Label-Efficient Semantic Segmentation of LiDAR Point Clouds in Adverse Weather Conditions",
       "aliases": [],
       "year": 2024,
-      "venue": "Sensors 2024",
+      "venue": "IEEE Robotics and Automation Letters 2024",
       "tracks": [
         "lidarde"
       ],
@@ -2503,10 +2507,6 @@ window.ATLAS_DATA = {
         {
           "label": "paper",
           "url": "https://ieeexplore.ieee.org/abstract/document/10849938"
-        },
-        {
-          "label": "code",
-          "url": "https://github.com/Naclzno/AdverseNet"
         }
       ]
     },
@@ -2530,7 +2530,7 @@ window.ATLAS_DATA = {
         },
         {
           "label": "code",
-          "url": "https://github.com/alvariseppanen/multi_echo_denoising"
+          "url": "https://github.com/alvariseppanen/SMEDen"
         }
       ]
     },
@@ -2564,7 +2564,7 @@ window.ATLAS_DATA = {
       "title": "AdverseNet: A LiDAR Point Cloud Denoising Network for Autonomous Driving in Rainy, Snowy, and Foggy Weather",
       "aliases": [],
       "year": 2025,
-      "venue": "Sensors. 2025",
+      "venue": "IEEE Sensors Journal 2025",
       "tracks": [
         "lidarde"
       ],
@@ -2572,6 +2572,10 @@ window.ATLAS_DATA = {
         {
           "label": "paper",
           "url": "https://ieeexplore.ieee.org/abstract/document/10832503"
+        },
+        {
+          "label": "code",
+          "url": "https://github.com/Naclzno/AdverseNet"
         }
       ]
     },
@@ -2715,7 +2719,7 @@ window.ATLAS_DATA = {
       "title": "IDSOR: Intensity- and Distance-Aware Statistical Outlier Removal for Weather-Robust LiDAR Point Clouds",
       "aliases": [],
       "year": 2026,
-      "venue": "Arxiv 2026",
+      "venue": "arXiv 2026 (preprint)",
       "tracks": [
         "lidarde"
       ],
@@ -2959,7 +2963,7 @@ window.ATLAS_DATA = {
       "title": "1st Place Solution for Waymo Open Dataset Challenge - 3D Detection and Domain Adaptation",
       "aliases": [],
       "year": 2020,
-      "venue": "Arxiv 2020",
+      "venue": "arXiv 2020 (preprint)",
       "tracks": [
         "lidar"
       ],
@@ -3170,8 +3174,12 @@ window.ATLAS_DATA = {
           "url": "https://link.springer.com/chapter/10.1007/978-3-031-73030-6_27"
         },
         {
-          "label": "code",
+          "label": "project",
           "url": "https://light.princeton.edu/publication/samfusion/"
+        },
+        {
+          "label": "code",
+          "url": "https://github.com/torc-ai/SamFusion"
         }
       ]
     },
@@ -3421,8 +3429,10 @@ window.ATLAS_DATA = {
     },
     {
       "id": "2df0dc0d4db0",
-      "title": "SeBFusion: Semantic-Enhanced Bidirectional Multimodal Fusion for 3D Object Detection Under Adverse Weather",
-      "aliases": [],
+      "title": "Semantic-Enhanced Bidirectional Multimodal Fusion for 3D Object Detection Under Adverse Weather",
+      "aliases": [
+        "SeBFusion"
+      ],
       "year": 2026,
       "venue": "Applied Sciences 2026",
       "tracks": [
@@ -3523,7 +3533,7 @@ window.ATLAS_DATA = {
         },
         {
           "label": "project (code pending)",
-          "url": "https://github.com/SCNU-RISLAB/DiffFusion"
+          "url": "https://github.com/SCNU-RILAB/DiffFusion"
         }
       ]
     },
@@ -3760,7 +3770,7 @@ window.ATLAS_DATA = {
       "title": "TL-4DRCF: A Two-Level 4-D Radar–Camera Fusion Method for Object Detection in Adverse Weather",
       "aliases": [],
       "year": 2024,
-      "venue": "Sensors 2024",
+      "venue": "IEEE Sensors Journal 2024",
       "tracks": [
         "radar"
       ],
@@ -3776,13 +3786,17 @@ window.ATLAS_DATA = {
       "title": "RobuRCDet: Enhancing Robustness of Radar-Camera Fusion in Bird's Eye View for 3D Object Detection",
       "aliases": [],
       "year": 2025,
-      "venue": "ICLR 2025 / Arxiv 2025",
+      "venue": "ICLR 2025",
       "tracks": [
         "radar"
       ],
       "links": [
         {
           "label": "paper",
+          "url": "https://proceedings.iclr.cc/paper_files/paper/2025/file/21dabaacda3edba8bb281da45d7cbc17-Paper-Conference.pdf"
+        },
+        {
+          "label": "arXiv",
           "url": "https://arxiv.org/abs/2502.13071"
         }
       ]
@@ -3792,7 +3806,7 @@ window.ATLAS_DATA = {
       "title": "Wavelet-based Multi-View Fusion of 4D Radar Tensor and Camera for Robust 3D Object Detection",
       "aliases": [],
       "year": 2025,
-      "venue": "Arxiv 2025",
+      "venue": "arXiv 2025 (preprint)",
       "tracks": [
         "radar"
       ],
@@ -3882,7 +3896,7 @@ window.ATLAS_DATA = {
       "title": "HyperDet: 3D Object Detection with Hyper 4D Radar Point Clouds",
       "aliases": [],
       "year": 2026,
-      "venue": "Arxiv 2026",
+      "venue": "arXiv 2026 (preprint)",
       "tracks": [
         "radar"
       ],
@@ -4107,7 +4121,7 @@ window.ATLAS_DATA = {
           "url": "https://ieeexplore.ieee.org/abstract/document/10096041"
         },
         {
-          "label": "code",
+          "label": "MVDNet baseline",
           "url": "https://github.com/qiank10/MVDNet"
         }
       ]
@@ -4149,7 +4163,7 @@ window.ATLAS_DATA = {
       "title": "RaLiBEV: Radar and LiDAR BEV Fusion Learning for Anchor Box Free Object Detection Systems",
       "aliases": [],
       "year": 2024,
-      "venue": "TCSVT 2024",
+      "venue": "IEEE Transactions on Circuits and Systems for Video Technology (vol. 35, 2025), online 2024",
       "tracks": [
         "l3r"
       ],
@@ -4361,7 +4375,7 @@ window.ATLAS_DATA = {
         },
         {
           "label": "code",
-          "url": "https://github.com/kaist-avelab/K-Radar"
+          "url": "https://github.com/kaist-avelab/K-Radar/blob/main/docs/sensor_fusion.md"
         }
       ]
     },
@@ -4378,10 +4392,6 @@ window.ATLAS_DATA = {
         {
           "label": "paper",
           "url": "https://openaccess.thecvf.com/content/ICCV2025/papers/Chae_Doppler-Aware_LiDAR-RADAR_Fusion_for_Weather-Robust_3D_Detection_ICCV_2025_paper.pdf"
-        },
-        {
-          "label": "code",
-          "url": "https://github.com/yujeong-star/DLRFusion"
         }
       ]
     },
@@ -4448,8 +4458,10 @@ window.ATLAS_DATA = {
     },
     {
       "id": "f89ec1009715",
-      "title": "REL: Towards Accurate 3D Object Detection in Adverse Weather by Leveraging 4D Radar for LiDAR Geometry Enhancement",
-      "aliases": [],
+      "title": "Towards Accurate 3D Object Detection in Adverse Weather by Leveraging 4D Radar for LiDAR Geometry Enhancement",
+      "aliases": [
+        "REL"
+      ],
       "year": 2026,
       "venue": "AAAI 2026",
       "tracks": [
@@ -4467,7 +4479,7 @@ window.ATLAS_DATA = {
       "title": "Weather-Conditioned Branch Routing for Robust LiDAR-Radar 3D Object Detection",
       "aliases": [],
       "year": 2026,
-      "venue": "Arxiv 2026",
+      "venue": "arXiv 2026 (preprint)",
       "tracks": [
         "l4r"
       ],
@@ -4611,7 +4623,7 @@ window.ATLAS_DATA = {
           "url": "https://doi.org/10.23919/EuRAD69232.2026.11747683"
         },
         {
-          "label": "project (code pending)",
+          "label": "related RADE-Net repository",
           "url": "https://github.com/chr-is-tof/RADE-Net"
         }
       ]
@@ -4832,7 +4844,7 @@ window.ATLAS_DATA = {
     },
     {
       "date": "2026.12.28",
-      "text": "Our survey was accepted by IEEE TPAMI. The full paper will be available soon. Added 35 works and updated 21 records."
+      "text": "Announced the acceptance of our survey by IEEE TPAMI. The full paper will be available soon. Added 35 works and updated 21 records."
     }
   ],
   "sourceCount": 279,

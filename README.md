@@ -1,20 +1,25 @@
-# TPAMI2026 - 3D Object Detection for Autonomous Driving under Adverse Weather Conditions: A Review and Outlook
+# 3D Object Detection for Autonomous Driving under Adverse Weather Conditions: A Review and Outlook
 
 > **Accepted by IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI).** The full paper will be available soon.
 
+Xun Huang<sup>&#42;</sup> · Xiaolu Chen<sup>&#42;</sup> · Hongwei Lin · Chenghao Qian · Qiming Xia · Shijia Zhao · Weixin Li · Chenglu Wen<sup>†</sup> · Cheng Wang<br>
+<sup>&#42;</sup> Equal contribution &nbsp; · &nbsp; <sup>†</sup> Corresponding author
+
 **[Project homepage](https://ylwhxht.github.io/Awesome-3D_Object_Detection_in_Adverse_Weather/)** · **[Watch the video (2:18)](https://ylwhxht.github.io/Awesome-3D_Object_Detection_in_Adverse_Weather/#video)** · **[Paper list](#table-of-contents)** · **[Latest additions](https://ylwhxht.github.io/Awesome-3D_Object_Detection_in_Adverse_Weather/?view=latest#library)** · **[Suggest a paper](https://github.com/ylwhxht/Awesome-3D_Object_Detection_in_Adverse_Weather/issues/new)**
 
-This repository accompanies our survey of 3D object detection in rain, fog, snow and other adverse weather. The [interactive library](https://ylwhxht.github.io/Awesome-3D_Object_Detection_in_Adverse_Weather/#library) covers LiDAR, camera, radar and cooperative perception. You can filter papers by research topic, year, code or data availability and export a reading list.
+This repository accompanies our survey of 3D object detection in rain, fog, snow and other adverse weather. The [interactive library](https://ylwhxht.github.io/Awesome-3D_Object_Detection_in_Adverse_Weather/#library) covers LiDAR, camera, radar and cooperative perception. You can filter entries by topic, year or resource type and export a reading list. The library also includes preprints and supporting methods. A resource link may require registration or approval. See the [verification notes](VERIFICATION.md).
 
 <p align="center">
   <img src="./images/detection.gif" alt="3D object detection in varied weather from the K-Radar dataset" width="1000">
   <br>
-  <sub>Detection examples from <a href="https://github.com/kaist-avelab/K-Radar">K-Radar</a></sub>
+  <sub><a href="https://github.com/kaist-avelab/K-Radar/blob/main/docs/imgs/detection3.gif">K-Radar 4D radar-only detections</a> projected onto camera and LiDAR views. Dong-Hee Paek, Seung-Hyun Kong and Kevin Tirta Wijaya (KAIST AVELab, NeurIPS 2022). <a href="https://github.com/kaist-avelab/K-Radar#license-and-commercialization-inquiries">Source and terms</a>.</sub>
 </p>
+
+**Video benchmarks (01:31–02:02).** The “Real fog” image at 01:50 illustrates weather conditions (Fig. 11). The ORR-Fog test simulates fog on LiDAR and leaves radar unchanged (Table 11). Its bird’s-eye-view AP and the 3D AP in SeeingThroughFog (Table 10) measure different tasks.
 
 ## Literature updates
 
-**December 28, 2026** · 251 papers and resources across 10 research tracks. This update adds **35 works** and revises **21 existing records**. See the [annotated update](RESEARCH_UPDATE_2026-12-28.md) for sources, scope and release status. Previous updates cover [November](RESEARCH_UPDATE_2026-11-30.md) and [October](RESEARCH_UPDATE_2026-10-12.md).
+**December 28, 2026** · 251 papers and resources across 10 research tracks. The literature update added **35 works** and revised **21 existing records**. A subsequent [source audit](VERIFICATION.md) corrected additional attributions and resource labels. See the [annotated update](RESEARCH_UPDATE_2026-12-28.md) for sources, scope and release status. Previous updates cover [November](RESEARCH_UPDATE_2026-11-30.md) and [October](RESEARCH_UPDATE_2026-10-12.md).
 
 Each work counts once even when it appears in several sections. Year headings follow the publication or online record. Preprints, author-reported acceptances and pending code releases are labeled separately.
 
@@ -28,7 +33,7 @@ Each work counts once even when it appears in several sections. Year headings fo
 * [2026.6.4] Added recent 2026 papers/preprints on adverse-weather datasets, LiDAR simulation/restoration, multimodal detection, radar-camera detection, and LiDAR-radar fusion.
 * [2026.10.12] Updated papers and resource links.
 * [2026.11.30] Updated papers and resource links.
-* [2026.12.28] Our survey was accepted by IEEE TPAMI. The full paper will be available soon. Added 35 works and updated 21 records.
+* [2026.12.28] Announced the acceptance of our survey by IEEE TPAMI. The full paper will be available soon. Added 35 works and updated 21 records.
 
 </details>
 
@@ -39,19 +44,15 @@ Each work counts once even when it appears in several sections. Year headings fo
 * [LiDAR Adverse Weather Simulation](#sim)
 * [LiDAR Denoiser](#lidarde)
 * [LiDAR/Camera-based Detector](#lidar)
-* [4D Radar-based/with Camera Detector](#radar)
-* [LiDAR+3D Radar Fusion Detector](#l3r)
-* [LiDAR+4D Radar Fusion Detector](#l4r)
+* [Radar Detection and Fusion](#radar)
+* [LiDAR and Radar Fusion (Including Scanning Radar)](#l3r)
+* [LiDAR and 4D Radar Fusion](#l4r)
 * [with Cooperative Perception](#icp)
 ## <a id="surveys"> Surveys <a href="#table-of-contents">🔝</a> </a>
 
 
 
 ### *2022*
-* **Perception and Sensing for Autonomous Vehicles Under Adverse Weather Conditions: A Survey**                  
-ISPRS 2022                  
-[[paper](https://arxiv.org/abs/2112.08936)]
-
 
 * **3D Object Detection for Autonomous Driving: A Survey**                  
 Pattern Recognition 2022                  
@@ -61,9 +62,13 @@ Pattern Recognition 2022
 
 ### *2023*
 
-* **Performance and Challenges of 3D Object Detection Methods in Complex Scenes for Autonomous Driving**                  
+* **Perception and Sensing for Autonomous Vehicles Under Adverse Weather Conditions: A Survey**<br> <!-- id:2e2e23b8b8a8 -->
+ISPRS Journal of Photogrammetry and Remote Sensing 2023<br>
+[[paper](https://doi.org/10.1016/j.isprsjprs.2022.12.021)] [[arXiv](https://arxiv.org/abs/2112.08936)]
+
+* **Performance and Challenges of 3D Object Detection Methods in Complex Scenes for Autonomous Driving**<br> <!-- id:b3d52683cf8b -->
 TIV 2023                  
-[[paper](https://arxiv.org/abs/2206.09474#:~:text=This%20paper%20reviews%20the%20advances%20in%203D%20object,detection%20and%20discuss%20the%20challenges%20in%20this%20task.)]     
+[[paper](https://doi.org/10.1109/TIV.2022.3213796)]
 
 * **Survey on LiDAR Perception in Adverse Weather Conditions**                  
 IV 2023                  
@@ -74,9 +79,9 @@ IV 2023
 
 ### *2024*
 
-* **Perception Methods for Adverse Weather Based on Vehicle Infrastructure Cooperation System: A Review**                  
+* **Perception Methods for Adverse Weather Based on Vehicle Infrastructure Cooperation System: A Review**<br> <!-- id:f26bac03e60a -->
 Sensors 2024                  
-[[paper](https://www.mdpi.com/1999-4893/17/3/103)]     
+[[paper](https://www.mdpi.com/1424-8220/24/2/374)]
 
 * **Robustness-Aware 3D Object Detection in Autonomous Driving: A Review and Outlook**                  
 TITS 2024                  
@@ -90,9 +95,9 @@ TITS 2024
 IEEE ITSC 2025<br>
 [[paper](https://doi.org/10.1109/ITSC60802.2025.11423145)] [[arXiv](https://arxiv.org/abs/2503.24091)] [[paper list](https://github.com/XiangyPeng/4D-mmWave-Radar-in-Adverse-Environments)]
 
-* **LiDAR Denoising Methods in Adverse Environments: A Review**                  
-Sensors 2025                  
-[[paper](https://ieeexplore.ieee.org/abstract/document/10839256)]     
+* **LiDAR Denoising Methods in Adverse Environments: A Review**<br> <!-- id:ebae5b675872 -->
+IEEE Sensors Journal 2025<br>
+[[paper](https://ieeexplore.ieee.org/abstract/document/10839256)]
 
 * **Overview of object detection methods based on LiDAR point cloud under adverse weather conditions**                  
 Chinese Journal of Engineering 2025                  
@@ -104,9 +109,9 @@ Signal, Image and Video Processing 2025<br>
 
 ### *2026*
 
-* **From Clear to Adverse: A Survey of All-Weather LiDAR Semantic Segmentation for Autonomous Driving**                  
-AI Transportation 2026                  
-[[paper](https://www.sciencedirect.com/science/article/abs/pii/S3050860626000165)]     
+* **From Clear to Adverse: A Survey of All-Weather LiDAR Semantic Segmentation for Autonomous Driving**<br> <!-- id:b377e1bab24e -->
+Artificial Intelligence for Transportation 2026<br>
+[[paper](https://www.sciencedirect.com/science/article/abs/pii/S3050860626000165)]
 
 * **Research Progress of Four-Dimensional Radar for Target Detection**                  
 Computers and Electrical Engineering 2026                  
@@ -135,7 +140,7 @@ IEEE Internet of Things Journal 2026<br>
 
  * **[DENSE(STF)]: Seeing Through Fog Without Seeing Fog: Deep Multimodal Sensor Fusion in Unseen Adverse Weather**                  
 CVPR 2020                  
-[[paper](https://arxiv.org/abs/1902.08913)] [[data](https://www.uni-ulm.de/en/in/driveu/projects/dense-datasets)]   
+[[paper](https://arxiv.org/abs/1902.08913)] [[data](https://www.uni-ulm.de/in/mrm/forschung/datensaetze-1/dense-datasets/)]
 
  * **[WOD-DA]: Waymo Open Dataset Domain Adaptation**                  
 2020                  
@@ -159,7 +164,7 @@ NeurIPS 2022<br>
 
 * **Ithaca365: Dataset and Driving Perception under Repeated and Challenging Weather Conditions**<br>
 CVPR 2022<br>
-[[paper](https://arxiv.org/abs/2208.01166)] [[project](https://ithaca365.mae.cornell.edu/)] [[code (SDK)](https://github.com/cdiazruiz/ithaca365-devkit)]
+[[paper](https://arxiv.org/abs/2208.01166)] [[project](https://ithaca365.mae.cornell.edu/)] [[SDK](https://github.com/cdiazruiz/ithaca365-devkit)]
 
 ### *2023*
 
@@ -169,11 +174,11 @@ Optical Engineering 2023
 
 * **Boreas: A Multi-Season Autonomous Driving Dataset**<br>
 International Journal of Robotics Research 2023; annotation coverage varies by task/split<br>
-[[paper](https://arxiv.org/abs/2203.10168)] [[project](https://www.boreas.utias.utoronto.ca/)] [[code (SDK)](https://github.com/utiasASRL/pyboreas)]
+[[paper](https://arxiv.org/abs/2203.10168)] [[project](https://www.boreas.utias.utoronto.ca/)] [[SDK](https://github.com/utiasASRL/pyboreas)]
 
 * **aiMotive Dataset: A Multimodal Dataset for Robust Autonomous Driving with Long-Range Perception**<br>
 ICLR Workshop on Scene Representations for Autonomous Driving 2023<br>
-[[paper](https://arxiv.org/abs/2211.09445)] [[project & data](https://github.com/aimotive/aimotive_dataset)]
+[[paper](https://arxiv.org/abs/2211.09445)] [[project (data unavailable)](https://github.com/aimotive/aimotive_dataset)]
 
 ### *2024*
 
@@ -195,21 +200,21 @@ CVPR 2024<br>
 
 * **MAN TruckScenes: A multimodal dataset for autonomous trucking in diverse conditions**<br>
 NeurIPS 2024 (Datasets and Benchmarks)<br>
-[[paper](https://arxiv.org/abs/2407.07462)] [[code (SDK)](https://github.com/TUMFTM/truckscenes-devkit)] [[data](https://registry.opendata.aws/man-truckscenes/)]
+[[paper](https://arxiv.org/abs/2407.07462)] [[SDK](https://github.com/TUMFTM/truckscenes-devkit)] [[data](https://registry.opendata.aws/man-truckscenes/)]
 
 * **[DBSPRY]: Navigating on Adverse Weather: Enhancing LiDAR-Based Detection with the DBSPRY Dataset**<br> <!-- added:2026.12.28 -->
 IEEE ITSC 2024<br>
 [[paper](https://doi.org/10.1109/ITSC58415.2024.10920224)]
+
+* **[SCOPE]: SCOPE: A Synthetic Multi-Modal Dataset for Collective Perception Including Physical-Correct Weather Conditions**<br> <!-- id:bf623e379a27 -->
+IEEE ITSC 2024<br>
+[[paper](https://ieeexplore.ieee.org/document/10920280/)] [[code&data](https://ekut-es.github.io/scope/)]
 
 ### *2025*
 
 * **[CADC+]: How Hard is Snow? A Paired Domain Adaptation Dataset for Clear and Snowy Weather: CADC+**<br> <!-- id:a0e81615ce54 -->
 IEEE IV 2025<br>
 [[paper](https://doi.org/10.1109/IV64158.2025.11097651)] [[arXiv](https://arxiv.org/abs/2506.16531)] [[data](https://uwaterloo.ca/waterloo-intelligent-systems-engineering-lab/cadc-plus)]
-
-* **[SCOPE]: SCOPE: A Synthetic Multi-Modal Dataset for Collective Perception Including Physical-Correct Weather Conditions**                  
-IV 2025                  
-[[paper](https://ieeexplore.ieee.org/document/10920280/)] [[code&data](https://ekut-es.github.io/scope/)]  
 
 * **[V2X-R]: V2X-R: Cooperative LiDAR-4D Radar Fusion with Denoising Diffusion for 3D Object Detection**<br>
 CVPR 2025<br>
@@ -220,7 +225,7 @@ ICCV 2025<br>
 [[paper](https://openaccess.thecvf.com/content/ICCV2025/html/Wang_V2XScenes_A_Multiple_Challenging_Traffic_Conditions_Dataset_for_Large-Range_Vehicle-Infrastructure_ICCV_2025_paper.html)]
 
 * **[CoInfra]: CoInfra: A Large-Scale Cooperative Infrastructure Perception System and Dataset for Vehicle-Infrastructure Cooperation in Adverse Weather**                  
-Arxiv 2025                  
+arXiv 2025 (preprint)<br>
 [[paper](https://arxiv.org/abs/2507.02245)] [[code&data](https://github.com/NingMingHao/CoInfra)] [[data](https://huggingface.co/datasets/MinghaoNing/CoInfra)]
 
 * **MSC-Bench: Benchmarking and Analyzing Multi-Sensor Corruption for Driving Perception**<br>
@@ -241,7 +246,7 @@ NeurIPS 2025 (Spotlight)<br>
 
 * **S2R-Bench: A Sim-to-Real Evaluation Benchmark for Autonomous Driving**<br>
 Scientific Data 2025<br>
-[[paper](https://arxiv.org/abs/2505.18631)] [[code & data](https://github.com/adept-thu/S2R-Bench)]
+[[paper](https://arxiv.org/abs/2505.18631)] [[code & data (by request)](https://github.com/adept-thu/S2R-Bench)]
 
 ### *2026*
 
@@ -263,11 +268,11 @@ arXiv 2026 (preprint)<br>
 
 * **[OPV2V-R / Adver-City-R]: 4-D Radar Meets LiDAR and Camera: Cooperative Perception under Adverse Weather**<br>
 CVPR Workshops (DriveX) 2026<br>
-[[paper](https://openaccess.thecvf.com/content/CVPR2026W/DriveX/html/Yazgan_4-D_Radar_Meets_LiDAR_and_Camera_Cooperative_Perception_under_Adverse_CVPRW_2026_paper.html)] [[code&data](https://github.com/fzi-forschungszentrum-informatik/SlimComm)]
+[[paper](https://openaccess.thecvf.com/content/CVPR2026W/DriveX/html/Yazgan_4-D_Radar_Meets_LiDAR_and_Camera_Cooperative_Perception_under_Adverse_CVPRW_2026_paper.html)] [[data & simulation tools](https://github.com/fzi-forschungszentrum-informatik/SlimComm)]
 
 * **DSERT-RoLL: Robust Multi-Modal Perception for Diverse Driving Conditions with Stereo Event-RGB-Thermal Cameras, 4D Radar, and Dual-LiDAR**<br>
 CVPR 2026<br>
-[[paper](https://openaccess.thecvf.com/content/CVPR2026/html/Cho_DSERT-RoLL_Robust_Multi-Modal_Perception_for_Diverse_Driving_Conditions_with_Stereo_CVPR_2026_paper.html)] [[code](https://github.com/Chohoonhee/DSERT-RoLL-3DOD)] [[data & SDK](https://github.com/jeongyh98/DSERT-RoLL-Dataset)] [[project](https://jeongyh98.github.io/dsert-roll/)]
+[[paper](https://openaccess.thecvf.com/content/CVPR2026/html/Cho_DSERT-RoLL_Robust_Multi-Modal_Perception_for_Diverse_Driving_Conditions_with_Stereo_CVPR_2026_paper.html)] [[code](https://github.com/Chohoonhee/DSERT-RoLL-3DOD)] [[visualization](https://github.com/jeongyh98/DSERT-RoLL-Dataset)] [[data](https://huggingface.co/datasets/jeongyh98/DSERT-RoLL)] [[project](https://jeongyh98.github.io/dsert-roll/)]
 
 * **FogDrive: A Multi-Modal Synthetic Driving Dataset for Perception under Graded Fog**<br>
 arXiv 2026 (preprint; data release announced)<br>
@@ -279,7 +284,7 @@ IEEE Robotics and Automation Letters 2026<br>
 
 * **SV2V-RSim: A Comprehensive Benchmark for Self-Selective V2V Cooperative Perception with Near-Realistic Data**<br>
 arXiv 2026 (preprint, training data available, evaluation code pending)<br>
-[[paper](https://arxiv.org/abs/2609.32863)] [[data](https://huggingface.co/datasets/RainyWu/SV2V-RSim)]
+[[paper](https://arxiv.org/abs/2609.32863)] [[data (training only)](https://huggingface.co/datasets/RainyWu/SV2V-RSim)]
 
 * **[Fog-FWL]: Fog-FWL: A Large-Scale Full-Waveform LiDAR Dataset for Recovering Fog-Hidden Objects**<br>
 arXiv 2026 (preprint; data/simulator release announced)<br>
@@ -295,7 +300,7 @@ Scientific Data 2026<br>
 
 * **[REHEARSE-3D]: REHEARSE-3D: A Multi-Modal Emulated Rain Dataset for 3D Point Cloud De-Raining**<br>
 Sensors 2026<br>
-[[paper](https://doi.org/10.3390/s26020728)] [[project & data](https://sporsho.github.io/REHEARSE3D)]
+[[paper](https://doi.org/10.3390/s26020728)] [[project & data (real only)](https://sporsho.github.io/REHEARSE3D)]
 
 * **[4DRAIN]: K-Radar+: 4D Radar Raw ADC Dataset and Array-Informed Network for Autonomous Driving**<br> <!-- added:2026.12.28 -->
 arXiv 2026 (preprint, data and code announced)<br>
@@ -306,9 +311,9 @@ arXiv 2026 (preprint, data and code announced)<br>
 
 ### *2009*
 
-* **Performance of Laser and Radar Ranging Devices in Adverse Environmental Conditions**                  
+* **Performance of Laser and Radar Ranging Devices in Adverse Environmental Conditions**<br> <!-- id:9744c9fac476 -->
 Journal of Field Robotics 2009                  
-[[paper](https://citeseerx.ist.psu.edu/document?repid=rep1&type=pdf&doi=e8fe17bfa1615afe1f64007a7d7fc797ae7a4624)]
+[[paper](https://doi.org/10.1002/rob.20310)]
 ### *2018*
 
 * **A Benchmark for Lidar Sensors in Fog: Is Detection Breaking Down?**                  
@@ -317,9 +322,9 @@ IV 2018
 
 ### *2020*
 
-* **Analysis of automotive lidar sensor model considering scattering effects in regional rain environments**                  
-Access 2020                  
-[[paper](https://ieeexplore.ieee.org/iel7/6287639/6514899/09097838.pdf)]  
+* **Analysis of automotive lidar sensor model considering scattering effects in regional rain environments**<br> <!-- id:88b675c105f2 -->
+IEEE Access 2020<br>
+[[paper](https://ieeexplore.ieee.org/document/9097838/)]
 ### *2021*
 
 * **A Quantitative Analysis of Point Clouds from Automotive Lidars Exposed to Artificial Rain and Fog**                  
@@ -362,7 +367,7 @@ IEEE TPAMI 2025<br>
 
 * **S2R-Bench: A Sim-to-Real Evaluation Benchmark for Autonomous Driving**<br>
 Scientific Data 2025<br>
-[[paper](https://arxiv.org/abs/2505.18631)] [[code & data](https://github.com/adept-thu/S2R-Bench)]
+[[paper](https://arxiv.org/abs/2505.18631)] [[code & data (by request)](https://github.com/adept-thu/S2R-Bench)]
 
 * **Low-Latency LiDAR Data Quality Monitoring for ADAS Under Adverse Weather Conditions**<br> <!-- added:2026.12.28 -->
 IEEE ITSC 2025<br>
@@ -457,7 +462,7 @@ IV 2018
 
  * **[Fog Simulation]: Seeing Through Fog Without Seeing Fog: Deep Multimodal Sensor Fusion in Unseen Adverse Weather**                  
 CVPR 2020                  
-[[paper](https://arxiv.org/abs/1902.08913)] [[code](https://www.uni-ulm.de/en/in/driveu/projects/dense-datasets)]   
+[[paper](https://arxiv.org/abs/1902.08913)] [[evaluation tools](https://github.com/princeton-computational-imaging/SeeingThroughFog)]
 ### *2021*
 
  * **[Fog Simulation]: Fog Simulation on Real LiDAR Point Clouds for 3D Object Detection in Adverse Weather**                  
@@ -485,9 +490,9 @@ IV 2023
 
 
 
-* **[Various Simulation]: Robo3D: Towards Robust and Reliable 3D Perception against Corruptions**                  
+* **[Various Simulation]: Robo3D: Towards Robust and Reliable 3D Perception against Corruptions**<br> <!-- id:5774feaa1608 -->
 ICCV 2023                  
-[[paper](http://openaccess.thecvf.com/content/ICCV2023/papers/Kong_Robo3D_Towards_Robust_and_Reliable_3D_Perception_against_Corruptions_ICCV_2023_paper.pdf)] [[code](https://github.com/ldkong1205/Robo3D)]
+[[paper](https://openaccess.thecvf.com/content/ICCV2023/papers/Kong_Robo3D_Towards_Robust_and_Reliable_3D_Perception_against_Corruptions_ICCV_2023_paper.pdf)] [[code](https://github.com/worldbench/Robo3D)]
 
 * **[Snow Simulation]: L-DIG: A GAN-Based Method for LiDAR Point Cloud Processing under Snow Driving Conditions**                  
 Sensors 2023                  
@@ -530,11 +535,11 @@ AAAI 2026
 [[paper](https://ojs.aaai.org/index.php/AAAI/article/view/38348)]
 
 * **[Various Simulation]: Simulating Realistic LiDAR Data Under Adverse Weather for Autonomous Vehicles: A Physics-Informed Learning Approach**                  
-Arxiv 2026                  
+arXiv 2026 (preprint)<br>
 [[paper](https://arxiv.org/abs/2604.01254)]
 
 * **[Various Simulation]: OmniLiDAR: A Unified Diffusion Framework for Multi-Domain 3D LiDAR Generation**                  
-Arxiv 2026                  
+arXiv 2026 (preprint)<br>
 [[paper](https://arxiv.org/abs/2605.13815)]
 
 * **Structure-to-Intensity Diffusion for Adverse-Weather LiDAR Generation**<br>
@@ -604,7 +609,7 @@ RAL 2020
 
 
  * **DSOR: A Scalable Statistical Filter for Removing Falling Snow from LiDAR Point Clouds in Severe Winter Weather**                  
-Arxiv 2021                  
+arXiv 2021 (preprint)<br>
  [[paper](https://arxiv.org/abs/2109.07078)] [[code](https://bitbucket.org/autonomymtu/dsor_filter/src/master/)]
 
 
@@ -620,18 +625,18 @@ ICRA 2022
  * **A Scalable and Accurate De-Snowing Algorithm for LiDAR Point Clouds in Winter**                  
 Remote Sens. 2022                  
  [[paper](https://www.mdpi.com/2072-4292/14/6/1468)]   
-  * **AdverseNet: A LiDAR Point Cloud Denoising Network for Autonomous Driving in Rainy Snowy and Foggy Weather**                  
+  * **Semantic Segmentation Based Rain and Fog Filtering Only by LiDAR Point Clouds**<br> <!-- id:ed876e4f6121 -->
 ICUS 2022                  
- [[paper](https://ieeexplore.ieee.org/abstract/document/9986567)] [[code](https://github.com/Naclzno/AdverseNet)]
+ [[paper](https://ieeexplore.ieee.org/abstract/document/9986567)]
 
  * **LiSnowNet: Real-time Snow Removal for LiDAR Point Clouds**                  
 IROS 2022                  
  [[paper](https://ieeexplore.ieee.org/abstract/document/9982248)] [[arXiv](https://arxiv.org/abs/2211.10023)] [[code](https://github.com/umautobots/lisnownet)]
 
 
- * **4DenoiseNet: Adverse Weather Denoising from Adjacent Point Clouds**<br>
-RAL. 2022                  
- [[paper](https://arxiv.org/abs/2209.07121)]  [[code](https://github.com/alvariseppanen/4DenoiseNet)]
+ * **4DenoiseNet: Adverse Weather Denoising from Adjacent Point Clouds**<br> <!-- id:a29361f0a56c -->
+IEEE Robotics and Automation Letters (Jan. 2023 issue), online 2022<br>
+ [[paper](https://arxiv.org/abs/2209.07121)]  [[code](https://github.com/alvariseppanen/4DenoiseNet)] [[IEEE](https://ieeexplore.ieee.org/document/9976208)]
 
 
  * **Adaptive Two-Stage Filter for De-snowing LiDAR Point Clouds**                  
@@ -669,25 +674,25 @@ Automation in Construction 2024
 PeerJ Computer Science 2024                  
  [[paper](https://peerj.com/articles/cs-1832.pdf)]
 
- * **Denoising Framework Based on Multiframe Continuous Point Clouds for Autonomous Driving LiDAR in Snowy Weather**                  
-Sensors 2024                  
+ * **Denoising Framework Based on Multiframe Continuous Point Clouds for Autonomous Driving LiDAR in Snowy Weather**<br> <!-- id:26b1c53ae0be -->
+IEEE Sensors Journal 2024<br>
  [[paper](https://ieeexplore.ieee.org/abstract/document/10418150)] [[code](https://github.com/Naclzno/TOR)]
 
- * **Dust De-Filtering in LiDAR Applications With Conventional and CNN Filtering Methods**                  
-Sensors 2024                  
+ * **Dust De-Filtering in LiDAR Applications With Conventional and CNN Filtering Methods**<br> <!-- id:c9aae64caced -->
+IEEE Access 2024<br>
  [[paper](https://ieeexplore.ieee.org/abstract/document/10423020)]
 
- * **Label-Efficient Semantic Segmentation of LiDAR Point Clouds in Adverse Weather Conditions**                  
-Sensors 2024                  
+ * **Label-Efficient Semantic Segmentation of LiDAR Point Clouds in Adverse Weather Conditions**<br> <!-- id:0dddbc94bd70 -->
+IEEE Robotics and Automation Letters 2024<br>
  [[paper](https://ieeexplore.ieee.org/document/10517394)]
 
  * **AdWeatherNet: Adverse Weather Denoising with Point Cloud Spatiotemporal Attention**                  
 VCIP 2024                  
- [[paper](https://ieeexplore.ieee.org/abstract/document/10849938)] [[code](https://github.com/Naclzno/AdverseNet)]
+ [[paper](https://ieeexplore.ieee.org/abstract/document/10849938)]
 
 * **Self-supervised multi-echo point cloud denoising in snowfall**<br> <!-- id:f7d1b8500b1b -->
 Pattern Recognition Letters 2024<br>
-[[paper](https://doi.org/10.1016/j.patrec.2024.07.007)] [[arXiv](https://arxiv.org/abs/2305.14008)] [[code](https://github.com/alvariseppanen/multi_echo_denoising)]
+[[paper](https://doi.org/10.1016/j.patrec.2024.07.007)] [[arXiv](https://arxiv.org/abs/2305.14008)] [[code](https://github.com/alvariseppanen/SMEDen)]
 
 * **3D-OutDet: A Fast and Memory Efficient Outlier Detector for 3D LiDAR Point Clouds in Adverse Weather**<br> <!-- added:2026.12.28 -->
 IEEE IV 2024<br>
@@ -696,9 +701,9 @@ IEEE IV 2024<br>
 ### *2025*
 
 
- * **AdverseNet: A LiDAR Point Cloud Denoising Network for Autonomous Driving in Rainy, Snowy, and Foggy Weather**                  
-Sensors. 2025                  
- [[paper](https://ieeexplore.ieee.org/abstract/document/10832503)]
+ * **AdverseNet: A LiDAR Point Cloud Denoising Network for Autonomous Driving in Rainy, Snowy, and Foggy Weather**<br> <!-- id:accc4be4e527 -->
+IEEE Sensors Journal 2025<br>
+ [[paper](https://ieeexplore.ieee.org/abstract/document/10832503)] [[code](https://github.com/Naclzno/AdverseNet)]
 
 * **SCOPE: Spatial Context-Aware Pointcloud Encoder for Denoising Under the Adverse Weather Conditions**                  
 Applied Sciences 2025                  
@@ -731,7 +736,7 @@ NPC 2024 (proceedings published 2025)<br>
 ### *2026*
 
 * **IDSOR: Intensity- and Distance-Aware Statistical Outlier Removal for Weather-Robust LiDAR Point Clouds**                  
-Arxiv 2026                  
+arXiv 2026 (preprint)<br>
  [[paper](https://arxiv.org/abs/2602.05876)]
 
 * **A Lightweight Range-Image Network for LiDAR Point-Cloud Denoising in Adverse Weather**<br>
@@ -772,7 +777,7 @@ IEEE Transactions on Intelligent Transportation Systems 2026<br>
 
 * **REHEARSE-3D: A Multi-Modal Emulated Rain Dataset for 3D Point Cloud De-Raining**<br>
 Sensors 2026<br>
-[[paper](https://doi.org/10.3390/s26020728)] [[project & data](https://sporsho.github.io/REHEARSE3D)]
+[[paper](https://doi.org/10.3390/s26020728)] [[project & data (real only)](https://sporsho.github.io/REHEARSE3D)]
 
 * **LiDAR Point-Wise Segmentation-Based De-Noising for Autonomous Driving Perception System in Fog Weather**<br>
 IEEE Access 2026<br>
@@ -804,7 +809,7 @@ IEEE Transactions on Intelligent Transportation Systems 2026<br>
 ### *2020*
 
 * **1st Place Solution for Waymo Open Dataset Challenge - 3D Detection and Domain Adaptation**                  
-Arxiv 2020                  
+arXiv 2020 (preprint)<br>
 [[paper](https://arxiv.org/pdf/2006.15505)]  
 
 
@@ -870,7 +875,7 @@ AAAI 2024
 
 * **SAMFusion: Sensor-Adaptive Multimodal Fusion for 3D Object Detection in Adverse Weather**                  
 ECCV 2024                  
-[[paper](https://link.springer.com/chapter/10.1007/978-3-031-73030-6_27)]  [[code](https://light.princeton.edu/publication/samfusion/)]
+[[paper](https://link.springer.com/chapter/10.1007/978-3-031-73030-6_27)]  [[project](https://light.princeton.edu/publication/samfusion/)] [[code](https://github.com/torc-ai/SamFusion)]
 
 * **An Adaptive Multimodal Fusion 3D Object Detection Algorithm for Unmanned Systems in Adverse Weather**<br>
 Electronics 2024<br>
@@ -940,7 +945,7 @@ Journal of Highway and Transportation Research and Development (English Edition)
 
 ### *2026*
 
-* **SeBFusion: Semantic-Enhanced Bidirectional Multimodal Fusion for 3D Object Detection Under Adverse Weather**                  
+* **[SeBFusion]: Semantic-Enhanced Bidirectional Multimodal Fusion for 3D Object Detection Under Adverse Weather**<br> <!-- id:2df0dc0d4db0 -->
 Applied Sciences 2026                  
 [[paper](https://www.mdpi.com/2076-3417/16/6/2943)]
 
@@ -962,7 +967,7 @@ Digital Signal Processing 2026
 
 * **Diffusion-Based Restoration for Multi-Modal 3D Object Detection in Adverse Weather**<br>
 IEEE Robotics and Automation Letters 2026<br>
-[[paper](https://doi.org/10.1109/LRA.2026.3692085)] [[arXiv](https://arxiv.org/abs/2512.13107)] [[project (code pending)](https://github.com/SCNU-RISLAB/DiffFusion)]
+[[paper](https://doi.org/10.1109/LRA.2026.3692085)] [[arXiv](https://arxiv.org/abs/2512.13107)] [[project (code pending)](https://github.com/SCNU-RILAB/DiffFusion)]
 
 * **UniDA3D: A Unified Domain-Adaptive Framework for Multi-View 3D Object Detection**<br>
 arXiv 2026 (preprint; camera-based)<br>
@@ -1017,7 +1022,7 @@ Sensors 2026<br>
 [[paper](https://doi.org/10.3390/s26227223)]
 
 ----
-## <a id="radar"> 4D Radar-based/with Camera Detector <a href="#table-of-contents">🔝</a> 
+## <a id="radar"> Radar Detection and Fusion <a href="#table-of-contents">🔝</a>
 ### *2022*
 
 * **K-Radar: 4D Radar Object Detection for Autonomous Driving in Various Weather Conditions**<br>
@@ -1025,18 +1030,18 @@ NeurIPS 2022<br>
 [[paper](https://proceedings.neurips.cc/paper_files/paper/2022/file/185fdf627eaae2abab36205dcd19b817-Paper-Datasets_and_Benchmarks.pdf)] [[code&data](https://github.com/kaist-avelab/K-Radar)]  
 ### *2024*
 
-* **TL-4DRCF: A Two-Level 4-D Radar–Camera Fusion Method for Object Detection in Adverse Weather**                  
-Sensors 2024                  
-[[paper](https://ieeexplore.ieee.org/document/10491101)] 
+* **TL-4DRCF: A Two-Level 4-D Radar–Camera Fusion Method for Object Detection in Adverse Weather**<br> <!-- id:af87bd7d96c6 -->
+IEEE Sensors Journal 2024<br>
+[[paper](https://ieeexplore.ieee.org/document/10491101)]
 
 ### *2025*
 
-* **RobuRCDet: Enhancing Robustness of Radar-Camera Fusion in Bird's Eye View for 3D Object Detection**<br>
-ICLR 2025 / Arxiv 2025<br>
-[[paper](https://arxiv.org/abs/2502.13071)]
+* **RobuRCDet: Enhancing Robustness of Radar-Camera Fusion in Bird's Eye View for 3D Object Detection**<br> <!-- id:1ad4c87efad4 -->
+ICLR 2025<br>
+[[paper](https://proceedings.iclr.cc/paper_files/paper/2025/file/21dabaacda3edba8bb281da45d7cbc17-Paper-Conference.pdf)] [[arXiv](https://arxiv.org/abs/2502.13071)]
 
 * **Wavelet-based Multi-View Fusion of 4D Radar Tensor and Camera for Robust 3D Object Detection**                  
-Arxiv 2025                  
+arXiv 2025 (preprint)<br>
 [[paper](https://arxiv.org/abs/2512.22972)]
 
 * **Proposal for an Object Detection Method Using Multiple 4D Radars in Snowy Environment**<br> <!-- added:2026.12.28 -->
@@ -1058,7 +1063,7 @@ CVPR Workshops (DriveX) 2026<br>
 [[paper](https://openaccess.thecvf.com/content/CVPR2026W/DriveX/papers/Leitgeb_DinoRADE_Full_Spectral_Radar-Camera_Fusion_with_Vision_Foundation_Model_Features_CVPRW_2026_paper.pdf)] [[arXiv](https://arxiv.org/abs/2604.08074)] [[code](https://github.com/chr-is-tof/RADE-Net)]
 
 * **HyperDet: 3D Object Detection with Hyper 4D Radar Point Clouds**<br>
-Arxiv 2026<br>
+arXiv 2026 (preprint)<br>
 [[paper](https://arxiv.org/abs/2602.11554)]
 
 * **Bridging the performance gap of 3D object detection in adverse weather conditions via camera-radar distillation (ChinaMM)**<br>
@@ -1102,12 +1107,12 @@ Journal of the Franklin Institute 2026<br>
 [[paper](https://doi.org/10.1016/j.jfranklin.2026.109084)]
 
 ----
-## <a id="l3r"> LiDAR+3D Radar Fusion Detector<a href="#table-of-contents">🔝</a> 
+## <a id="l3r"> LiDAR and Radar Fusion (Including Scanning Radar)<a href="#table-of-contents">🔝</a>
 ### *2020*
 
  * **Seeing Through Fog Without Seeing Fog: Deep Multimodal Sensor Fusion in Unseen Adverse Weather**                  
 CVPR 2020                  
-[[paper](https://arxiv.org/abs/1902.08913)] [[code](https://www.uni-ulm.de/en/in/driveu/projects/dense-datasets)]  
+[[paper](https://arxiv.org/abs/1902.08913)] [[evaluation tools](https://github.com/princeton-computational-imaging/SeeingThroughFog)]
 ### *2021*
 
 * **Robust Multimodal Vehicle Detection in Foggy Weather Using Complementary Lidar and Radar Signals**                  
@@ -1123,7 +1128,7 @@ CVPR 2022
 
 * **ST-MVDNET++: IMPROVE VEHICLE DETECTION WITH LIDAR-RADAR GEOMETRICAL AUGMENTATION VIA SELF-TRAINING**                  
 ICASSP 2023                  
-[[paper](https://ieeexplore.ieee.org/abstract/document/10096041)]  [[code](https://github.com/qiank10/MVDNet)]   
+[[paper](https://ieeexplore.ieee.org/abstract/document/10096041)]  [[MVDNet baseline](https://github.com/qiank10/MVDNet)]
 
 * **Bi-LRFusion: Bi-Directional LiDAR-Radar Fusion for 3D Dynamic Object Detection**                  
 CVPR 2023                  
@@ -1136,13 +1141,13 @@ CCC 2024
 
 
 
-* **RaLiBEV: Radar and LiDAR BEV Fusion Learning for Anchor Box Free Object Detection Systems**                  
-TCSVT 2024                  
-[[paper](https://arxiv.org/abs/2211.06108#:~:text=In%20this%20paper%2C%20we%20propose%20a%20bird%27s-eye%20view,radar%20range-azimuth%20heatmap%20and%20the%20LiDAR%20point%20c)]  [[code](https://github.com/yyxr75/RaLiBEV)]  
+* **RaLiBEV: Radar and LiDAR BEV Fusion Learning for Anchor Box Free Object Detection Systems**<br> <!-- id:09356c2bc4ea -->
+IEEE Transactions on Circuits and Systems for Video Technology (vol. 35, 2025), online 2024<br>
+[[paper](https://arxiv.org/abs/2211.06108#:~:text=In%20this%20paper%2C%20we%20propose%20a%20bird%27s-eye%20view,radar%20range-azimuth%20heatmap%20and%20the%20LiDAR%20point%20c)]  [[code](https://github.com/yyxr75/RaLiBEV)]
 
 * **SAMFusion: Sensor-Adaptive Multimodal Fusion for 3D Object Detection in Adverse Weather**                  
 ECCV 2024                  
-[[paper](https://link.springer.com/chapter/10.1007/978-3-031-73030-6_27)]  [[code](https://light.princeton.edu/publication/samfusion/)]
+[[paper](https://link.springer.com/chapter/10.1007/978-3-031-73030-6_27)]  [[project](https://light.princeton.edu/publication/samfusion/)] [[code](https://github.com/torc-ai/SamFusion)]
 
 * **TransFusion: Multi-Modal Robust Fusion for 3D Object Detection in Foggy Weather Based on Spatial Vision Transformer**                  
 TITS 2024                  
@@ -1167,7 +1172,7 @@ ICASSP 2026 (vehicle detection on Oxford Radar RobotCar)<br>
 [[paper](https://doi.org/10.1109/ICASSP55912.2026.11460759)]
 
 ----
-## <a id="l4r"> LiDAR+4D Radar Fusion Detector<a href="#table-of-contents">🔝</a> 
+## <a id="l4r"> LiDAR and 4D Radar Fusion<a href="#table-of-contents">🔝</a>
 
 
 ### *2024*
@@ -1196,11 +1201,11 @@ ITSC 2025<br>
 
 * **Availability-aware Sensor Fusion via Unified Canonical Space**<br>
 NeurIPS 2025<br>
-[[paper](https://proceedings.neurips.cc/paper_files/paper/2025/hash/80bd5c815cdb033ac23eb27605adaaba-Abstract-Conference.html)] [[arXiv](https://arxiv.org/abs/2503.07029)] [[code](https://github.com/kaist-avelab/K-Radar)]
+[[paper](https://proceedings.neurips.cc/paper_files/paper/2025/hash/80bd5c815cdb033ac23eb27605adaaba-Abstract-Conference.html)] [[arXiv](https://arxiv.org/abs/2503.07029)] [[code](https://github.com/kaist-avelab/K-Radar/blob/main/docs/sensor_fusion.md)]
 
 * **DLRFusion: Doppler-Aware LiDAR-RADAR Fusion for Weather-Robust 3D Detection**                  
 ICCV 2025                  
-[[paper](https://openaccess.thecvf.com/content/ICCV2025/papers/Chae_Doppler-Aware_LiDAR-RADAR_Fusion_for_Weather-Robust_3D_Detection_ICCV_2025_paper.pdf)] [[code](https://github.com/yujeong-star/DLRFusion)]
+[[paper](https://openaccess.thecvf.com/content/ICCV2025/papers/Chae_Doppler-Aware_LiDAR-RADAR_Fusion_for_Weather-Robust_3D_Detection_ICCV_2025_paper.pdf)]
 
 * **DA3D: Domain-Aware Dynamic Adaptation for All-Weather Multimodal 3D Detection**<br> <!-- added:2026.12.28 -->
 ACM Multimedia 2025<br>
@@ -1216,12 +1221,12 @@ arXiv 2026 (preprint)<br>
 Pattern Recognition 2026<br>
 [[paper](https://www.sciencedirect.com/science/article/pii/S0031320325015043)] [[code](https://github.com/icdm-adteam/SVEFusion)]
 
-* **REL: Towards Accurate 3D Object Detection in Adverse Weather by Leveraging 4D Radar for LiDAR Geometry Enhancement**                  
+* **[REL]: Towards Accurate 3D Object Detection in Adverse Weather by Leveraging 4D Radar for LiDAR Geometry Enhancement**<br> <!-- id:f89ec1009715 -->
 AAAI 2026                  
 [[paper](https://ojs.aaai.org/index.php/AAAI/article/view/37916)]
 
 * **Weather-Conditioned Branch Routing for Robust LiDAR-Radar 3D Object Detection**                  
-Arxiv 2026                  
+arXiv 2026 (preprint)<br>
 [[paper](https://arxiv.org/abs/2604.05405)]
 
 * **FusionBev: LiDAR and 4D Radar Fusion for 3D Object Detection**                  
@@ -1250,7 +1255,7 @@ ECCV 2026<br>
 
 * **[LiRaDE]: Improving Adverse Weather Detection through Radar-Centric Early Fusion with Lidar Features**<br>
 EuRAD 2026<br>
-[[paper](https://doi.org/10.23919/EuRAD69232.2026.11747683)] [[project (code pending)](https://github.com/chr-is-tof/RADE-Net)]
+[[paper](https://doi.org/10.23919/EuRAD69232.2026.11747683)] [[related RADE-Net repository](https://github.com/chr-is-tof/RADE-Net)]
 
 * **KROMA: Knowledge-Retaining Online Multimodal Adaptation for 3D Object Detection in Changing Driving Conditions**<br>
 arXiv 2026 (preprint)<br>
@@ -1275,10 +1280,10 @@ TITS 2024
 
  * **V2X-R: Cooperative LiDAR-4D Radar Fusion with Denoising Diffusion for 3D Object Detection**<br>
 CVPR 2025                  
-[[paper](https://openaccess.thecvf.com/content/CVPR2025/html/Huang_V2X-R_Cooperative_LiDAR-4D_Radar_Fusion_with_Denoising_Diffusion_for_3D_CVPR_2025_paper.html)] [[code](https://github.com/ylwhxht/V2X-R)]
+[[paper](https://openaccess.thecvf.com/content/CVPR2025/html/Huang_V2X-R_Cooperative_LiDAR-4D_Radar_Fusion_with_Denoising_Diffusion_for_3D_CVPR_2025_paper.html)] [[code&data](https://github.com/ylwhxht/V2X-R)]
 
 * **CoInfra: A Large-Scale Cooperative Infrastructure Perception System and Dataset for Vehicle-Infrastructure Cooperation in Adverse Weather**                  
-Arxiv 2025                  
+arXiv 2025 (preprint)<br>
 [[paper](https://arxiv.org/abs/2507.02245)] [[code&data](https://github.com/NingMingHao/CoInfra)] [[data](https://huggingface.co/datasets/MinghaoNing/CoInfra)]
 
 * **Adver-City: Open-Source Multi-Modal Dataset for Collaborative Perception Under Adverse Weather Conditions**<br>
@@ -1297,7 +1302,7 @@ ICRA 2025<br>
 
 * **4-D Radar Meets LiDAR and Camera: Cooperative Perception under Adverse Weather**<br>
 CVPR Workshops (DriveX) 2026<br>
-[[paper](https://openaccess.thecvf.com/content/CVPR2026W/DriveX/html/Yazgan_4-D_Radar_Meets_LiDAR_and_Camera_Cooperative_Perception_under_Adverse_CVPRW_2026_paper.html)] [[code&data](https://github.com/fzi-forschungszentrum-informatik/SlimComm)]
+[[paper](https://openaccess.thecvf.com/content/CVPR2026W/DriveX/html/Yazgan_4-D_Radar_Meets_LiDAR_and_Camera_Cooperative_Perception_under_Adverse_CVPRW_2026_paper.html)] [[data & simulation tools](https://github.com/fzi-forschungszentrum-informatik/SlimComm)]
 
 * **DenoiseCP-Net: Efficient Collective Perception in Adverse Weather via Joint LiDAR-Based 3D Object Detection and Denoising**<br>
 IEEE IV 2026<br>
@@ -1309,7 +1314,7 @@ CVPR 2026<br>
 
 * **SV2V-RSim: A Comprehensive Benchmark for Self-Selective V2V Cooperative Perception with Near-Realistic Data**<br>
 arXiv 2026 (preprint, training data available, evaluation code pending)<br>
-[[paper](https://arxiv.org/abs/2609.32863)] [[data](https://huggingface.co/datasets/RainyWu/SV2V-RSim)]
+[[paper](https://arxiv.org/abs/2609.32863)] [[data (training only)](https://huggingface.co/datasets/RainyWu/SV2V-RSim)]
 
 * **Toward Robust Collaborative Perception under Adverse Weather Conditions via Dual-branch Network**<br>
 ICRA 2026<br>

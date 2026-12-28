@@ -78,6 +78,30 @@ assert.ok(hero.includes('id="video-sound"') && !hero.includes('video-cover'));
 const paperTitle = source.split(/\r?\n/)[0].replace(/^# (?:TPAMI\d{4} - )?/, '');
 assert.ok(html.includes('<title>' + paperTitle + ' | IEEE TPAMI</title>'));
 assert.ok(html.includes('href="' + data.source + '/issues/new"'));
+// Keep author order and contribution markers in sync with the video credits.
+const byline = html.match(/<ul aria-label="Survey authors">([\s\S]*?)<\/ul>/)?.[1] || '';
+const authors = [...byline.matchAll(/<li>(.*?)<\/li>/g)].map(m => m[1]);
+assert.deepEqual(authors, ['Xun Huang<sup>*</sup>', 'Xiaolu Chen<sup>*</sup>', 'Hongwei Lin',
+  'Chenghao Qian', 'Qiming Xia', 'Shijia Zhao', 'Weixin Li', 'Chenglu Wen<sup>†</sup>', 'Cheng Wang']);
+assert.ok(source.replaceAll('&#42;', '*').includes(authors.join(' · ')));
+for (const text of [source, hero]) {
+  assert.match(text, /Equal contribution.*Corresponding author/);
+  assert.match(text, /ORR-Fog.*simulates fog on LiDAR.*radar unchanged/);
+}
+for (const label of ['SDK', 'MVDNet baseline', 'evaluation tools', 'project (data unavailable)', 'data (unavailable)']) {
+  assert.equal(hasResource({ links: [{ label }] }, 'available'), false, label);
+}
+for (const label of ['data (training only)', 'code & data (by request)', 'project & data (real only)']) {
+  assert.equal(hasResource({ links: [{ label }] }, 'data'), true, label);
+}
+const adverseNet = data.papers.filter(p => p.links.some(l => l.url === 'https://github.com/Naclzno/AdverseNet'));
+assert.deepEqual(adverseNet.map(p => p.id), ['accc4be4e527'], 'AdverseNet code belongs to IEEE Sensors Journal 2025');
+assert.match(data.papers.find(p => p.id === 'ed876e4f6121').title, /^Semantic Segmentation Based Rain and Fog Filtering/);
+assert.equal(data.papers.find(p => p.id === 'bf623e379a27').venue, 'IEEE ITSC 2024');
+for (const paper of data.papers) {
+  assert.equal(new Set(paper.links.map(l => l.url)).size, paper.links.length,
+    'Merge duplicate links for ' + paper.title);
+}
 const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);
 assert.equal(ids.length, new Set(ids).size, 'DOM IDs must be unique');
 for (const m of html.matchAll(/(?:src|href|poster)="([^"#:]+)"/g)) if (!/^(http|mailto)/.test(m[1])) {
